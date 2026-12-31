@@ -152,7 +152,7 @@
                                     <div class="col-md-6">
                                         <ul>
                                             <li><strong>Cookies esenciales:</strong> Inicio de sesión y seguridad de los formularios</li>
-                                            <li><strong>Chat de ayuda:</strong> Tawk.to, en ayuda y preguntas frecuentes. Si has iniciado sesión, recibe tu nombre y tu correo</li>
+                                            <li><strong>Chat de ayuda:</strong> Tawk.to, solo si lo abres. Si has iniciado sesión, recibe tu nombre y tu correo</li>
                                         </ul>
                                     </div>
                                     <div class="col-md-6">
@@ -311,7 +311,7 @@
                                     <div class="col-md-4">
                                         <div class="p-3 border-start border-4 border-info bg-light rounded">
                                             <h5 class="fw-bold">Chat de ayuda</h5>
-                                            <p class="small mb-0">Las de Tawk.to, solo en ayuda y preguntas frecuentes</p>
+                                            <p class="small mb-0">Las de Tawk.to, solo si abres el chat</p>
                                         </div>
                                     </div>
                                     <div class="col-md-4">

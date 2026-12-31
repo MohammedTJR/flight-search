@@ -1,7 +1,7 @@
 <div class="cookies-banner fixed-bottom d-none" id="cookiesBanner" role="region" aria-label="Aviso de cookies">
     <div class="cookies-banner__inner">
-        <p>Usamos las cookies necesarias para que la web funcione. En ayuda y preguntas frecuentes, el chat de Tawk.to
-            añade las suyas.</p>
+        <p>Usamos las cookies necesarias para que la web funcione. El chat de ayuda (Tawk.to) añade las
+            suyas solo si lo abres.</p>
         <div class="cookies-banner__actions">
             <button type="button" id="configCookies">Configurar</button>
             <button type="button" id="rejectCookies">Rechazar</button>

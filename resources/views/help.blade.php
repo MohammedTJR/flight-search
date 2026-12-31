@@ -191,14 +191,17 @@
         <section class="hp-contact">
             <div class="hp-contact-head">
                 <h2>¿No encuentras lo que buscas?</h2>
-                <p>Escríbenos por chat o por correo.</p>
+                <p>Escríbenos y te ayudamos.</p>
             </div>
             <div class="hp-contact-grid">
-                <div class="hp-contact-card ct-card">
-                    <h3>Chat en vivo</h3>
-                    <p>Conversa con nuestro equipo para resolver dudas de búsqueda o de la interfaz.</p>
-                    <button type="button" class="hp-contact-btn is-primary" onclick="openChat()">Iniciar chat</button>
-                </div>
+                @if (config('services.tawk.property_id') && config('services.tawk.widget_id'))
+                    <div class="hp-contact-card ct-card">
+                        <h3>Chat en vivo</h3>
+                        <p>Conversa con nuestro equipo para resolver dudas de búsqueda o de la interfaz. Al abrirlo se
+                            carga Tawk.to, que usa sus propias cookies.</p>
+                        <button type="button" class="hp-contact-btn is-primary" onclick="openChat(this)">Iniciar chat</button>
+                    </div>
+                @endif
                 <div class="hp-contact-card ct-card">
                     <h3>Correo</h3>
                     <p>Escríbenos tus sugerencias o cualquier incidencia que encuentres.</p>

@@ -252,10 +252,16 @@
 
                 <section class="ct-cta">
                     <h2>¿Sigues con dudas?</h2>
-                    <p>Escríbenos por correo o abre el chat.</p>
+                    <p>Escríbenos y te ayudamos.
+                        @if (config('services.tawk.property_id') && config('services.tawk.widget_id'))
+                            Al abrir el chat se carga Tawk.to, que usa sus propias cookies.
+                        @endif
+                    </p>
                     <div class="ct-cta-actions">
                         <a href="mailto:info@flylow.es" class="ct-btn ct-btn--primary">Enviar correo</a>
-                        <button type="button" class="ct-btn" onclick="openChat()">Abrir chat</button>
+                        @if (config('services.tawk.property_id') && config('services.tawk.widget_id'))
+                            <button type="button" class="ct-btn" onclick="openChat(this)">Abrir chat</button>
+                        @endif
                     </div>
                 </section>
             </main>

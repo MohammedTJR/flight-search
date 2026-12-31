@@ -69,4 +69,10 @@ return [
         'access_key' => env('UNSPLASH_ACCESS_KEY'),
     ],
 
+    // Chat de ayuda. Se lee aquí porque env() devuelve null en las vistas con config:cache.
+    'tawk' => [
+        'property_id' => env('TAWKTO_PROPERTY_ID'),
+        'widget_id' => env('TAWKTO_WIDGET_ID'),
+    ],
+
 ];

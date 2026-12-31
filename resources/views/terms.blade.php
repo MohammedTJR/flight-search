@@ -13,7 +13,7 @@
                 <li><a href="{{ route('home') }}">Inicio</a></li>
                 <li>Términos y Condiciones</li>
             </ol>
-            <span class="ct-chip"><i class="far fa-file-lines"></i>Última actualización: {{ now()->format('d/m/Y') }}</span>
+            <span class="ct-chip"><i class="far fa-file-lines"></i>Última actualización: 31/12/2026</span>
             <h1 class="ct-title">Términos y Condiciones</h1>
             <p class="ct-lead">Condiciones que regulan el uso del sitio web FlyLow, un comparador de vuelos independiente.</p>
             <div class="ct-actions">
@@ -62,8 +62,7 @@
                                 <div class="card-body">
                                     <dl class="row">
                                         <dt class="col-md-3">Servicio</dt>
-                                        <dd class="col-md-9">Plataforma digital de comparación de vuelos accesible via web y
-                                            aplicaciones móviles.</dd>
+                                        <dd class="col-md-9">Sitio web de comparación de vuelos y radar de aviones en directo.</dd>
 
                                         <dt class="col-md-3">Usuario</dt>
                                         <dd class="col-md-9">Persona física o jurídica que accede o utiliza el Servicio.
@@ -73,13 +72,13 @@
                                         <dd class="col-md-9">Datos, información, precios, textos, gráficos y demás elementos
                                             disponibles en el Servicio.</dd>
 
-                                        <dt class="col-md-3">Socio Proveedor</dt>
-                                        <dd class="col-md-9">Aerolíneas, agencias de viajes y otros proveedores de servicios
-                                            de viaje cuyos productos se muestran en el Servicio.</dd>
+                                        <dt class="col-md-3">Proveedor</dt>
+                                        <dd class="col-md-9">Aerolíneas y agencias de viajes cuyos vuelos se muestran en el
+                                            Servicio y en cuyas webs se hace la reserva.</dd>
 
                                         <dt class="col-md-3">Tarifa</dt>
-                                        <dd class="col-md-9">Precio total mostrado para un vuelo, incluyendo tasas y cargos
-                                            aplicables.</dd>
+                                        <dd class="col-md-9">Precio orientativo que se muestra para un vuelo. El definitivo es
+                                            el que indique el Proveedor al reservar.</dd>
                                     </dl>
                                 </div>
                             </div>
@@ -131,7 +130,7 @@
                                     </div>
                                     <div class="alert alert-danger mt-3 mb-0">
                                         <i class="fas fa-exclamation-circle me-2"></i> El incumplimiento puede resultar en
-                                        la <strong>terminación inmediata</strong> de tu acceso al Servicio sin reembolso.
+                                        la <strong>terminación inmediata</strong> de tu acceso al Servicio.
                                     </div>
                                 </div>
                             </div>
@@ -144,8 +143,9 @@
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
                                     <h4 class="fw-bold mb-3">3.1 Proceso de Reserva</h4>
-                                    <p>FlyLow actúa como <strong>mero intermediario</strong> entre tú y los Socios
-                                        Proveedores. El contrato de transporte se celebra directamente con la aerolínea.</p>
+                                    <p>FlyLow compara vuelos y te enlaza con la web del Proveedor que elijas. <strong>Allí
+                                            haces la reserva y el pago</strong>: FlyLow no cobra nada ni emite billetes. El
+                                        contrato de transporte se celebra directamente con la aerolínea.</p>
 
                                     <div class="alert alert-info">
                                         <i class="fas fa-info-circle me-2"></i> <strong>Importante:</strong> No vendemos
@@ -161,37 +161,8 @@
                                     </ol>
 
                                     <h4 class="fw-bold mt-4 mb-3">3.3 Cancelaciones y Cambios</h4>
-                                    <p>Las políticas dependen <strong>exclusivamente</strong> de cada aerolínea:</p>
-                                    <table class="table table-bordered">
-                                        <thead class="table-light">
-                                            <tr>
-                                                <th>Tipo de Tarifa</th>
-                                                <th>Cambios</th>
-                                                <th>Cancelación</th>
-                                                <th>Reembolso</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>Básica</td>
-                                                <td>No permitidos</td>
-                                                <td>Con penalización</td>
-                                                <td>No reembolsable</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Flexible</td>
-                                                <td>Permitidos (cargo)</td>
-                                                <td>Permitida</td>
-                                                <td>Parcial (según política)</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Premium</td>
-                                                <td>Sin costo</td>
-                                                <td>Sin penalización</td>
-                                                <td>Total (hasta 24h antes)</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                                    <p>Dependen de la aerolínea o agencia y de la tarifa que contrates. FlyLow no puede
+                                        cambiar, cancelar ni reembolsar una reserva: pídelo al Proveedor con el que la hiciste.</p>
                                     <p class="mt-3"><i class="fas fa-external-link-alt me-2"></i> Consulta siempre las
                                         <strong>Condiciones de Transporte</strong> específicas de tu aerolínea.</p>
                                 </div>
@@ -205,32 +176,18 @@
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
                                     <h4 class="fw-bold mb-3">4.1 Exactitud de Precios</h4>
-                                    <p>Los precios mostrados son <strong>estimaciones</strong> basadas en información
-                                        recibida de aerolíneas y partners. FlyLow:</p>
+                                    <p>Los precios mostrados son <strong>orientativos</strong> y proceden de fuentes
+                                        externas. FlyLow:</p>
                                     <ul>
                                         <li>No garantiza la exactitud de los precios mostrados</li>
                                         <li>No se responsabiliza por errores u omisiones</li>
-                                        <li>Puede actualizar precios en cualquier momento</li>
+                                        <li>No fija los precios, que pueden cambiar en cualquier momento</li>
                                     </ul>
 
-                                    <h4 class="fw-bold mt-4 mb-3">4.2 Componentes del Precio</h4>
-                                    <p>El precio total incluye (cuando aplica):</p>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <ul>
-                                                <li>Tarifa base</li>
-                                                <li>Tasas aeroportuarias</li>
-                                                <li>Impuestos gubernamentales</li>
-                                            </ul>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <ul>
-                                                <li>Cargos por combustible</li>
-                                                <li>Comisiones de servicio</li>
-                                                <li>Equipaje de mano (según política)</li>
-                                            </ul>
-                                        </div>
-                                    </div>
+                                    <h4 class="fw-bold mt-4 mb-3">4.2 Precio Final</h4>
+                                    <p>El precio final y lo que incluye los fija el Proveedor. El equipaje, la elección de
+                                        asiento y otros extras pueden no estar incluidos en el precio que ves en FlyLow. Revísalo
+                                        antes de pagar.</p>
 
                                     <h4 class="fw-bold mt-4 mb-3">4.3 Factores que Afectan el Precio</h4>
                                     <div class="row g-3">
@@ -238,15 +195,13 @@
                                             <div class="p-3 border rounded bg-light h-100">
                                                 <h5 class="fw-bold"><i class="fas fa-calendar-alt text-primary me-2"></i>
                                                     Temporalidad</h5>
-                                                <p class="mb-0">Precios varían por temporada alta/baja, días de la semana y
-                                                    hora del día.</p>
+                                                <p class="mb-0">Los precios pueden variar según la temporada, el día y la hora del vuelo.</p>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="p-3 border rounded bg-light h-100">
                                                 <h5 class="fw-bold"><i class="fas fa-users text-info me-2"></i> Demanda</h5>
-                                                <p class="mb-0">Los precios aumentan cuando quedan pocos asientos
-                                                    disponibles.</p>
+                                                <p class="mb-0">Los precios suelen subir cuando quedan pocos asientos.</p>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -282,11 +237,12 @@
                                         <div class="col-md-6">
                                             <ul>
                                                 <li>Contenido generado</li>
-                                                <li>Bases de datos de vuelos</li>
                                                 <li>Software y código fuente</li>
                                             </ul>
                                         </div>
                                     </div>
+                                    <p>Los datos de vuelos, las posiciones de los aviones, los mapas y las marcas de las aerolíneas
+                                        pertenecen a sus respectivos titulares.</p>
 
                                     <h4 class="fw-bold mt-4 mb-3">5.2 Licencia Limitada</h4>
                                     <p>Concedemos una licencia <strong>no exclusiva, intransferible y revocable</strong>
@@ -294,7 +250,7 @@
                                     <ol>
                                         <li>Acceder y usar el Servicio personalmente</li>
                                         <li>Realizar búsquedas y comparaciones</li>
-                                        <li>Hacer reservas a través de nuestros links</li>
+                                        <li>Acceder a las webs de los Proveedores desde nuestros enlaces</li>
                                     </ol>
                                     <div class="alert alert-warning mt-3">
                                         <i class="fas fa-exclamation-triangle me-2"></i> <strong>Prohibido:</strong>
@@ -355,43 +311,13 @@
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h4 class="fw-bold mb-3">7.1 Cambios en los Términos</h4>
+                                    <h4 class="fw-bold mb-3">Cambios en los Términos</h4>
                                     <p>Nos reservamos el derecho de modificar estos Términos en cualquier momento:</p>
                                     <ul>
                                         <li>Los cambios entrarán en vigor al publicarse</li>
-                                        <li>Notificaremos cambios sustanciales por email</li>
+                                        <li>La fecha de la última actualización aparece al principio de esta página</li>
                                         <li>El uso continuado constituye aceptación</li>
                                     </ul>
-
-                                    <h4 class="fw-bold mt-4 mb-3">7.2 Historial de Versiones</h4>
-                                    <div class="table-responsive">
-                                        <table class="table table-bordered">
-                                            <thead class="table-light">
-                                                <tr>
-                                                    <th>Versión</th>
-                                                    <th>Fecha</th>
-                                                    <th>Cambios Relevantes</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td>2.1</td>
-                                                    <td>{{ now()->subDays(15)->format('d/m/Y') }}</td>
-                                                    <td>Actualización política de cancelaciones</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>2.0</td>
-                                                    <td>{{ now()->subMonths(3)->format('d/m/Y') }}</td>
-                                                    <td>Nueva sección de responsabilidad</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>1.5</td>
-                                                    <td>{{ now()->subYear()->format('d/m/Y') }}</td>
-                                                    <td>Primera versión publicada</td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
                                 </div>
                             </div>
                         </section>
@@ -416,9 +342,6 @@
                                     <ol>
                                         <li>Contacta con nuestro <a href="mailto:info@flylow.es">servicio al cliente</a>
                                         </li>
-                                        <li>Plataforma de Resolución de Litigios en Línea de la UE (<a
-                                                href="https://ec.europa.eu/consumers/odr" target="_blank"
-                                                rel="noopener">ODR</a>)</li>
                                         <li>Tribunales de <a href="https://maps.google.com/?q=Madrid, España"
                                                 target="_blank" rel="noopener">Madrid (España)</a></li>
                                     </ol>

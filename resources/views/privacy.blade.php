@@ -373,7 +373,7 @@
                 <i class="fas fa-circle-info"></i>
                 <div>
                     <h2>Nota importante sobre este proyecto</h2>
-                    <p>Esta aplicación forma parte de un Trabajo de Fin de Grado (TFG). El contenido combina
+                    <p>Esta aplicación forma parte de un Proyecto de Fin de Ciclo (PFC). El contenido combina
                         <strong>funcionalidades reales implementadas</strong>, <strong>características planificadas para
                             desarrollo futuro</strong> y <strong>elementos ficticios</strong> con fines demostrativos.
                         Algunos de los datos mostrados son simulados y no representan servicios reales.</p>

@@ -403,40 +403,6 @@ html {
     margin: 0;
 }
 
-.hp-key {
-    list-style: none;
-    padding-left: 0 !important;
-}
-
-.hp-key li {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-}
-
-.hp-key .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-}
-
-.dot--ok {
-    background: #10b981;
-}
-
-.dot--late {
-    background: #f59e0b;
-}
-
-.dot--off {
-    background: #ef4444;
-}
-
-.hp-key i {
-    width: 10px;
-    color: #39b8fd;
-}
-
 .hp-guide--dark .hp-source {
     color: #cbdbf5;
     background: rgba(57, 184, 253, 0.12);

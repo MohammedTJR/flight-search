@@ -1,7 +1,7 @@
 <div class="cookies-banner fixed-bottom d-none" id="cookiesBanner" role="region" aria-label="Aviso de cookies">
     <div class="cookies-banner__inner">
-        <p>Usamos cookies propias y de terceros para mejorar el servicio, analizar tu navegación y mostrarte
-            publicidad.</p>
+        <p>Usamos las cookies necesarias para que la web funcione. En ayuda y preguntas frecuentes, el chat de Tawk.to
+            añade las suyas.</p>
         <div class="cookies-banner__actions">
             <button type="button" id="configCookies">Configurar</button>
             <button type="button" id="rejectCookies">Rechazar</button>
@@ -53,7 +53,7 @@
                         <strong>Cookies de Análisis</strong>
                         <span class="ck-tag">Estadísticas</span>
                     </div>
-                    <p>Nos permiten medir el tráfico y analizar el uso del sitio para mejorar el servicio.</p>
+                    <p>Servirían para medir el uso del sitio. Ahora mismo no usamos ninguna.</p>
                 </div>
             </label>
 
@@ -65,7 +65,7 @@
                         <strong>Cookies de Marketing</strong>
                         <span class="ck-tag">Opcional</span>
                     </div>
-                    <p>Para mostrarte publicidad personalizada basada en tus intereses.</p>
+                    <p>Servirían para mostrarte publicidad. Ahora mismo no usamos ninguna.</p>
                 </div>
             </label>
 

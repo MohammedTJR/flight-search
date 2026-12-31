@@ -54,35 +54,34 @@
                     <h4>1. Búsqueda básica</h4>
                     <p>Sigue estos pasos para encontrar vuelos:</p>
                     <ol>
-                        <li>Ingresa tus ciudades de origen y destino</li>
-                        <li>Selecciona fechas (o marca "Fechas flexibles")</li>
-                        <li>Especifica número de pasajeros</li>
-                        <li>Haz clic en "Buscar vuelos"</li>
+                        <li>Escribe el origen y el destino</li>
+                        <li>Elige la fecha de salida</li>
+                        <li>Indica los pasajeros y la clase</li>
+                        <li>Pulsa «Buscar vuelos»</li>
                     </ol>
                     <div class="hp-tip"><i class="far fa-lightbulb"></i>
-                        <span>Usa nuestro <strong>calendario de precios</strong> para ver los días más económicos para volar.</span>
+                        <span>Desde los resultados puedes pasar a cualquiera de los <strong>tres días anteriores o posteriores</strong>.</span>
                     </div>
                 </div>
                 <div>
-                    <h4>2. Filtros avanzados</h4>
+                    <h4>2. Filtros</h4>
                     <p>Puedes refinar tus resultados con:</p>
                     <ul>
-                        <li><strong>Aerolíneas:</strong> Compara precios entre diferentes compañías</li>
-                        <li><strong>Escalas:</strong> Filtra por vuelos directos o con escalas</li>
-                        <li><strong>Horarios:</strong> Busca por franjas horarias específicas</li>
-                        <li><strong>Precio:</strong> Establece un rango de precios máximo/mínimo</li>
+                        <li><strong>Aerolíneas:</strong> Elige qué compañías quieres ver</li>
+                        <li><strong>Escalas:</strong> Directo, una escala, o dos o más</li>
+                        <li><strong>Hora de salida:</strong> Marca la franja que te viene bien</li>
                     </ul>
                 </div>
             </div>
 
             <div class="hp-cards">
                 <div class="hp-mini">
-                    <h5><i class="fas fa-circle-check"></i>Consejo profesional</h5>
-                    <p>Busca en ventanas de incógnito para evitar precios inflados por cookies de seguimiento.</p>
+                    <h5>¿Solo vuelos directos?</h5>
+                    <p>Marca «Solo directo» antes de buscar y no verás vuelos con escalas.</p>
                 </div>
                 <div class="hp-mini">
-                    <h5><i class="far fa-bell"></i>¿Sabías que?</h5>
-                    <p>Los martes por la tarde suelen ser el mejor momento para encontrar ofertas.</p>
+                    <h5>Antes de pagar</h5>
+                    <p>Revisa el equipaje y las condiciones en la web de la aerolínea o agencia.</p>
                 </div>
             </div>
         </section>
@@ -98,7 +97,7 @@
                     <h4>Guardar vuelos</h4>
                     <p>Para guardar un vuelo en tus favoritos:</p>
                     <ol>
-                        <li>Busca vuelos como normalmente lo harías</li>
+                        <li>Inicia sesión y busca un vuelo</li>
                         <li>En los resultados, haz clic en el icono <i class="far fa-heart hp-heart"></i> junto al vuelo que te
                             interese</li>
                         <li>Accede a tu sección de <a href="{{ route('favorites.show') }}">Favoritos</a> para ver todos tus
@@ -109,14 +108,14 @@
             </div>
 
             <h4>Alertas de precio</h4>
-            <p>Configura alertas para recibir notificaciones cuando bajen los precios:</p>
+            <p>Te escribimos por correo cuando cambia el precio de un vuelo guardado, tanto si baja como si sube:</p>
             <ul>
-                <li>En tu lista de favoritos, activa "Notificaciones" para cada vuelo</li>
-                <li>Establece tu precio deseado</li>
-                <li>Recibirás un email cuando el precio baje a tu nivel deseado</li>
+                <li>Revisamos los precios cada 4 horas</li>
+                <li>En las preferencias de <a href="{{ route('profile.show') }}">Mi cuenta</a> puedes activar o desactivar las alertas</li>
+                <li>También eliges si las recibes al momento, una vez al día o una vez por semana</li>
             </ul>
             <div class="hp-tip"><i class="fas fa-circle-info"></i>
-                <span>Las alertas de precio también están disponibles directamente desde los resultados de búsqueda.</span>
+                <span>Vienen activadas por defecto, con un aviso al día como máximo por vuelo.</span>
             </div>
         </section>
 
@@ -129,18 +128,17 @@
             <div class="hp-two">
                 <div>
                     <h4>¿Qué es nuestro Flight Tracker?</h4>
-                    <p>Una herramienta avanzada que te permite:</p>
+                    <p>Un mapa en directo que te permite:</p>
                     <ul>
-                        <li><strong>Seguir aviones en vuelo</strong> en tiempo real en un mapa interactivo</li>
-                        <li>Ver <strong>datos de vuelo</strong>: altitud, velocidad, ruta y retrasos</li>
-                        <li>Consultar <strong>información histórica</strong> de rutas y aerolíneas</li>
-                        <li>Recibir <strong>alertas</strong> sobre cambios en vuelos específicos</li>
+                        <li><strong>Seguir aviones en vuelo</strong> en tiempo real</li>
+                        <li>Ver <strong>datos de vuelo</strong>: altitud, velocidad, rumbo y, si se conoce, la ruta</li>
+                        <li>Guardar un vuelo en <strong>Mis vuelos</strong> y consultar por dónde va</li>
                     </ul>
                     <a href="{{ route('radar') }}" class="hp-dark-btn"><i class="fas fa-satellite-dish"></i>Abrir el radar en vivo</a>
                 </div>
                 <figure class="hp-shot-dark">
-                    <img src="{{ asset('img/flight-radar-demo.webp') }}" alt="Flight Tracker Demo" loading="lazy">
-                    <figcaption>Vista del Flight Tracker mostrando aviones en tiempo real sobre Europa</figcaption>
+                    <img src="{{ asset('img/flight-radar-demo.webp') }}" alt="Radar de FlyLow con aviones sobre la península ibérica" loading="lazy">
+                    <figcaption>El radar con aviones sobre la península ibérica</figcaption>
                 </figure>
             </div>
 
@@ -148,46 +146,44 @@
             <div class="hp-steps">
                 <div class="hp-step">
                     <span class="num">1</span>
-                    <h5>Buscar un vuelo</h5>
-                    <p>Ingresa:</p>
+                    <h5>Buscar un avión</h5>
+                    <p>Busca entre los aviones de la zona que estás viendo por:</p>
                     <ul>
-                        <li>Número de vuelo (ej: IB1234)</li>
-                        <li>O ruta (ej: MAD-JFK)</li>
-                        <li>O aerolínea + fecha</li>
+                        <li>Indicativo de vuelo o «callsign» (ej.: IBE1234)</li>
+                        <li>Código ICAO24 del avión</li>
                     </ul>
                 </div>
                 <div class="hp-step">
                     <span class="num">2</span>
-                    <h5>Interpretar el mapa</h5>
+                    <h5>Moverte por el mapa</h5>
                     <p>Claves del mapa:</p>
-                    <ul class="hp-key">
-                        <li><span class="dot dot--ok"></span>Vuelos en horario</li>
-                        <li><span class="dot dot--late"></span>Vuelos retrasados</li>
-                        <li><span class="dot dot--off"></span>Vuelos cancelados</li>
-                        <li><i class="fas fa-plane"></i>Icono = dirección del avión</li>
+                    <ul>
+                        <li>Cada icono es un avión y apunta hacia donde vuela</li>
+                        <li>Pulsa uno para ver sus datos</li>
+                        <li>Mueve el mapa para cargar otra zona</li>
                     </ul>
                 </div>
             </div>
 
-            <h4>Funciones avanzadas</h4>
+            <h4>Más opciones</h4>
             <div class="hp-steps hp-steps--3">
                 <div class="hp-step">
-                    <h5><i class="fas fa-filter"></i>Filtros</h5>
-                    <p>Filtra por aerolínea, tipo de avión, altitud o país.</p>
+                    <h5>Seguir un avión</h5>
+                    <p>El mapa se mueve con el avión que has seleccionado.</p>
                 </div>
                 <div class="hp-step">
-                    <h5><i class="far fa-bell"></i>Alertas</h5>
-                    <p>Recibe notificaciones cuando un vuelo despegue, aterrice o sufra retrasos.</p>
+                    <h5>Cambiar el mapa</h5>
+                    <p>Elige entre estándar, satélite, topográfico y oscuro.</p>
                 </div>
                 <div class="hp-step">
-                    <h5><i class="fas fa-database"></i>Datos históricos</h5>
-                    <p>Consulta estadísticas de puntualidad por aerolínea o ruta.</p>
+                    <h5>Mis vuelos</h5>
+                    <p>Añade un número de vuelo, como IB1234, y consulta por dónde va.</p>
                 </div>
             </div>
 
             <div class="hp-source"><i class="fas fa-circle-info"></i>
-                <span><strong>Fuente de datos:</strong> Nuestro Flight Tracker utiliza datos de <strong>ADS-B</strong>
-                    combinados con información de aerolíneas y aeropuertos para máxima precisión.</span>
+                <span><strong>Fuente de datos:</strong> señales ADS-B de los aviones, a través de OpenSky Network, adsb.lol y
+                    adsbdb. Puede haber zonas sin cobertura.</span>
             </div>
         </section>
 

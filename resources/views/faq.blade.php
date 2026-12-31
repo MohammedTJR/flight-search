@@ -47,7 +47,7 @@
                         <li><a href="#favoritos"><i class="far fa-heart n"></i>Favoritos y alertas</a></li>
                         <li><a href="#tracker"><i class="fas fa-plane n"></i>Flight Tracker</a></li>
                         <li><a href="#cuenta"><i class="far fa-user n"></i>Cuenta de usuario</a></li>
-                        <li><a href="#pagos"><i class="far fa-credit-card n"></i>Pagos y facturación</a></li>
+                        <li><a href="#pagos"><i class="far fa-credit-card n"></i>Reservas y pagos</a></li>
                     </ol>
                 </nav>
 
@@ -68,17 +68,17 @@
                     <div class="faq-list" id="accordionComparacion">
                         <article class="faq-item">
                             <button class="faq-q collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComp1" aria-expanded="false">
-                                <span class="t">¿Cómo garantizan que encuentran los mejores precios?</span><i class="fas fa-chevron-down"></i>
+                                <span class="t">¿De dónde salen los precios?</span><i class="fas fa-chevron-down"></i>
                             </button>
                             <div id="collapseComp1" class="collapse" data-bs-parent="#accordionComparacion">
                                 <div class="faq-a">
-                                    <p>Nuestra tecnología escanea en tiempo real:</p>
+                                    <p>Los consultamos en el momento en que buscas. En los resultados puedes:</p>
                                     <ul>
-                                        <li><strong>+120 aerolíneas</strong> y <strong>50+ OTAs</strong> (Online Travel Agencies)</li>
-                                        <li>Precios con/sin equipaje para comparación justa</li>
-                                        <li>Tarifas flexibles y reembolsables</li>
+                                        <li>Comparar vuelos de distintas aerolíneas con su precio en euros</li>
+                                        <li>Filtrar por escalas, aerolínea y hora de salida</li>
+                                        <li>Abrir un vuelo para ver con quién puedes reservarlo y a qué precio</li>
                                     </ul>
-                                    <div class="faq-callout"><i class="fas fa-chart-line"></i>Usamos IA para predecir tendencias y sugerir el mejor momento para comprar.</div>
+                                    <div class="faq-callout"><i class="fas fa-chart-line"></i>Cuando hay datos, también verás el rango de precio habitual y el histórico de la ruta. No hacemos predicciones.</div>
                                 </div>
                             </div>
                         </article>
@@ -95,7 +95,7 @@
                                         <li>Hay cargos adicionales (equipaje, asientos) no incluidos inicialmente</li>
                                         <li>La tarifa exacta ya no está disponible</li>
                                     </ol>
-                                    <div class="faq-callout"><i class="fas fa-rotate"></i>Siempre actualizamos los precios antes de redirigirte al sitio de reserva.</div>
+                                    <div class="faq-callout"><i class="fas fa-rotate"></i>El precio definitivo es el que veas en la web de la aerolínea o agencia al reservar.</div>
                                 </div>
                             </div>
                         </article>
@@ -116,23 +116,23 @@
                                 <div class="faq-a">
                                     <div class="faq-cols">
                                         <div>
-                                            <h3>Configuración</h3>
+                                            <h3>Cómo activarlas</h3>
                                             <ol>
-                                                <li>Guarda un vuelo en Favoritos</li>
-                                                <li>Activa "Notificaciones"</li>
-                                                <li>Establece tu precio deseado</li>
+                                                <li>Inicia sesión y guarda un vuelo en Favoritos</li>
+                                                <li>En «Mi cuenta», pulsa «Configurar» en las preferencias</li>
+                                                <li>Activa las alertas de precios y elige la frecuencia</li>
                                             </ol>
                                         </div>
                                         <div>
-                                            <h3>Tipos de alerta</h3>
+                                            <h3>Cuándo te avisamos</h3>
                                             <ul>
-                                                <li><strong>Baja de precio</strong> (precio objetivo)</li>
-                                                <li><strong>Tendencia a la baja</strong> (nuestra predicción)</li>
-                                                <li><strong>Últimas plazas</strong> (cuando quedan pocos asientos)</li>
+                                                <li>Revisamos los precios cada 4 horas</li>
+                                                <li>Te escribimos si el precio cambia, tanto si baja como si sube</li>
+                                                <li>Puedes recibirlas al momento, una vez al día o una vez por semana</li>
                                             </ul>
                                         </div>
                                     </div>
-                                    <div class="faq-callout"><i class="fas fa-bell"></i>Recibirás notificaciones por email y/o app (configurable).</div>
+                                    <div class="faq-callout"><i class="fas fa-bell"></i>Los avisos llegan por correo. Cuando pasa la fecha del vuelo, lo quitamos de tus favoritos.</div>
                                 </div>
                             </div>
                         </article>
@@ -147,26 +147,26 @@
                     <div class="faq-list" id="accordionTracker">
                         <article class="faq-item">
                             <button class="faq-q collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTrack1" aria-expanded="false">
-                                <span class="t">¿Qué precisión tiene el Flight Tracker?</span><i class="fas fa-chevron-down"></i>
+                                <span class="t">¿De dónde salen los datos del radar?</span><i class="fas fa-chevron-down"></i>
                             </button>
                             <div id="collapseTrack1" class="collapse" data-bs-parent="#accordionTracker">
                                 <div class="faq-a">
-                                    <p>Nuestros datos tienen <strong>95-99% de precisión</strong> gracias a:</p>
+                                    <p>De las señales ADS-B que emiten los propios aviones. Si uno vuela por una zona sin cobertura, puede no aparecer.</p>
                                     <div class="faq-cols">
                                         <div class="faq-box">
                                             <h3><i class="fas fa-satellite-dish"></i>Fuentes</h3>
                                             <ul>
-                                                <li>Red global ADS-B</li>
-                                                <li>Datos MLAT</li>
-                                                <li>APIs de aerolíneas</li>
+                                                <li>OpenSky Network: posiciones del mapa</li>
+                                                <li>adsbdb: origen y destino</li>
+                                                <li>adsb.lol: posición de «Mis vuelos»</li>
                                             </ul>
                                         </div>
                                         <div class="faq-box">
                                             <h3><i class="far fa-clock"></i>Actualización</h3>
                                             <ul>
-                                                <li>Cada 30-60 segundos en vuelo</li>
-                                                <li>Retrasos en tierra: inmediatos</li>
-                                                <li>Cancelaciones: confirmadas en 5-15 min</li>
+                                                <li>El radar se actualiza cada 60 segundos</li>
+                                                <li>En «Mis vuelos», actualizas tú cada vuelo</li>
+                                                <li>No mostramos retrasos ni cancelaciones</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -190,12 +190,12 @@
                                 <div class="faq-a">
                                     <p>Para cambiar tu contraseña:</p>
                                     <ol>
-                                        <li>Ve a "Mi cuenta" &gt; "Configuración de seguridad"</li>
-                                        <li>Haz clic en "Cambiar contraseña"</li>
-                                        <li>Ingresa tu contraseña actual y la nueva</li>
-                                        <li>Confirma los cambios</li>
+                                        <li>Entra en «Mi cuenta» y pulsa «Editar perfil»</li>
+                                        <li>Baja hasta «Seguridad y cambio de contraseña»</li>
+                                        <li>Escribe la contraseña actual y la nueva</li>
+                                        <li>Pulsa «Cambiar contraseña»</li>
                                     </ol>
-                                    <div class="faq-callout"><i class="fas fa-shield-halved"></i>Recomendamos usar una contraseña fuerte con al menos 8 caracteres, incluyendo números y símbolos.</div>
+                                    <div class="faq-callout"><i class="fas fa-shield-halved"></i><span>Debe tener al menos 8 caracteres. Si no recuerdas la actual, cierra sesión y <a href="{{ route('password.request') }}">recupérala por correo</a>.</span></div>
                                 </div>
                             </div>
                         </article>
@@ -206,13 +206,8 @@
                             </button>
                             <div id="collapseCuenta2" class="collapse" data-bs-parent="#accordionCuenta">
                                 <div class="faq-a">
-                                    <p>Puedes eliminar tu cuenta siguiendo estos pasos:</p>
-                                    <ol>
-                                        <li>Ve a "Configuración de la cuenta"</li>
-                                        <li>Selecciona "Eliminar cuenta"</li>
-                                        <li>Confirma tu decisión</li>
-                                    </ol>
-                                    <div class="faq-callout faq-callout--warn"><i class="fas fa-triangle-exclamation"></i>Esta acción es irreversible y eliminará todos tus datos, favoritos y alertas.</div>
+                                    <p>Escríbenos a <a href="mailto:info@flylow.es">info@flylow.es</a> desde el correo de tu cuenta y pídenos que la eliminemos.</p>
+                                    <div class="faq-callout faq-callout--warn"><i class="fas fa-triangle-exclamation"></i>No se puede deshacer: se borran tus datos, favoritos y alertas.</div>
                                 </div>
                             </div>
                         </article>
@@ -222,34 +217,16 @@
                 {{-- Pagos --}}
                 <section id="pagos" class="faq-module" data-module="pagos">
                     <header class="faq-module-head">
-                        <h2>Pagos y Facturación</h2>
+                        <h2>Reservas y Pagos</h2>
                     </header>
                     <div class="faq-list" id="accordionPagos">
                         <article class="faq-item">
                             <button class="faq-q collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePagos1" aria-expanded="false">
-                                <span class="t">¿Qué métodos de pago aceptan?</span><i class="fas fa-chevron-down"></i>
+                                <span class="t">¿Puedo pagar mi vuelo en FlyLow?</span><i class="fas fa-chevron-down"></i>
                             </button>
                             <div id="collapsePagos1" class="collapse" data-bs-parent="#accordionPagos">
                                 <div class="faq-a">
-                                    <p>Aceptamos los siguientes métodos de pago:</p>
-                                    <div class="faq-cols">
-                                        <div>
-                                            <h3>Tarjetas</h3>
-                                            <ul>
-                                                <li>Visa</li>
-                                                <li>Mastercard</li>
-                                                <li>American Express</li>
-                                            </ul>
-                                        </div>
-                                        <div>
-                                            <h3>Otros métodos</h3>
-                                            <ul>
-                                                <li>PayPal</li>
-                                                <li>Transferencia bancaria</li>
-                                                <li>Google Pay/Apple Pay</li>
-                                            </ul>
-                                        </div>
-                                    </div>
+                                    <p>No. FlyLow compara vuelos, pero no los vende. Al pulsar «Reservar» te llevamos a la web de la aerolínea o agencia, y allí pagas con los métodos que acepte.</p>
                                 </div>
                             </div>
                         </article>
@@ -260,13 +237,7 @@
                             </button>
                             <div id="collapsePagos2" class="collapse" data-bs-parent="#accordionPagos">
                                 <div class="faq-a">
-                                    <p>Para obtener tu factura:</p>
-                                    <ol>
-                                        <li>Inicia sesión en tu cuenta</li>
-                                        <li>Ve a "Historial de pagos"</li>
-                                        <li>Haz clic en "Descargar factura" junto al pago deseado</li>
-                                    </ol>
-                                    <div class="faq-callout"><i class="far fa-envelope"></i>También recibirás una copia por email automáticamente después de cada pago.</div>
+                                    <p>Pídela a la aerolínea o agencia con la que reservaste. FlyLow no te cobra nada, así que no emite facturas.</p>
                                 </div>
                             </div>
                         </article>

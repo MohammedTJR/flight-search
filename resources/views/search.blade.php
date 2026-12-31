@@ -167,7 +167,7 @@
         <ul class="feature-list">
             <li>
                 <h3>Avisos de precio</h3>
-                <p>Guarda un vuelo en favoritos y te escribimos cuando baje de precio.</p>
+                <p>Guarda un vuelo en favoritos y te escribimos cuando cambie de precio.</p>
                 <a href="{{ route('favorites.show') }}">Ver mis favoritos</a>
             </li>
             <li>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 1104" role="img" aria-label="FlyLow">
+  <defs>
+    <linearGradient id="aro" gradientUnits="userSpaceOnUse" x1="230" y1="210" x2="330" y2="930">
+      <stop offset="0" stop-color="#74efe6"/><stop offset=".45" stop-color="#4fc4d2"/><stop offset=".8" stop-color="#2399be"/><stop offset="1" stop-color="#1d86ad"/>
+    </linearGradient>
+    <linearGradient id="punta" gradientUnits="userSpaceOnUse" x1="500" y1="110" x2="850" y2="290">
+      <stop offset="0" stop-color="#2a9dc0" stop-opacity="0"/><stop offset=".7" stop-color="#2399be"/><stop offset="1" stop-color="#1d86ad"/>
+    </linearGradient>
+    <linearGradient id="plata" gradientUnits="userSpaceOnUse" x1="640" y1="70" x2="1000" y2="650">
+      <stop offset="0" stop-color="#6f7078"/><stop offset=".5" stop-color="#a2a3a8"/><stop offset="1" stop-color="#dcdade"/>
+    </linearGradient>
+    <linearGradient id="plata2" gradientUnits="userSpaceOnUse" x1="110" y1="790" x2="840" y2="920">
+      <stop offset="0" stop-color="#6f7078"/><stop offset=".5" stop-color="#b6b6bb"/><stop offset="1" stop-color="#e9e7ea"/>
+    </linearGradient>
+    <linearGradient id="avion" gradientUnits="userSpaceOnUse" x1="1040" y1="690" x2="540" y2="940">
+      <stop offset="0" stop-color="#7af0e8"/><stop offset=".35" stop-color="#4cc3cf"/><stop offset=".68" stop-color="#1a93ba"/><stop offset="1" stop-color="#0a7ba6"/>
+    </linearGradient>
+    <path id="arco" d="M862 305A431 431 0 1 0 415 942A409 409 0 1 1 862 305Z"/>
+  </defs>
+  <circle cx="552" cy="552" r="552" fill="#061631"/>
+  <use href="#arco" fill="url(#aro)"/>
+  <use href="#arco" fill="url(#punta)"/>
+  <path fill="url(#plata)" d="M605 62A491 491 0 0 1 1021 656L940 640A468 468 0 0 0 605 62Z"/>
+  <path fill="url(#plata2)" d="M95 770A491 491 0 0 0 846 936Q858 926 850 912L838 893Q830 882 816 887Q640 975 545 990L470 985A468 468 0 0 1 95 770Z"/>
+  <path fill="#74f3f0" d="M456 284H657A42 42 0 0 1 657 368H498V463H635A42 42 0 0 1 635 547H498V670A42 42 0 0 1 414 670V326A42 42 0 0 1 456 284Z"/>
+  <path fill="url(#avion)" d="M1055 698Q1052 681 1026 681Q1004 680 990 686Q966 692 940 708Q956 686 988 672Q962 662 932 673Q884 698 834 740Q858 736 874 744Q888 754 874 772Q838 806 776 836Q806 806 846 772Q856 762 840 760Q740 768 640 785Q520 808 440 850Q560 838 686 841Q640 868 594 904Q548 898 497 890Q498 912 526 940Q590 906 650 896Q640 920 578 932Q530 944 499 967Q560 966 640 934L826 852Q846 890 884 927L901 921Q900 872 892 826Q960 794 1010 762Q1058 730 1055 698Z"/>
+  <path fill="#c9d3da" d="M916 842L946 822L934 850L920 856Z"/>
+</svg>

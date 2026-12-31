@@ -10,7 +10,7 @@
     <div class="au-page">
         <div class="au-card animate__animated animate__fadeIn">
             <div class="au-head">
-                <div class="au-logo"><img src="{{ asset('img/favicon.png') }}" alt="FlyLow Logo"></div>
+                <div class="au-logo"><img src="{{ asset('img/logo.svg') }}?v={{ filemtime(public_path('img/logo.svg')) }}" alt="FlyLow Logo"></div>
                 <h1>Iniciar sesión</h1>
                 <p>Accede a tu cuenta para gestionar tus vuelos y tus alertas de precio</p>
             </div>

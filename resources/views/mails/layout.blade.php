@@ -299,7 +299,7 @@
                     <tr>
                         <td class="hero" bgcolor="#1d4ed8">
                             <span class="badge">@yield('badge')</span>
-                            <img src="{{ asset('img/favicon.png') }}" alt="FlyLow" width="72" height="72" class="logo">
+                            <img src="{{ asset('img/favicon.png') }}?v={{ filemtime(public_path('img/favicon.png')) }}" alt="FlyLow" width="72" height="72" class="logo">
                             <h1>@yield('heading')</h1>
                             <p>@yield('subtitle')</p>
                         </td>

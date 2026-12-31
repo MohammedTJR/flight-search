@@ -3,7 +3,7 @@
         <div class="fl-footer__grid">
             <div>
                 <a href="{{ route('home') }}" class="fl-brand">
-                    <img src="{{ asset('img/favicon.png') }}" alt="FlyLow Logo">
+                    <img src="{{ asset('img/logo.svg') }}?v={{ filemtime(public_path('img/logo.svg')) }}" alt="FlyLow Logo">
                     <span>FlyLow</span>
                 </a>
                 <p class="fl-footer__about">Encuentra los vuelos más económicos y planifica tu próximo viaje con FlyLow.

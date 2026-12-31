@@ -10,7 +10,7 @@
     <div class="au-page">
         <div class="au-card animate__animated animate__fadeIn">
             <div class="au-head">
-                <div class="au-logo"><img src="{{ asset('img/favicon.png') }}" alt="FlyLow Logo"></div>
+                <div class="au-logo"><img src="{{ asset('img/logo.svg') }}?v={{ filemtime(public_path('img/logo.svg')) }}" alt="FlyLow Logo"></div>
                 <h1>Verifica tu correo</h1>
                 <p>Pulsa el enlace que hemos enviado a <strong>{{ Auth::user()->email }}</strong></p>
             </div>

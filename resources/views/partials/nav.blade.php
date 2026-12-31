@@ -1,7 +1,7 @@
 <header class="fl-nav">
     <div class="fl-nav__inner">
         <a href="{{ route('home') }}" class="fl-brand">
-            <img src="{{ asset('img/favicon.png') }}" alt="">
+            <img src="{{ asset('img/logo.svg') }}?v={{ filemtime(public_path('img/logo.svg')) }}" alt="">
             <span>FlyLow</span>
         </a>
 

@@ -10,9 +10,8 @@
 @section('contenido')
     <section class="ct-hero hp-hero">
         <div class="ct-wrap">
-            <span class="ct-chip"><i class="far fa-life-ring"></i>Soporte y guías</span>
-            <h1 class="ct-title">Centro de Ayuda <em>FlyLow</em></h1>
-            <p class="ct-lead">Aprende a encontrar las mejores ofertas de vuelos y aprovecha al máximo nuestro comparador</p>
+            <h1 class="ct-title">Centro de ayuda</h1>
+            <p class="ct-lead">Guías para buscar vuelos, guardar favoritos y usar el radar</p>
 
             <form class="hp-search" id="helpSearchForm" role="search">
                 <i class="fas fa-magnifying-glass"></i>
@@ -22,13 +21,6 @@
             </form>
             <p class="hp-no-results" id="helpNoResults" hidden>No hemos encontrado ninguna guía con ese término. Prueba con
                 «favoritos», «filtros» o «radar».</p>
-
-            <div class="hp-popular">
-                <span>Búsquedas populares:</span>
-                <a href="#buscar-vuelos">Buscar vuelos</a>
-                <a href="#favoritos">Favoritos</a>
-                <a href="#tracker">Flight Tracker</a>
-            </div>
         </div>
     </section>
 
@@ -36,25 +28,16 @@
         {{-- Categorías --}}
         <div class="hp-cats">
             <a href="#buscar-vuelos" class="hp-cat ct-card">
-                <span class="ico"><i class="fas fa-magnifying-glass-dollar"></i></span>
-                <small>Módulo 01</small>
                 <h2>Buscar vuelos</h2>
                 <p>Aprende a encontrar las mejores ofertas y comparar precios</p>
-                <b>Ver guía <i class="fas fa-arrow-right"></i></b>
             </a>
             <a href="#favoritos" class="hp-cat ct-card">
-                <span class="ico"><i class="far fa-heart"></i></span>
-                <small>Módulo 02</small>
                 <h2>Favoritos</h2>
                 <p>Guarda tus vuelos favoritos y recibe alertas de precio</p>
-                <b>Ver guía <i class="fas fa-arrow-right"></i></b>
             </a>
             <a href="#tracker" class="hp-cat ct-card">
-                <span class="ico"><i class="fas fa-plane-departure"></i></span>
-                <small>Módulo 03</small>
                 <h2>Flight Tracker</h2>
-                <p>Sigue precios en tiempo real y recibe alertas</p>
-                <b>Ver guía <i class="fas fa-arrow-right"></i></b>
+                <p>Sigue aviones en tiempo real sobre el mapa</p>
             </a>
         </div>
 
@@ -63,8 +46,7 @@
         {{-- Buscar vuelos --}}
         <section class="hp-guide ct-card" id="buscar-vuelos">
             <header class="hp-guide-head">
-                <span class="ico"><i class="fas fa-magnifying-glass-dollar"></i></span>
-                <div><small>Guía 01</small><h3>Cómo buscar y comparar vuelos</h3></div>
+                <h3>Cómo buscar y comparar vuelos</h3>
             </header>
 
             <div class="hp-two">
@@ -108,8 +90,7 @@
         {{-- Favoritos --}}
         <section class="hp-guide ct-card" id="favoritos">
             <header class="hp-guide-head">
-                <span class="ico"><i class="far fa-heart"></i></span>
-                <div><small>Guía 02</small><h3>Gestión de vuelos favoritos</h3></div>
+                <h3>Gestión de vuelos favoritos</h3>
             </header>
 
             <div class="hp-two hp-two--media">
@@ -142,8 +123,7 @@
         {{-- Flight Tracker --}}
         <section class="hp-guide hp-guide--dark" id="tracker">
             <header class="hp-guide-head">
-                <span class="ico"><i class="fas fa-plane-departure"></i></span>
-                <div><small>Guía 03</small><h3>Flight Tracker: seguimiento de aviones en tiempo real</h3></div>
+                <h3>Flight Tracker: seguimiento de aviones en tiempo real</h3>
             </header>
 
             <div class="hp-two">
@@ -159,7 +139,7 @@
                     <a href="{{ route('radar') }}" class="hp-dark-btn"><i class="fas fa-satellite-dish"></i>Abrir el radar en vivo</a>
                 </div>
                 <figure class="hp-shot-dark">
-                    <img src="{{ asset('img/flight-radar-demo.png') }}" alt="Flight Tracker Demo" loading="lazy">
+                    <img src="{{ asset('img/flight-radar-demo.webp') }}" alt="Flight Tracker Demo" loading="lazy">
                     <figcaption>Vista del Flight Tracker mostrando aviones en tiempo real sobre Europa</figcaption>
                 </figure>
             </div>
@@ -214,30 +194,20 @@
         {{-- Contacto --}}
         <section class="hp-contact">
             <div class="hp-contact-head">
-                <small>Atención especializada</small>
-                <h2>¿Necesitas ayuda personalizada?</h2>
-                <p>Nuestros expertos en vuelos pueden ayudarte a encontrar la mejor opción para tu próximo viaje.</p>
+                <h2>¿No encuentras lo que buscas?</h2>
+                <p>Escríbenos por chat o por correo.</p>
             </div>
             <div class="hp-contact-grid">
                 <div class="hp-contact-card ct-card">
-                    <span class="ico"><i class="far fa-comments"></i></span>
                     <h3>Chat en vivo</h3>
                     <p>Conversa con nuestro equipo para resolver dudas de búsqueda o de la interfaz.</p>
-                    <button type="button" class="hp-contact-btn is-primary" onclick="openChat()"><i class="far fa-comments"></i>Iniciar chat</button>
+                    <button type="button" class="hp-contact-btn is-primary" onclick="openChat()">Iniciar chat</button>
                 </div>
                 <div class="hp-contact-card ct-card">
-                    <span class="ico"><i class="fas fa-phone"></i></span>
-                    <h3>Línea telefónica</h3>
-                    <p>Atención telefónica para consultas sobre tarifas y reservas.</p>
-                    <strong class="mono">+34 900 123 456</strong>
-                    <a href="tel:+34900123456" class="hp-contact-btn"><i class="fas fa-phone"></i>Llamar ahora</a>
-                </div>
-                <div class="hp-contact-card ct-card">
-                    <span class="ico"><i class="far fa-envelope"></i></span>
-                    <h3>Soporte por email</h3>
+                    <h3>Correo</h3>
                     <p>Escríbenos tus sugerencias o cualquier incidencia que encuentres.</p>
-                    <strong class="mono">ayuda@flylow.com</strong>
-                    <a href="mailto:ayuda@flylow.com" class="hp-contact-btn"><i class="far fa-paper-plane"></i>Enviar email</a>
+                    <strong class="mono">info@flylow.es</strong>
+                    <a href="mailto:info@flylow.es" class="hp-contact-btn">Enviar correo</a>
                 </div>
             </div>
         </section>

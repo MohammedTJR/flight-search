@@ -1,25 +1,11 @@
-<div class="cookies-banner fixed-bottom bg-dark text-white p-4 d-none" id="cookiesBanner">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-8 mb-3 mb-lg-0">
-                <h5 class="fw-bold mb-2"><i class="fas fa-cookie-bite me-2"></i> Política de Cookies</h5>
-                <p class="small mb-0">Utilizamos cookies propias y de terceros para mejorar nuestros servicios, analizar
-                    tus hábitos de navegación y mostrarte publicidad relacionada con tus preferencias. Puedes gestionar
-                    o rechazar su uso haciendo clic en "Configurar".</p>
-            </div>
-            <div class="col-lg-4 text-lg-end">
-                <div class="d-flex flex-column flex-lg-row gap-2">
-                    <button class="btn btn-primary btn-sm flex-grow-1" id="acceptCookies">
-                        <i class="fas fa-check me-1"></i> Aceptar todas
-                    </button>
-                    <button class="btn btn-outline-light btn-sm flex-grow-1" id="rejectCookies">
-                        <i class="fas fa-times me-1"></i> Rechazar
-                    </button>
-                    <button class="btn btn-link btn-sm text-white flex-grow-1" id="configCookies">
-                        <i class="fas fa-cog me-1"></i> Configurar
-                    </button>
-                </div>
-            </div>
+<div class="cookies-banner fixed-bottom d-none" id="cookiesBanner" role="region" aria-label="Aviso de cookies">
+    <div class="cookies-banner__inner">
+        <p>Usamos cookies propias y de terceros para mejorar el servicio, analizar tu navegación y mostrarte
+            publicidad.</p>
+        <div class="cookies-banner__actions">
+            <button type="button" id="configCookies">Configurar</button>
+            <button type="button" id="rejectCookies">Rechazar</button>
+            <button type="button" id="acceptCookies">Aceptar</button>
         </div>
     </div>
 </div>

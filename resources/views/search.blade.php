@@ -8,26 +8,11 @@
 
 @section('contenido')
     <section class="hero">
-        <div class="hero-scenery" style="background-image: url('{{ asset('img/banner.jpg') }}');"></div>
-        <div class="hero-glow hero-glow--top"></div>
-        <div class="hero-glow hero-glow--side"></div>
+        <img src="{{ asset('img/banner.webp') }}" alt="" class="hero-scenery" width="1920" height="960" fetchpriority="high">
 
         <div class="hero-content">
-            <a href="{{ route('radar') }}" class="hero-chip animate__animated animate__fadeIn">
-                <span class="pulse-dot"></span>Radar en vivo activo
-            </a>
-            <h1 class="hero-title animate__animated animate__fadeInDown">
-                Encuentra tu próximo vuelo <br class="d-none d-sm-inline">
-                <span class="hero-title-accent">al mejor precio</span>
-            </h1>
-            <p class="hero-subtitle animate__animated animate__fadeInUp">
-                Compara cientos de aerolíneas y agencias en un solo lugar
-            </p>
-            <div class="hero-badges animate__animated animate__fadeInUp">
-                <span class="hero-badge"><i class="fas fa-scale-balanced"></i>Comparación imparcial</span>
-                <span class="hero-badge"><i class="fas fa-bolt bolt"></i>Precios en tiempo real</span>
-                <span class="hero-badge"><i class="fas fa-circle-check"></i>Gratis y sin registro</span>
-            </div>
+            <h1 class="hero-title">Encuentra tu próximo vuelo al mejor precio</h1>
+            <p class="hero-subtitle">Compara precios de aerolíneas y agencias. Es gratis y no necesitas registrarte.</p>
         </div>
     </section>
 
@@ -137,7 +122,7 @@
                                 <span class="field-code" id="departure-badge" hidden></span>
                             </div>
                             <input type="text" id="departure" class="field-input"
-                                placeholder="Ciudad o aeropuerto de salida" required autocomplete="off">
+                                placeholder="Ciudad o aeropuerto" required autocomplete="off">
                             <input type="hidden" name="departure" id="departure_code">
                             <div id="departure-dropdown" class="autocomplete-dropdown"></div>
                         </div>
@@ -154,7 +139,7 @@
                                 <span class="field-code" id="arrival-badge" hidden></span>
                             </div>
                             <input type="text" id="arrival" class="field-input"
-                                placeholder="Ciudad o aeropuerto de destino" required autocomplete="off">
+                                placeholder="Ciudad o aeropuerto" required autocomplete="off">
                             <input type="hidden" name="arrival" id="arrival_code">
                             <div id="arrival-dropdown" class="autocomplete-dropdown"></div>
                         </div>
@@ -176,62 +161,37 @@
         </div>
     </div>
 
-    <section class="section container-fl">
-        <div class="section-head">
-            <div>
-                <p class="eyebrow">Ventajas FlyLow</p>
-                <h2 class="section-title">Tecnología de vuelo sin fricciones</h2>
-            </div>
-            <p class="section-lead">Compara tarifas, sigue los vuelos en directo y recibe avisos de precio, todo en un solo
-                lugar.</p>
-        </div>
+    <section class="section container-fl features">
+        <h2 class="section-title">Antes y después de reservar</h2>
 
-        <div class="benefits">
-            <article class="benefit-card">
-                <div>
-                    <div class="benefit-icon"><i class="fas fa-scale-balanced"></i></div>
-                    <h3 class="benefit-title">Compara en segundos</h3>
-                    <p class="benefit-text">Precios de cientos de aerolíneas y agencias, lado a lado.</p>
-                </div>
-                <a href="#flight-form" class="benefit-link">Buscar vuelos <i class="fas fa-arrow-right"></i></a>
-            </article>
-
-            <article class="benefit-card">
-                <div>
-                    <div class="benefit-icon"><i class="fas fa-satellite-dish"></i></div>
-                    <h3 class="benefit-title">Radar en vivo <span class="status-pill">Activo</span></h3>
-                    <p class="benefit-text">Sigue los vuelos en tiempo real sobre el mapa.</p>
-                </div>
-                <a href="{{ route('radar') }}" class="benefit-link">Abrir radar <i class="fas fa-arrow-right"></i></a>
-            </article>
-
-            <article class="benefit-card">
-                <div>
-                    <div class="benefit-icon"><i class="fas fa-bell"></i></div>
-                    <h3 class="benefit-title">Alertas de precio</h3>
-                    <p class="benefit-text">Te avisamos cuando baja el precio de tus vuelos favoritos.</p>
-                </div>
-                <a href="{{ route('favorites.show') }}" class="benefit-link">Ver mis favoritos <i
-                        class="fas fa-arrow-right"></i></a>
-            </article>
-        </div>
+        <ul class="feature-list">
+            <li>
+                <h3>Avisos de precio</h3>
+                <p>Guarda un vuelo en favoritos y te escribimos cuando baje de precio.</p>
+                <a href="{{ route('favorites.show') }}">Ver mis favoritos</a>
+            </li>
+            <li>
+                <h3>Mis vuelos</h3>
+                <p>Añade tu número de vuelo y consulta por dónde va el avión.</p>
+                <a href="{{ route('flight.tracking.index') }}">Seguir un vuelo</a>
+            </li>
+        </ul>
     </section>
 
     <section class="section container-fl">
         <div class="radar-teaser">
-            <div class="radar-teaser-grid"></div>
             <div class="radar-teaser-body">
                 <div class="radar-teaser-copy">
-                    <span class="live-badge"><span class="pulse-dot"></span>Radar de espacio aéreo en vivo</span>
                     <h2 class="radar-teaser-title">Sigue los vuelos en tiempo real sobre el mapa</h2>
                     <p class="radar-teaser-text">Consulta qué aviones están en el aire ahora mismo y sigue su posición
                         sin descargas ni instalación.</p>
                     <a href="{{ route('radar') }}" class="radar-teaser-cta">
-                        <i class="fas fa-compass"></i>Explorar radar en vivo
+                        Abrir el radar
                     </a>
                 </div>
                 <a href="{{ route('radar') }}" class="radar-teaser-visual" aria-label="Abrir el radar en vivo">
-                    <img src="{{ asset('img/flight-radar-demo.png') }}" alt="Mapa del radar con aviones sobre España"
+                    <img src="{{ asset('img/flight-radar-demo.webp') }}" alt="Mapa del radar con aviones sobre España"
+                        width="773" height="610"
                         loading="lazy">
                 </a>
             </div>
@@ -241,10 +201,10 @@
     <section class="section container-fl trust-section">
         <div class="trust-card">
             <div>
-                <h3 class="trust-title">Planifica con total confianza</h3>
-                <p class="trust-text">Encuentra los vuelos más económicos y planifica tu próximo viaje con FlyLow.</p>
+                <h2 class="trust-title">¿Tienes dudas?</h2>
+                <p class="trust-text">Resolvemos las más habituales sobre precios, alertas y tu cuenta.</p>
             </div>
-            <a href="{{ route('faq') }}" class="trust-link">Resolver mis dudas <i class="fas fa-arrow-right"></i></a>
+            <a href="{{ route('faq') }}" class="trust-link">Ver preguntas frecuentes</a>
         </div>
     </section>
 

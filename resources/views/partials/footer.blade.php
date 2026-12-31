@@ -35,7 +35,6 @@
                 <h4 class="fl-footer__title">Contacto</h4>
                 <ul class="fl-footer__list">
                     <li><a href="mailto:info@flylow.es"><i class="fas fa-envelope"></i>info@flylow.es</a></li>
-                    <li><a href="tel:+34900123456"><i class="fas fa-phone"></i>+34 900 123 456</a></li>
                     <li><a href="https://maps.google.com/?q=Gandia,Valencia" target="_blank" rel="noopener"><i
                                 class="fas fa-location-dot"></i>Gandía, Valencia</a></li>
                 </ul>

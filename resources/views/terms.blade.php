@@ -414,7 +414,7 @@
                                     </h4>
                                     <p>En caso de disputa:</p>
                                     <ol>
-                                        <li>Contacta con nuestro <a href="mailto:info@flylow.com">servicio al cliente</a>
+                                        <li>Contacta con nuestro <a href="mailto:info@flylow.es">servicio al cliente</a>
                                         </li>
                                         <li>Plataforma de Resolución de Litigios en Línea de la UE (<a
                                                 href="https://ec.europa.eu/consumers/odr" target="_blank"
@@ -430,8 +430,7 @@
                                         <a href="https://maps.google.com/?q=Gandia, Valencia" target="_blank"
                                             rel="noopener">Gandia, Valencia</a><br>
                                         <i class="fas fa-envelope me-2"></i> <a
-                                            href="mailto:info@flylow.com">info@flylow.com</a><br>
-                                        <i class="fas fa-phone me-2"></i> <a href="tel:+34900123456">+34 900 123 456</a>
+                                            href="mailto:info@flylow.es">info@flylow.es</a>
                                     </address>
                                 </div>
                             </div>

@@ -28,20 +28,13 @@ body.bg-light {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Punto pulsante de "en vivo" (home y radar) */
+/* Punto de "en vivo" (radar) */
 .pulse-dot {
     flex: 0 0 auto;
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background: var(--fl-radar);
-    animation: fl-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes fl-pulse {
-    50% {
-        opacity: 0.35;
-    }
 }
 
 /* =========================== Navegación =========================== */
@@ -196,7 +189,7 @@ body.bg-light {
 }
 
 .fl-user__text small {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -219,7 +212,7 @@ body.bg-light {
 }
 
 .fl-user__caret {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: var(--fl-ink-soft);
     transition: transform 0.2s ease;
 }
@@ -311,7 +304,7 @@ body.bg-light {
 }
 
 .fl-menu__stats span {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: var(--fl-ink-soft);
 }
 
@@ -348,7 +341,7 @@ body.bg-light {
 
 .fl-menu__list a em {
     padding: 0.1rem 0.6rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-style: normal;
     font-weight: 700;
     color: #004666;
@@ -553,89 +546,72 @@ body.bg-light {
 
 /* ============================== Cookies ============================== */
 .cookies-banner.fixed-bottom {
-    left: 1rem;
-    right: 1rem;
-    bottom: 1rem;
-    max-width: 38rem;
-    padding: 1.25rem !important;
-    border: 1px solid var(--fl-border);
-    border-radius: 0.75rem;
-    background: rgba(255, 255, 255, 0.96) !important;
-    color: var(--fl-ink) !important;
-    box-shadow: 0 20px 50px -10px rgba(10, 22, 40, 0.22);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-}
-
-@media (min-width: 576px) {
-    .cookies-banner.fixed-bottom {
-        left: auto;
-        right: 1.5rem;
-    }
-}
-
-.cookies-banner .container {
-    max-width: none;
-    padding: 0;
-}
-
-.cookies-banner h5 {
-    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+    background: #fff;
     color: var(--fl-ink);
+    border-top: 1px solid var(--fl-border);
+    box-shadow: 0 -8px 24px -12px rgba(10, 22, 40, 0.25);
 }
 
-.cookies-banner h5 i {
-    color: var(--fl-sky-dark);
+.cookies-banner__inner {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 1176px;
+    margin: 0 auto;
 }
 
 .cookies-banner p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
     color: var(--fl-ink-soft);
 }
 
-.cookies-banner .col-lg-8,
-.cookies-banner .col-lg-4 {
-    width: 100%;
-    flex: 0 0 100%;
-    max-width: 100%;
-    text-align: left !important;
+.cookies-banner__actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
 }
 
-.cookies-banner .d-flex.flex-column {
-    flex-direction: row !important;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-}
-
-.cookies-banner .btn {
-    flex-grow: 0 !important;
-    border-radius: 9999px;
-    font-weight: 600;
-    padding: 0.4rem 1rem;
-}
-
-.cookies-banner .btn-primary {
-    order: 3;
-    background: var(--fl-navy);
-    border-color: var(--fl-navy);
+.cookies-banner button {
+    min-height: 40px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
     color: #fff;
+    background: var(--fl-navy);
+    border: 1px solid var(--fl-navy);
+    border-radius: 0.6rem;
 }
 
-.cookies-banner .btn-outline-light {
-    order: 2;
-    border-color: transparent;
-    color: var(--fl-ink-soft);
+.cookies-banner button:hover {
+    background: #16263f;
 }
 
-.cookies-banner .btn-link {
-    order: 1;
-    color: var(--fl-ink-soft) !important;
-    text-decoration: none;
+.cookies-banner #configCookies {
+    color: var(--fl-ink);
+    background: #fff;
+    border-color: #cbd5e1;
 }
 
-.cookies-banner .btn-outline-light:hover,
-.cookies-banner .btn-link:hover {
+.cookies-banner #configCookies:hover {
     background: var(--fl-surface-low);
-    color: var(--fl-ink) !important;
+}
+
+@media (min-width: 768px) {
+    .cookies-banner__inner {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .cookies-banner__actions {
+        grid-template-columns: repeat(3, auto);
+    }
+
+    .cookies-banner button {
+        padding: 0.4rem 1.1rem;
+    }
 }
 
 /* Modal de preferencias de cookies */
@@ -699,7 +675,7 @@ body.bg-light {
 
 .ck-head small {
     display: block;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -788,7 +764,7 @@ body.bg-light {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     color: transparent;
     background: #dce9ff;
     border-radius: 0.35rem;
@@ -836,7 +812,7 @@ body.bg-light {
     align-items: center;
     gap: 0.35rem;
     padding: 0.1rem 0.6rem;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: var(--fl-ink-soft);
     background: var(--fl-surface-container);
@@ -1289,7 +1265,7 @@ html.fd-open {
 
 .fd-eyebrow {
     display: block;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1574,7 +1550,7 @@ html.fd-open {
 .ft-undo {
     padding: 0.25rem 0.5rem;
     font-family: inherit;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: #006591;
     background: none;

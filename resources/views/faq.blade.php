@@ -15,14 +15,13 @@
                 <li><a href="{{ route('help') }}">Centro de ayuda</a></li>
                 <li>FAQ</li>
             </ol>
-            <span class="ct-chip"><i class="fas fa-circle-question"></i>Base de conocimiento</span>
-            <h1 class="ct-title">Preguntas Frecuentes</h1>
-            <p class="ct-lead">Encuentra respuestas rápidas sobre cómo usar FlyLow</p>
+            <h1 class="ct-title">Preguntas frecuentes</h1>
+            <p class="ct-lead">Precios, alertas, seguimiento de vuelos y tu cuenta</p>
 
             <div class="faq-search ct-card">
                 <div class="faq-search-box">
                     <i class="fas fa-magnifying-glass"></i>
-                    <input type="search" id="faqSearch" placeholder="Buscar por término: «precios», «alertas», «contraseña»..."
+                    <input type="search" id="faqSearch" placeholder="Busca «precios» o «contraseña»"
                         autocomplete="off" aria-label="Buscar en las preguntas frecuentes">
                 </div>
                 <div class="faq-filters" role="group" aria-label="Filtrar por tema">
@@ -30,7 +29,7 @@
                     <button type="button" class="is-active" data-filter="all">Todas</button>
                     <button type="button" data-filter="comparacion">Vuelos</button>
                     <button type="button" data-filter="favoritos">Alertas</button>
-                    <button type="button" data-filter="tracker">Telemetría</button>
+                    <button type="button" data-filter="tracker">Flight Tracker</button>
                     <button type="button" data-filter="cuenta">Cuenta</button>
                     <button type="button" data-filter="pagos">Pagos</button>
                 </div>
@@ -42,13 +41,13 @@
         <div class="ct-layout">
             <aside class="ct-side">
                 <nav class="ct-card ct-toc" aria-label="Índice temático">
-                    <div class="ct-toc-head">Índice temático <b>5 temas</b></div>
+                    <div class="ct-toc-head">Temas</div>
                     <ol>
-                        <li><a href="#comparacion"><i class="fas fa-right-left n"></i>Comparación de vuelos<span class="c">2</span></a></li>
-                        <li><a href="#favoritos"><i class="far fa-heart n"></i>Favoritos y alertas<span class="c">1</span></a></li>
-                        <li><a href="#tracker"><i class="fas fa-plane n"></i>Flight Tracker<span class="c">1</span></a></li>
-                        <li><a href="#cuenta"><i class="far fa-user n"></i>Cuenta de usuario<span class="c">2</span></a></li>
-                        <li><a href="#pagos"><i class="far fa-credit-card n"></i>Pagos y facturación<span class="c">2</span></a></li>
+                        <li><a href="#comparacion"><i class="fas fa-right-left n"></i>Comparación de vuelos</a></li>
+                        <li><a href="#favoritos"><i class="far fa-heart n"></i>Favoritos y alertas</a></li>
+                        <li><a href="#tracker"><i class="fas fa-plane n"></i>Flight Tracker</a></li>
+                        <li><a href="#cuenta"><i class="far fa-user n"></i>Cuenta de usuario</a></li>
+                        <li><a href="#pagos"><i class="far fa-credit-card n"></i>Pagos y facturación</a></li>
                     </ol>
                 </nav>
 
@@ -64,13 +63,12 @@
                 {{-- Comparación --}}
                 <section id="comparacion" class="faq-module" data-module="comparacion">
                     <header class="faq-module-head">
-                        <span class="ico"><i class="fas fa-right-left"></i></span>
-                        <div><small>Módulo 01</small><h2>Comparación de Vuelos</h2></div>
+                        <h2>Comparación de Vuelos</h2>
                     </header>
                     <div class="faq-list" id="accordionComparacion">
                         <article class="faq-item">
                             <button class="faq-q collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComp1" aria-expanded="false">
-                                <span class="q">Q.01</span><span class="t">¿Cómo garantizan que encuentran los mejores precios?</span><i class="fas fa-chevron-down"></i>
+                                <span class="t">¿Cómo garantizan que encuentran los mejores precios?</span><i class="fas fa-chevron-down"></i>
                             </button>
                             <div id="collapseComp1" class="collapse" data-bs-parent="#accordionComparacion">
                                 <div class="faq-a">
@@ -87,7 +85,7 @@
 
                         <article class="faq-item">
                             <button class="faq-q collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComp2" aria-expanded="false">
-                                <span class="q">Q.02</span><span class="t">¿Por qué veo precios diferentes al finalizar la reserva?</span><i class="fas fa-chevron-down"></i>
+                                <span class="t">¿Por qué veo precios diferentes al finalizar la reserva?</span><i class="fas fa-chevron-down"></i>
                             </button>
                             <div id="collapseComp2" class="collapse" data-bs-parent="#accordionComparacion">
                                 <div class="faq-a">
@@ -107,13 +105,12 @@
                 {{-- Favoritos --}}
                 <section id="favoritos" class="faq-module" data-module="favoritos">
                     <header class="faq-module-head">
-                        <span class="ico"><i class="far fa-heart"></i></span>
-                        <div><small>Módulo 02</small><h2>Favoritos y Alertas</h2></div>
+                        <h2>Favoritos y Alertas</h2>
                     </header>
                     <div class="faq-list" id="accordionFavoritos">
                         <article class="faq-item">
                             <button class="faq-q collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFav1" aria-expanded="false">
-                                <span class="q">Q.03</span><span class="t">¿Cómo funcionan las alertas de precio?</span><i class="fas fa-chevron-down"></i>
+                                <span class="t">¿Cómo funcionan las alertas de precio?</span><i class="fas fa-chevron-down"></i>
                             </button>
                             <div id="collapseFav1" class="collapse" data-bs-parent="#accordionFavoritos">
                                 <div class="faq-a">
@@ -145,13 +142,12 @@
                 {{-- Flight Tracker --}}
                 <section id="tracker" class="faq-module" data-module="tracker">
                     <header class="faq-module-head">
-                        <span class="ico"><i class="fas fa-plane"></i></span>
-                        <div><small>Módulo 03</small><h2>Flight Tracker</h2></div>
+                        <h2>Flight Tracker</h2>
                     </header>
                     <div class="faq-list" id="accordionTracker">
                         <article class="faq-item">
                             <button class="faq-q collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTrack1" aria-expanded="false">
-                                <span class="q">Q.04</span><span class="t">¿Qué precisión tiene el Flight Tracker?</span><i class="fas fa-chevron-down"></i>
+                                <span class="t">¿Qué precisión tiene el Flight Tracker?</span><i class="fas fa-chevron-down"></i>
                             </button>
                             <div id="collapseTrack1" class="collapse" data-bs-parent="#accordionTracker">
                                 <div class="faq-a">
@@ -183,13 +179,12 @@
                 {{-- Cuenta --}}
                 <section id="cuenta" class="faq-module" data-module="cuenta">
                     <header class="faq-module-head">
-                        <span class="ico"><i class="far fa-user"></i></span>
-                        <div><small>Módulo 04</small><h2>Cuenta de Usuario</h2></div>
+                        <h2>Cuenta de Usuario</h2>
                     </header>
                     <div class="faq-list" id="accordionCuenta">
                         <article class="faq-item">
                             <button class="faq-q collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCuenta1" aria-expanded="false">
-                                <span class="q">Q.05</span><span class="t">¿Cómo cambio mi contraseña?</span><i class="fas fa-chevron-down"></i>
+                                <span class="t">¿Cómo cambio mi contraseña?</span><i class="fas fa-chevron-down"></i>
                             </button>
                             <div id="collapseCuenta1" class="collapse" data-bs-parent="#accordionCuenta">
                                 <div class="faq-a">
@@ -207,7 +202,7 @@
 
                         <article class="faq-item">
                             <button class="faq-q collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCuenta2" aria-expanded="false">
-                                <span class="q">Q.06</span><span class="t">¿Cómo elimino mi cuenta?</span><i class="fas fa-chevron-down"></i>
+                                <span class="t">¿Cómo elimino mi cuenta?</span><i class="fas fa-chevron-down"></i>
                             </button>
                             <div id="collapseCuenta2" class="collapse" data-bs-parent="#accordionCuenta">
                                 <div class="faq-a">
@@ -227,13 +222,12 @@
                 {{-- Pagos --}}
                 <section id="pagos" class="faq-module" data-module="pagos">
                     <header class="faq-module-head">
-                        <span class="ico"><i class="far fa-credit-card"></i></span>
-                        <div><small>Módulo 05</small><h2>Pagos y Facturación</h2></div>
+                        <h2>Pagos y Facturación</h2>
                     </header>
                     <div class="faq-list" id="accordionPagos">
                         <article class="faq-item">
                             <button class="faq-q collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePagos1" aria-expanded="false">
-                                <span class="q">Q.07</span><span class="t">¿Qué métodos de pago aceptan?</span><i class="fas fa-chevron-down"></i>
+                                <span class="t">¿Qué métodos de pago aceptan?</span><i class="fas fa-chevron-down"></i>
                             </button>
                             <div id="collapsePagos1" class="collapse" data-bs-parent="#accordionPagos">
                                 <div class="faq-a">
@@ -262,7 +256,7 @@
 
                         <article class="faq-item">
                             <button class="faq-q collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePagos2" aria-expanded="false">
-                                <span class="q">Q.08</span><span class="t">¿Cómo obtengo un recibo o factura?</span><i class="fas fa-chevron-down"></i>
+                                <span class="t">¿Cómo obtengo un recibo o factura?</span><i class="fas fa-chevron-down"></i>
                             </button>
                             <div id="collapsePagos2" class="collapse" data-bs-parent="#accordionPagos">
                                 <div class="faq-a">
@@ -287,11 +281,10 @@
 
                 <section class="ct-cta">
                     <h2>¿Sigues con dudas?</h2>
-                    <p>Nuestro equipo de expertos en vuelos está listo para ayudarte personalmente.</p>
+                    <p>Escríbenos por correo o abre el chat.</p>
                     <div class="ct-cta-actions">
-                        <a href="{{ route('help') }}" class="ct-btn ct-btn--primary"><i class="far fa-envelope"></i>Email</a>
-                        <button type="button" class="ct-btn" onclick="openChat()"><i class="far fa-comments"></i>Chat en vivo</button>
-                        <a href="tel:+34900123456" class="ct-btn"><i class="fas fa-phone"></i>+34 900 123 456</a>
+                        <a href="mailto:info@flylow.es" class="ct-btn ct-btn--primary">Enviar correo</a>
+                        <button type="button" class="ct-btn" onclick="openChat()">Abrir chat</button>
                     </div>
                 </section>
             </main>

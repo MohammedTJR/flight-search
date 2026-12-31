@@ -59,7 +59,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.3rem 0.85rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -70,7 +70,7 @@
 
 .ct-title {
     margin: 0.75rem 0 0.5rem;
-    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.03em;
@@ -137,7 +137,8 @@
 
 /* ============================ Estructura ============================ */
 .ct-body {
-    padding: 2rem 0 4rem;
+    padding-top: 2rem;
+    padding-bottom: 4rem;
 }
 
 .ct-layout {
@@ -184,16 +185,14 @@
     align-items: center;
     justify-content: space-between;
     margin-bottom: 0.75rem;
-    font-size: 0.7rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--fl-ink-soft);
+    color: var(--fl-ink);
 }
 
 .ct-toc-head b {
     padding: 0.15rem 0.6rem;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     color: #006591;
     background: #d6e8ff;
     border-radius: 9999px;
@@ -238,7 +237,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 800;
     color: #006591;
     background: #e6f0ff;
@@ -252,7 +251,7 @@
 .ct-toc a .c {
     margin-left: auto;
     padding: 0 0.5rem;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: var(--fl-ink-soft);
     background: var(--fl-surface-low);
@@ -507,7 +506,7 @@
 
 .ct-summary-card small {
     display: block;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -556,6 +555,7 @@
 }
 
 .ct-project p {
+    max-width: 70ch;
     margin: 0;
     font-size: 0.85rem;
     line-height: 1.55;

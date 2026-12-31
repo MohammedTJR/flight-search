@@ -255,7 +255,7 @@
                                             <h5 class="fw-bold text-success"><i class="fas fa-tools me-2"></i> Cómo ejercerlos</h5>
                                             <ol>
                                                 <li>Inicia sesión en <strong>Mi cuenta → Privacidad</strong></li>
-                                                <li>O envía solicitud a <a href="mailto:privacidad@flylow.com">privacidad@flylow.com</a></li>
+                                                <li>O envía solicitud a <a href="mailto:info@flylow.es">info@flylow.es</a></li>
                                                 <li>Incluye copia de DNI/pasaporte para verificación</li>
                                             </ol>
                                             <p class="mb-0">Responderemos en <strong>máximo 30 días</strong>.</p>
@@ -381,7 +381,7 @@
                 <h2>¿Tienes preguntas sobre privacidad?</h2>
                 <p>Nuestro Delegado de Protección de Datos está disponible para resolver tus dudas.</p>
                 <div class="ct-cta-actions">
-                    <a href="mailto:info@flylow.com" class="ct-btn ct-btn--primary"><i class="far fa-envelope"></i>Contactar DPO</a>
+                    <a href="mailto:info@flylow.es" class="ct-btn ct-btn--primary"><i class="far fa-envelope"></i>Contactar DPO</a>
                     <a href="{{ route('help') }}" class="ct-btn"><i class="fas fa-phone"></i>Llamar</a>
                 </div>
             </section>

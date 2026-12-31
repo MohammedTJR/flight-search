@@ -182,10 +182,8 @@
 .au-divider span {
     position: absolute;
     padding: 0 0.75rem;
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 500;
     color: var(--fl-ink-soft);
     background: #fff;
 }
@@ -216,7 +214,7 @@
 }
 
 .au-label a {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: #006591;
     text-decoration: none;
@@ -227,7 +225,7 @@
 }
 
 .au-hint {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: var(--fl-ink-soft);
 }
@@ -267,7 +265,7 @@
 }
 
 .au-input::placeholder {
-    color: #94a3b8;
+    color: #5b6b80;
 }
 
 .au-toggle {
@@ -432,6 +430,16 @@
 
 .au-switch a:hover {
     text-decoration: underline;
+}
+
+.au-radar-link {
+    position: relative;
+    z-index: 1;
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #006591;
+    text-underline-offset: 3px;
 }
 
 .au-radar-chip {

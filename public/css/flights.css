@@ -464,7 +464,7 @@ details .fr-prices-head {
     padding-bottom: 1rem;
 }
 
-/* Lista de vuelos */
+/* Vuelos: una tarjeta por vuelo, con poca separación */
 .fr-group {
     margin-bottom: 2rem;
 }
@@ -477,10 +477,8 @@ details .fr-prices-head {
 }
 
 .fr-list {
-    overflow: hidden;
-    background: #fff;
-    border: 1px solid var(--fl-border);
-    border-radius: 0.75rem;
+    display: grid;
+    gap: 0.75rem;
 }
 
 .fr-flight {
@@ -488,23 +486,24 @@ details .fr-prices-head {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.9rem 1rem;
     align-items: center;
-    /* la primera línea queda bajo el borde de la lista aunque los filtros oculten filas */
-    margin-top: -1px;
     padding: 1.1rem 1rem;
     color: var(--fl-ink);
     text-decoration: none;
-    border-top: 1px solid var(--fl-border);
-    transition: background-color 0.15s ease;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.75rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .fr-flight:hover {
     color: var(--fl-ink);
     background: #f5f9ff;
+    border-color: #006591;
 }
 
 .fr-flight:focus-visible {
     outline: 2px solid #006591;
-    outline-offset: -2px;
+    outline-offset: 2px;
 }
 
 .fr-times {

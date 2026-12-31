@@ -8,12 +8,10 @@
 
 @section('contenido')
     <div class="au-page">
-        <div class="au-glow"></div>
-
         <div class="au-card animate__animated animate__fadeIn">
             <div class="au-head">
                 <div class="au-logo"><img src="{{ asset('img/favicon.png') }}" alt="FlyLow Logo"></div>
-                <h1>Recuperar Contraseña</h1>
+                <h1>Recuperar contraseña</h1>
                 <p>Te enviaremos un enlace para restablecer tu contraseña</p>
             </div>
 
@@ -36,7 +34,7 @@
                 </div>
 
                 <button type="submit" class="au-submit">
-                    <span>Enviar enlace</span><i class="fas fa-paper-plane"></i>
+                    <span>Enviar enlace</span>
                 </button>
             </form>
 

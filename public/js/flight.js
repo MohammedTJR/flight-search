@@ -1,23 +1,27 @@
 document.addEventListener("DOMContentLoaded", function () {
+    // En móvil las fechas no caben: deja a la vista el día elegido
+    const fechas = document.querySelector(".fr-dates");
+    const activa = fechas?.querySelector(".is-active");
+    if (activa) {
+        fechas.scrollLeft += activa.getBoundingClientRect().left - fechas.getBoundingClientRect().left
+            - (fechas.clientWidth - activa.offsetWidth) / 2;
+    }
+
     const { priceData, priceLevel, priceRange } = window.flightPrices;
 
     // Nivel de precio (la API lo devuelve en inglés): etiqueta en español, color y modificador de estilo
     const niveles = {
-        low: { texto: "Bajo", color: "#10b981", icono: "fa-arrow-trend-down", clase: "is-low" },
-        typical: { texto: "Habitual", color: "#f59e0b", icono: "fa-minus", clase: "is-typical" },
-        high: { texto: "Alto", color: "#ef4444", icono: "fa-arrow-trend-up", clase: "is-high" },
+        low: { texto: "Bajo", clase: "is-low" },
+        typical: { texto: "Habitual", clase: "is-typical" },
+        high: { texto: "Alto", clase: "is-high" },
     };
     const nivel = niveles[String(priceLevel).toLowerCase()];
-    let color = "#0ea5e9";
+    const color = "#006591";
 
     const priceLevelElement = document.getElementById("priceLevel");
     if (priceLevelElement) {
         if (nivel) {
-            color = nivel.color;
-            priceLevelElement.textContent = nivel.texto + " ";
-            const icon = document.createElement("i");
-            icon.classList.add("fa-solid", nivel.icono);
-            priceLevelElement.appendChild(icon);
+            priceLevelElement.textContent = nivel.texto.toLowerCase();
             const pill = document.getElementById("priceLevelPill");
             if (pill) pill.classList.add(nivel.clase);
         } else {
@@ -45,9 +49,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const prices = priceData.map(entry => entry[1]);
 
     const ctx = canvas.getContext("2d");
-    const gradient = ctx.createLinearGradient(0, 0, 0, 260);
-    gradient.addColorStop(0, "rgba(14, 165, 233, 0.25)");
-    gradient.addColorStop(1, "rgba(14, 165, 233, 0)");
 
     new Chart(ctx, {
         type: "line",
@@ -57,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 label: "Precio histórico (€)",
                 data: prices,
                 borderColor: color,
-                backgroundColor: gradient,
+                backgroundColor: "rgba(0, 101, 145, 0.08)",
                 borderWidth: 2,
                 pointRadius: 0,
                 pointHoverRadius: 5,

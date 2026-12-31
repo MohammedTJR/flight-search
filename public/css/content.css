@@ -18,7 +18,7 @@
 /* ============================== Hero ============================== */
 .ct-hero {
     padding: 1.5rem 0 3rem;
-    background: linear-gradient(180deg, #e9f1ff 0%, var(--fl-ground) 100%);
+    background: #edf4ff;
 }
 
 .ct-crumbs {
@@ -54,18 +54,10 @@
     color: var(--fl-ink);
 }
 
-.ct-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.3rem 0.85rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #006591;
-    background: #d6e8ff;
-    border-radius: 9999px;
+.ct-date {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: #56657a;
 }
 
 .ct-title {
@@ -296,8 +288,8 @@
 
 .lg-head {
     display: flex;
-    align-items: center;
-    gap: 0.9rem;
+    align-items: baseline;
+    gap: 0.75rem;
     margin: 0 0 1.25rem;
     font-size: 1.6rem;
     font-weight: 800;
@@ -306,18 +298,7 @@
 }
 
 .lg-head span {
-    flex: 0 0 auto;
-    min-width: 2rem;
-    height: 2rem;
-    padding: 0 0.4rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.95rem;
-    font-weight: 800;
     color: #006591;
-    background: #d6e8ff;
-    border-radius: 0.5rem;
 }
 
 .lg-content p,
@@ -344,46 +325,54 @@
     letter-spacing: -0.01em;
 }
 
-.lg-content h4 {
+.lg-content h3 {
     font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.lg-content h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.lg-content p,
+.lg-content ul,
+.lg-content ol {
+    max-width: 72ch;
 }
 
 /* Tarjetas, tablas y avisos de Bootstrap con la estética nueva */
 .lg-content .card {
-    background: var(--fl-surface-low);
+    background: none;
     border: none !important;
-    border-radius: 0.75rem;
+    border-radius: 0;
     box-shadow: none !important;
 }
 
 .lg-content .card+.card {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
 }
 
 .lg-content .card-header {
-    background: transparent !important;
-    padding: 1rem 1.25rem 0;
-}
-
-.lg-content .card-header i {
-    color: #006591;
+    margin-bottom: 0.75rem;
+    padding: 0;
+    background: none !important;
 }
 
 .lg-content .card-body {
-    padding: 1.25rem;
-    /* las tablas anchas se desplazan dentro de la tarjeta en vez de desbordar la página en móvil */
+    padding: 0;
+}
+
+/* las tablas anchas se desplazan dentro de la sección en vez de desbordar la página en móvil */
+.lg-content .card-body:has(> .table) {
     overflow-x: auto;
 }
 
 .lg-content .p-4.border.rounded,
 .lg-content .p-3.border.rounded {
-    background: #fff;
-    border-color: var(--fl-border) !important;
-    border-radius: 0.75rem !important;
-}
-
-.lg-content .bg-light {
-    background: #fff !important;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
 }
 
 .lg-content .table {
@@ -450,10 +439,6 @@
     background: #006591;
 }
 
-.lg-content .border-start.border-4 {
-    border-radius: 0.5rem !important;
-}
-
 .lg-content dl dt {
     font-weight: 700;
     color: var(--fl-ink);
@@ -486,37 +471,14 @@
 }
 
 .ct-summary-card {
-    padding: 1.25rem;
-    background: #fff;
-    border-radius: 0.9rem;
-    box-shadow: var(--fl-shadow-card);
-}
-
-.ct-summary-card .ico {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 0.9rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #006591;
-    background: #e3effd;
-    border-radius: 0.6rem;
-}
-
-.ct-summary-card small {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #006591;
+    padding-top: 1rem;
+    border-top: 2px solid #006591;
 }
 
 .ct-summary-card h2 {
-    margin: 0.2rem 0 0.6rem;
-    font-size: 1.15rem;
-    font-weight: 800;
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 700;
     letter-spacing: -0.01em;
     color: var(--fl-ink);
 }
@@ -524,8 +486,8 @@
 .ct-summary-card ul {
     margin: 0;
     padding-left: 1.1rem;
-    font-size: 0.8rem;
-    line-height: 1.5;
+    font-size: 0.875rem;
+    line-height: 1.55;
     color: var(--fl-ink-soft);
 }
 

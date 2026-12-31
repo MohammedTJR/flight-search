@@ -13,34 +13,25 @@
         $monedas = ['EUR' => 'Euro (EUR €)', 'USD' => 'Dólar (USD $)', 'GBP' => 'Libra (GBP £)'];
 
         $totalBusquedas = $user->searchHistory()->count();
-        $totalSeguidos = $user->trackedFlights()->count();
+        $clasesViaje = ['economy' => 'Económica', 'premium_economy' => 'Premium Economy', 'business' => 'Business', 'first' => 'Primera clase'];
+        $frecuencias = ['immediate' => 'Al momento', 'daily' => 'Una vez al día', 'weekly' => 'Una vez por semana'];
+        $viaje = $user->travel_preferences ?? [];
+        $avisos = $user->notification_preferences ?? [];
+        $vacio = fn($texto = 'Sin rellenar') => new \Illuminate\Support\HtmlString('<span class="is-empty">' . $texto . '</span>');
     @endphp
 
     <div class="pf-page">
         <section class="pf-hero">
             <div class="pf-wrap pf-hero-inner">
-                <a href="{{ route('profile.edit') }}" class="pf-avatar" title="Cambiar foto">
-                    <img src="{{ $user->avatar ?? asset('img/default-avatar.png') }}" alt="Foto de perfil">
-                    <span><i class="fas fa-camera"></i></span>
-                </a>
+                <img class="pf-avatar" src="{{ $user->avatar ?? asset('img/default-avatar.png') }}" alt="Foto de perfil" width="80" height="80">
 
                 <div class="pf-hero-info">
-                    <h1>{{ $user->name }}
-                        @if($user->email_verified_at)
-                            <span class="pf-verified"><i class="fas fa-circle-check"></i>Verificado</span>
-                        @endif
-                    </h1>
-                    <p>
-                        <span><i class="far fa-envelope"></i>{{ $user->email }}</span>
-                        <span><i class="far fa-calendar-check"></i>Miembro desde: {{ $user->created_at->format('d/m/Y') }}</span>
-                    </p>
-                    <div class="pf-pills">
-                        <span><i class="fas fa-magnifying-glass"></i>{{ $totalBusquedas }} {{ $totalBusquedas === 1 ? 'búsqueda' : 'búsquedas' }}</span>
-                        <span><i class="fas fa-plane"></i>{{ $totalSeguidos }} {{ $totalSeguidos === 1 ? 'vuelo seguido' : 'vuelos seguidos' }}</span>
-                    </div>
+                    <h1>{{ $user->name }}</h1>
+                    <p>{{ $user->email }}{{ $user->email_verified_at ? ' (verificado)' : '' }}</p>
+                    <p>Con FlyLow desde {{ $user->created_at->locale('es')->translatedFormat('F \d\e Y') }}</p>
                 </div>
 
-                <a href="{{ route('profile.edit') }}" class="pf-btn pf-btn--light"><i class="fas fa-pen"></i>Editar perfil</a>
+                <a href="{{ route('profile.edit') }}" class="pf-btn">Editar perfil</a>
             </div>
         </section>
 
@@ -50,79 +41,41 @@
             @endif
 
             <div class="pf-grid">
-                {{-- Información básica --}}
-                <section class="pf-card">
-                    <h2><span class="ico"><i class="far fa-user"></i></span>Información básica</h2>
-                    <ul class="pf-list">
-                        <li>
-                            <span class="ico"><i class="fas fa-venus-mars"></i></span>
-                            <div><small>Género</small>
-                                <strong>{{ $user->gender ? ($generos[$user->gender] ?? ucfirst(str_replace('_', ' ', $user->gender))) : 'No especificado' }}</strong></div>
-                        </li>
-                        <li>
-                            <span class="ico"><i class="fas fa-cake-candles"></i></span>
-                            <div><small>Fecha de nacimiento</small>
-                                <strong>{{ $user->birth_date ? $user->birth_date->format('d/m/Y') : 'No especificada' }}</strong></div>
-                        </li>
-                        <li>
-                            <span class="ico"><i class="fas fa-phone"></i></span>
-                            <div><small>Teléfono</small>
-                                <strong>{{ $user->phone ?? 'No especificado' }}</strong></div>
-                        </li>
-                    </ul>
+                <section>
+                    <div class="pf-section-head"><h2>Tus datos</h2></div>
+                    <dl class="pf-dl">
+                        <div><dt>Teléfono</dt><dd>{{ $user->phone ?: $vacio() }}</dd></div>
+                        <div><dt>Fecha de nacimiento</dt><dd>{{ $user->birth_date ? $user->birth_date->format('d/m/Y') : $vacio() }}</dd></div>
+                        <div><dt>Género</dt><dd>{{ $user->gender ? ($generos[$user->gender] ?? $user->gender) : $vacio() }}</dd></div>
+                        <div><dt>País</dt><dd>{{ $user->country ? (config('countries')[$user->country] ?? $user->country) : $vacio() }}</dd></div>
+                        <div><dt>Dirección</dt><dd>{{ $user->address ?: $vacio() }}</dd></div>
+                        <div><dt>Idioma</dt><dd>{{ $user->language ? ($idiomas[$user->language] ?? $user->language) : $vacio() }}</dd></div>
+                        <div><dt>Moneda</dt><dd>{{ $user->currency ? ($monedas[$user->currency] ?? $user->currency) : $vacio() }}</dd></div>
+                    </dl>
                 </section>
 
-                {{-- Ubicación --}}
-                <section class="pf-card">
-                    <h2><span class="ico"><i class="fas fa-location-dot"></i></span>Ubicación</h2>
-                    <ul class="pf-list">
-                        <li>
-                            <span class="ico"><i class="fas fa-globe"></i></span>
-                            <div><small>País</small>
-                                <strong>{{ $user->country ? (config('countries')[$user->country] ?? $user->country) : 'No especificado' }}</strong></div>
-                        </li>
-                        <li>
-                            <span class="ico"><i class="fas fa-house"></i></span>
-                            <div><small>Dirección</small>
-                                <strong class="{{ $user->address ? '' : 'is-empty' }}">{{ $user->address ?? 'No especificada' }}</strong></div>
-                        </li>
-                    </ul>
-                </section>
-
-                {{-- Preferencias --}}
-                <section class="pf-card">
-                    <h2><span class="ico"><i class="fas fa-sliders"></i></span>Preferencias</h2>
-                    <ul class="pf-list">
-                        <li>
-                            <span class="ico"><i class="fas fa-language"></i></span>
-                            <div><small>Idioma</small>
-                                <strong>{{ $user->language ? ($idiomas[$user->language] ?? ucfirst($user->language)) : 'No especificado' }}</strong></div>
-                        </li>
-                        <li>
-                            <span class="ico"><i class="fas fa-coins"></i></span>
-                            <div><small>Moneda</small>
-                                <strong>{{ $user->currency ? ($monedas[$user->currency] ?? $user->currency) : 'No especificada' }}</strong></div>
-                        </li>
-                        <li>
-                            <span class="ico"><i class="fas fa-plane"></i></span>
-                            <div><small>Preferencias de viaje</small>
-                                <strong class="is-empty">Configura tus preferencias</strong></div>
-                            <button type="button" class="pf-btn pf-btn--soft pf-btn--sm" id="openPreferencesModal">
-                                <i class="fas fa-gear"></i>Configurar
-                            </button>
-                        </li>
-                    </ul>
+                <section>
+                    <div class="pf-section-head">
+                        <h2>Preferencias</h2>
+                        <button type="button" class="pf-btn pf-btn--sm" id="openPreferencesModal">Configurar</button>
+                    </div>
+                    <dl class="pf-dl">
+                        <div><dt>Alertas de precio</dt><dd>{{ ($avisos['price_alerts'] ?? false) ? 'Activadas' : 'Desactivadas' }}</dd></div>
+                        @if ($avisos['price_alerts'] ?? false)
+                            <div><dt>Frecuencia de los avisos</dt><dd>{{ $frecuencias[$avisos['alert_frequency'] ?? 'daily'] ?? 'Una vez al día' }}</dd></div>
+                        @endif
+                        <div><dt>Clase preferida</dt><dd>{{ $clasesViaje[$viaje['preferred_class'] ?? 'economy'] ?? 'Económica' }}</dd></div>
+                        <div><dt>Vuelos directos</dt><dd>{{ ($viaje['direct_flights'] ?? false) ? 'Preferidos' : 'Sin preferencia' }}</dd></div>
+                    </dl>
                 </section>
             </div>
 
             {{-- Historial --}}
             <section class="pf-history" id="search-history" data-total="{{ $totalBusquedas }}">
                 <header class="pf-history-head">
-                    <h2><span class="ico"><i class="fas fa-clock-rotate-left"></i></span>
-                        <span>Historial de búsquedas<small>Tus rutas consultadas recientemente</small></span></h2>
+                    <h2>Búsquedas recientes</h2>
                     @if($totalBusquedas > 0)
-                        <span class="pf-count">Mostrando <b id="showing-count">{{ min(5, $totalBusquedas) }}</b> de {{ $totalBusquedas }}
-                            búsquedas</span>
+                        <span class="pf-count"><b id="showing-count">{{ min(5, $totalBusquedas) }}</b> de {{ $totalBusquedas }}</span>
                     @endif
                 </header>
 
@@ -133,16 +86,15 @@
                     @if($totalBusquedas > 5)
                         <div class="pf-more" id="load-more-container">
                             <button type="button" class="pf-btn" id="load-more-btn" data-page="2">
-                                <i class="fas fa-rotate"></i>Cargar más búsquedas
+                                Ver más
                             </button>
                         </div>
                     @endif
                 @else
                     <div class="pf-empty">
-                        <i class="fas fa-magnifying-glass"></i>
-                        <h3>No hay búsquedas recientes</h3>
-                        <p>Tus búsquedas aparecerán aquí</p>
-                        <a href="{{ route('home') }}" class="pf-btn pf-btn--primary"><i class="fas fa-magnifying-glass"></i>Buscar vuelos</a>
+                        <h3>Todavía no has buscado vuelos</h3>
+                        <p>Aquí podrás repetir tus últimas búsquedas.</p>
+                        <a href="{{ route('home') }}" class="pf-btn pf-btn--primary">Buscar vuelos</a>
                     </div>
                 @endif
             </section>
@@ -153,7 +105,7 @@
     <div class="pf-modal" id="preferencesModal" role="dialog" aria-modal="true" aria-labelledby="preferencesTitle">
         <div class="pf-modal-box">
             <header class="pf-modal-head">
-                <h2 id="preferencesTitle"><i class="fas fa-gear"></i>Configuración de preferencias</h2>
+                <h2 id="preferencesTitle">Preferencias</h2>
                 <button type="button" class="pf-modal-close" id="closePreferencesModal" aria-label="Cerrar">&times;</button>
             </header>
 
@@ -161,7 +113,7 @@
                 <form id="preferencesForm" method="POST">
                     @csrf
                     <section class="pf-block">
-                        <h3><i class="fas fa-plane"></i>Preferencias de viaje</h3>
+                        <h3>Preferencias de viaje</h3>
                         <label class="pf-field-label" for="preferredClass">Clase de vuelo preferida</label>
                         <select class="pf-select" id="preferredClass" name="preferred_class">
                             <option value="economy" {{ ($user->travel_preferences['preferred_class'] ?? '') == 'economy' ? 'selected' : '' }}>Económica</option>
@@ -178,7 +130,7 @@
                     </section>
 
                     <section class="pf-block">
-                        <h3><i class="far fa-bell"></i>Alertas de precios</h3>
+                        <h3>Alertas de precios</h3>
                         <label class="pf-switch">
                             <input type="hidden" name="price_alerts" value="0">
                             <input type="checkbox" id="priceAlerts" name="price_alerts" value="1"
@@ -194,7 +146,7 @@
                     </section>
 
                     <section class="pf-block">
-                        <h3><i class="fas fa-cookie-bite"></i>Preferencias de cookies</h3>
+                        <h3>Preferencias de cookies</h3>
                         <label class="pf-switch is-disabled">
                             <input type="checkbox" id="essentialCookies" checked disabled>
                             <span class="track"></span><span class="txt">Cookies esenciales (obligatorias)</span>
@@ -214,7 +166,7 @@
                     </section>
 
                     <section class="pf-block">
-                        <h3><i class="far fa-comments"></i>Preferencias de chat</h3>
+                        <h3>Preferencias de chat</h3>
                         <label class="pf-switch">
                             <input type="hidden" name="enable_chat" value="0">
                             <input type="checkbox" id="enableChat" name="enable_chat" value="1"
@@ -234,7 +186,7 @@
             <footer class="pf-modal-foot">
                 <button type="button" class="pf-btn" id="cancelPreferences">Cancelar</button>
                 <button type="button" class="pf-btn pf-btn--primary" id="savePreferences">
-                    <i class="fas fa-floppy-disk"></i>Guardar cambios
+                    Guardar cambios
                 </button>
             </footer>
         </div>

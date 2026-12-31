@@ -8,13 +8,11 @@
 
 @section('contenido')
     <div class="au-page">
-        <div class="au-glow"></div>
-
-        <div class="au-card au-card--bar animate__animated animate__fadeIn">
+        <div class="au-card animate__animated animate__fadeIn">
             <div class="au-head">
                 <div class="au-logo"><img src="{{ asset('img/favicon.png') }}" alt="FlyLow Logo"></div>
-                <h1>Verifica tu Email</h1>
-                <p>Te hemos enviado un correo de verificación</p>
+                <h1>Verifica tu correo</h1>
+                <p>Pulsa el enlace que hemos enviado a <strong>{{ Auth::user()->email }}</strong></p>
             </div>
 
             @if(session('message') || session('status') === 'verification-link-sent')
@@ -23,27 +21,18 @@
                 </div>
             @endif
 
-            <div class="au-verify">
-                <p>Antes de empezar a explorar y guardar tus vuelos, confirma tu cuenta haciendo clic en el enlace que enviamos a:</p>
-
-                <span class="au-pill"><i class="far fa-envelope"></i><span>{{ Auth::user()->email }}</span></span>
-
-                <div class="au-callout">
-                    <i class="fas fa-circle-info"></i>
-                    <p>¿No ves el mensaje en tu bandeja de entrada? Revisa la carpeta de <strong>spam</strong> o promociones, o solicita un nuevo enlace.</p>
-                </div>
-            </div>
+            <p class="au-verify">¿No lo ves? Mira en spam o promociones, o pide otro enlace.</p>
 
             <form method="POST" action="{{ route('verification.send') }}" class="au-form">
                 @csrf
                 <button type="submit" class="au-submit">
-                    <i class="far fa-envelope"></i><span>Reenviar email de verificación</span>
+                    <span>Reenviar correo</span>
                 </button>
             </form>
 
             <form method="POST" action="{{ route('logout') }}" class="au-back">
                 @csrf
-                <button type="submit" class="au-linkbtn"><i class="fas fa-right-from-bracket"></i>Cerrar sesión</button>
+                <button type="submit" class="au-linkbtn">Cerrar sesión</button>
             </form>
         </div>
     </div>

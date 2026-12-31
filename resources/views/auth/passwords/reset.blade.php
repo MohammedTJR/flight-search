@@ -13,13 +13,11 @@
     @endphp
 
     <div class="au-page">
-        <div class="au-glow"></div>
-
         <div class="au-card animate__animated animate__fadeIn">
             <div class="au-head">
                 <div class="au-logo"><img src="{{ asset('img/favicon.png') }}" alt="FlyLow Logo"></div>
-                <h1>Restablecer Contraseña</h1>
-                <p>Escribe y confirma tu nueva contraseña para proteger tu cuenta y recuperar el acceso a FlyLow</p>
+                <h1>Nueva contraseña</h1>
+                <p>Escríbela dos veces y podrás volver a entrar</p>
             </div>
 
             <form method="POST" action="{{ route('password.update') }}" class="au-form au-form--top needs-validation" novalidate>
@@ -78,7 +76,7 @@
                 </div>
 
                 <button type="submit" class="au-submit">
-                    <span>Restablecer contraseña</span><i class="fas fa-key"></i>
+                    <span>Guardar contraseña</span>
                 </button>
             </form>
 

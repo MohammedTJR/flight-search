@@ -74,15 +74,15 @@
     <section class="fr-top">
         <div class="fr-wrap">
             <div class="fr-summary">
-                <div class="fr-route">
-                    <span class="fr-route-dot"></span>
-                    <span>{{ request('departure') ?: '—' }}</span>
-                    <i class="fas fa-plane"></i>
-                    <span>{{ request('arrival') ?: '—' }}</span>
+                <div>
+                    <h1 class="fr-route">
+                        <span>{{ request('departure') ?: '—' }}</span>
+                        <i class="fas fa-arrow-right" aria-label="a"></i>
+                        <span>{{ request('arrival') ?: '—' }}</span>
+                    </h1>
+                    <p>{{ $fmtFecha($fechaBase, 'D, d M Y') }}, {{ $pasajeros }} {{ $pasajeros === 1 ? 'pasajero' : 'pasajeros' }}, {{ $claseTexto }}</p>
                 </div>
-                <span class="fr-summary-item"><i class="far fa-calendar"></i>{{ $fmtFecha($fechaBase, 'D, d M Y') }}</span>
-                <span class="fr-summary-item"><i class="far fa-user"></i>{{ $pasajeros }} {{ $pasajeros === 1 ? 'pasajero' : 'pasajeros' }} · {{ $claseTexto }}</span>
-                <a href="{{ route('home') }}" class="fr-modify"><i class="fas fa-sliders"></i>Modificar búsqueda</a>
+                <a href="{{ route('home') }}" class="fr-modify">Modificar búsqueda</a>
             </div>
 
             <nav class="fr-dates" aria-label="Fecha de salida">
@@ -93,14 +93,10 @@
                         $esActivo = $i === 0;
                     @endphp
                     @if ($pasado)
-                        <span class="fr-date is-disabled">
-                            <small>{{ $fmtFecha($dia, 'D, d M') }}</small>
-                        </span>
+                        <span class="fr-date is-disabled">{{ $fmtFecha($dia, 'D, d M') }}</span>
                     @else
                         <a href="{{ route('flights', $params + ['date' => $dia->format('Y-m-d')]) }}"
-                            class="fr-date {{ $esActivo ? 'is-active' : '' }}" @if ($esActivo) aria-current="date" @endif>
-                            <small>{{ $fmtFecha($dia, 'D, d M') }}</small>
-                        </a>
+                            class="fr-date {{ $esActivo ? 'is-active' : '' }}" @if ($esActivo) aria-current="date" @endif>{{ $fmtFecha($dia, 'D, d M') }}</a>
                     @endif
                 @endfor
             </nav>
@@ -114,7 +110,6 @@
 
         @if ($noHayVuelos)
             <div class="fr-empty">
-                <i class="fas fa-plane-slash"></i>
                 <h2>No se encontraron vuelos disponibles</h2>
                 <p>Prueba con otra fecha o modifica la búsqueda.</p>
                 <a href="{{ route('home') }}" class="fr-cta">Modificar búsqueda</a>
@@ -125,13 +120,13 @@
                 <aside class="fr-filters">
                     <button class="fr-filters-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#filtersPanel"
                         aria-expanded="false" aria-controls="filtersPanel">
-                        <span><i class="fas fa-filter"></i>Filtros</span>
+                        <span>Filtros</span>
                         <i class="fas fa-chevron-down"></i>
                     </button>
 
                     <div class="collapse fr-filters-panel" id="filtersPanel">
                         <div class="fr-filters-head">
-                            <h2><i class="fas fa-filter"></i>Filtros</h2>
+                            <h2>Filtros</h2>
                             <button type="button" class="fr-reset" id="filtersReset">Restablecer</button>
                         </div>
 
@@ -174,62 +169,49 @@
                 {{-- Resultados --}}
                 <main class="fr-results">
                     <div class="fr-head">
-                        <h1 id="resultCount">{{ $todos->count() }} {{ $todos->count() === 1 ? 'vuelo encontrado' : 'vuelos encontrados' }}</h1>
-                        <p>{{ request('departure') }} → {{ request('arrival') }} · Precios en euros por pasajero</p>
+                        <h2 id="resultCount">{{ $todos->count() }} {{ $todos->count() === 1 ? 'vuelo encontrado' : 'vuelos encontrados' }}</h2>
+                        <p>{{ $pasajeros === 1 ? 'Precio para 1 pasajero' : "Precio total para {$pasajeros} pasajeros" }}, en euros</p>
                     </div>
 
-                    <div class="fr-stats">
+                    <dl class="fr-stats">
                         @if ($masBarato)
-                            <div class="fr-stat">
-                                <span class="fr-stat-label">El más barato</span>
-                                <strong>{{ $masBarato['price'] }} €</strong>
-                                @if (isset($masBarato['total_duration']))<small>{{ $fmtDuracion($masBarato['total_duration']) }}</small>@endif
-                            </div>
+                            <div><dt>Más barato</dt><dd>{{ $masBarato['price'] }} €</dd></div>
                         @endif
                         @if ($masRapido)
-                            <div class="fr-stat">
-                                <span class="fr-stat-label">El más rápido</span>
-                                <strong>{{ $fmtDuracion($masRapido['total_duration']) }}</strong>
-                                @if (isset($masRapido['price']))<small>{{ $masRapido['price'] }} €</small>@endif
-                            </div>
+                            <div><dt>Más rápido</dt><dd>{{ $fmtDuracion($masRapido['total_duration']) }}</dd></div>
                         @endif
                         @if ($salidaTemprana)
-                            <div class="fr-stat">
-                                <span class="fr-stat-label">Salida más temprana</span>
-                                <strong>{{ date('H:i', strtotime($salidaTemprana['flights'][0]['departure_airport']['time'])) }}</strong>
-                                <small>{{ $salidaTemprana['flights'][0]['departure_airport']['id'] ?? '' }}</small>
-                            </div>
+                            <div><dt>Primera salida</dt><dd>{{ date('H:i', strtotime($salidaTemprana['flights'][0]['departure_airport']['time'])) }}</dd></div>
                         @endif
-                    </div>
+                    </dl>
 
                     @if ($hayPrecios)
-                        <section class="fr-card fr-prices">
-                            <div class="fr-prices-head">
-                                <div>
-                                    <h2>Información de precios</h2>
-                                    <p>Evolución del precio de esta ruta</p>
-                                </div>
-                                <div class="fr-prices-info">
-                                    @if (isset($prices['price_level']))
-                                        <span class="fr-pill" id="priceLevelPill">Nivel: <strong id="priceLevel">{{ $prices['price_level'] }}</strong></span>
-                                    @endif
-                                    @if (isset($prices['typical_price_range']))
-                                        <span class="fr-pill">Rango típico: <strong><span id="priceRange">{{ implode(' - ', $prices['typical_price_range']) }}</span> €</strong></span>
-                                    @endif
-                                </div>
-                            </div>
-                            @if (isset($prices['price_history']))
-                                <div class="fr-chart-date" id="selectedDate">Fecha seleccionada: {{ $fechaBase->format('d/m/y') }}</div>
+                        @php
+                            $hayHistorico = !empty($prices['price_history']);
+                            [$caja, $cabecera] = $hayHistorico ? ['details', 'summary'] : ['div', 'div'];
+                        @endphp
+                        <{{ $caja }} class="fr-prices">
+                            <{{ $cabecera }} class="fr-prices-head">
+                                @if (isset($prices['price_level']))
+                                    <span class="fr-level" id="priceLevelPill">Precio de la ruta: <strong id="priceLevel">{{ $prices['price_level'] }}</strong></span>
+                                @endif
+                                @if (isset($prices['typical_price_range']))
+                                    <span>Lo habitual: <strong><span id="priceRange">{{ implode(' - ', $prices['typical_price_range']) }}</span> €</strong></span>
+                                @endif
+                                @if ($hayHistorico)<span class="fr-prices-more"></span>@endif
+                            </{{ $cabecera }}>
+                            @if ($hayHistorico)
                                 <div class="fr-chart"><canvas id="priceChart"></canvas></div>
                             @endif
-                        </section>
+                        </{{ $caja }}>
                     @endif
 
                     @foreach ($categorias as $titulo => $listaVuelos)
                         @if (!empty($listaVuelos))
                             <section class="fr-group" data-group>
-                                <h2 class="fr-group-title">{{ $titulo }}</h2>
+                                <h3 class="fr-group-title">{{ $titulo }}</h3>
 
+                                <div class="fr-list">
                                 @foreach ($listaVuelos as $flight)
                                     @if (isset($flight['flights'][0]))
                                         @php
@@ -247,9 +229,7 @@
                                             $fechaLlegada = $tLlegada ? \Carbon\Carbon::parse($tLlegada) : null;
                                             $diasDiferencia = null;
                                             if ($fechaSalida && $fechaLlegada) {
-                                                $diasDiferencia = $fechaLlegada->day < $fechaSalida->day
-                                                    ? 1
-                                                    : $fechaLlegada->day - $fechaSalida->day;
+                                                $diasDiferencia = (int) $fechaSalida->copy()->startOfDay()->diffInDays($fechaLlegada->copy()->startOfDay());
                                             }
 
                                             $aerolinea = $primerSegmento['airline'] ?? 'Aerolínea no disponible';
@@ -277,78 +257,63 @@
                                             data-stops="{{ $numEscalas }}"
                                             data-airline="{{ $aerolinea }}"
                                             data-hour="{{ $horaDecimal }}">
-                                            <div class="fr-flight-badges">
+                                            <div class="fr-airline">
+                                                @if (isset($primerSegmento['airline_logo']))
+                                                    <img src="{{ $primerSegmento['airline_logo'] }}" alt="" width="32" height="32" loading="lazy">
+                                                @else
+                                                    <span class="fr-airline-fallback"><i class="fas fa-plane"></i></span>
+                                                @endif
+                                                <div>
+                                                    <strong>{{ $aerolinea }}</strong>
+                                                    @if ($numeros)<small>{{ $numeros }}</small>@endif
+                                                    @if ($avion)<small>{{ $avion }}</small>@endif
+                                                </div>
+                                            </div>
+
+                                            <div class="fr-times">
+                                                <div class="fr-time">
+                                                    <strong>{{ $horaSalida }}</strong>
+                                                    <small>{{ $primerSegmento['departure_airport']['id'] ?? '' }}</small>
+                                                </div>
+                                                <div class="fr-line">
+                                                    @if (isset($flight['total_duration']))
+                                                        <span class="fr-line-duration">{{ $fmtDuracion($flight['total_duration']) }}</span>
+                                                    @endif
+                                                    <span class="fr-line-bar"></span>
+                                                    <span class="fr-line-stops {{ $numEscalas === 0 ? 'is-direct' : '' }}">{{ $resumenEscalas }}</span>
+                                                </div>
+                                                <div class="fr-time fr-time--end">
+                                                    <strong>{{ $horaLlegada }}
+                                                        @if ($diasDiferencia > 0)
+                                                            <sup title="{{ $diasDiferencia === 1 ? 'Llega al día siguiente' : "Llega {$diasDiferencia} días después" }}">+{{ $diasDiferencia }}</sup>
+                                                        @endif
+                                                    </strong>
+                                                    <small>{{ $ultimoSegmento['arrival_airport']['id'] ?? '' }}</small>
+                                                </div>
+                                            </div>
+
+                                            <div class="fr-buy">
                                                 @if ($precio !== null && $precio === $precioMin)
-                                                    <span class="fr-badge fr-badge--good"><i class="fas fa-tag"></i>Más barato</span>
+                                                    <span class="fr-tag">El más barato</span>
+                                                @elseif (isset($flight['total_duration']) && $flight['total_duration'] === $duracionMin)
+                                                    <span class="fr-tag">El más rápido</span>
                                                 @endif
-                                                @if (isset($flight['total_duration']) && $flight['total_duration'] === $duracionMin)
-                                                    <span class="fr-badge fr-badge--sky"><i class="fas fa-bolt"></i>Más rápido</span>
+                                                @if ($precio === null)
+                                                    <strong class="fr-price fr-price--na">Precio no disponible</strong>
+                                                @else
+                                                    <strong class="fr-price">{{ number_format($precio, 0, ',', '.') }} €</strong>
                                                 @endif
-                                                @if ($numEscalas === 0)
-                                                    <span class="fr-badge">Directo</span>
-                                                @endif
+                                                <span class="fr-select">Ver vuelo</span>
                                             </div>
-
-                                            <div class="fr-flight-main">
-                                                <div class="fr-airline">
-                                                    @if (isset($primerSegmento['airline_logo']))
-                                                        <img src="{{ $primerSegmento['airline_logo'] }}" alt="Logo de {{ $aerolinea }}" width="36" height="36" loading="lazy">
-                                                    @else
-                                                        <span class="fr-airline-fallback"><i class="fas fa-plane"></i></span>
-                                                    @endif
-                                                    <div>
-                                                        <strong>{{ $aerolinea }}</strong>
-                                                        @if ($numeros)<small>{{ $numeros }}</small>@endif
-                                                    </div>
-                                                </div>
-
-                                                <div class="fr-times">
-                                                    <div class="fr-time">
-                                                        <strong>{{ $horaSalida }}</strong>
-                                                        <small>{{ $primerSegmento['departure_airport']['id'] ?? '' }}</small>
-                                                    </div>
-                                                    <div class="fr-line">
-                                                        <span class="fr-line-duration">
-                                                            @if (isset($flight['total_duration'])){{ $fmtDuracion($flight['total_duration']) }}@else No disponible @endif
-                                                        </span>
-                                                        <span class="fr-line-bar"><i></i></span>
-                                                        <span class="fr-line-stops">{{ $resumenEscalas }}</span>
-                                                    </div>
-                                                    <div class="fr-time fr-time--end">
-                                                        <strong>{{ $horaLlegada }}
-                                                            @if ($diasDiferencia === 1)
-                                                                <sup title="Llega al día siguiente">+1</sup>
-                                                            @elseif ($diasDiferencia === 2)
-                                                                <sup title="Llega en dos días">+2</sup>
-                                                            @endif
-                                                        </strong>
-                                                        <small>{{ $ultimoSegmento['arrival_airport']['id'] ?? '' }}</small>
-                                                    </div>
-                                                </div>
-
-                                                <div class="fr-buy">
-                                                    <small>Precio por pasajero</small>
-                                                    @if ($precio === null)
-                                                        <strong class="fr-price fr-price--na">No disponible</strong>
-                                                    @else
-                                                        <strong class="fr-price">{{ $precio }}<span>€</span></strong>
-                                                    @endif
-                                                    <span class="fr-select">Seleccionar <i class="fas fa-arrow-right"></i></span>
-                                                </div>
-                                            </div>
-
-                                            @if ($avion)
-                                                <div class="fr-flight-foot"><i class="fas fa-plane-up"></i>Flota: {{ $avion }}</div>
-                                            @endif
                                         </a>
                                     @endif
                                 @endforeach
+                                </div>
                             </section>
                         @endif
                     @endforeach
 
                     <div class="fr-empty fr-empty--filters" id="filtersEmpty" hidden>
-                        <i class="fas fa-filter-circle-xmark"></i>
                         <h2>Ningún vuelo coincide con los filtros</h2>
                         <button type="button" class="fr-cta" id="filtersEmptyReset">Restablecer filtros</button>
                     </div>

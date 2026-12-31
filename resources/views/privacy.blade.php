@@ -13,19 +13,17 @@
             <li><a href="{{ route('home') }}">Inicio</a></li>
             <li>Política de Privacidad</li>
         </ol>
-        <span class="ct-chip"><i class="fas fa-shield-halved"></i>Conforme al RGPD (UE) 2016/679 y LOPDGDD 3/2018</span>
         <h1 class="ct-title">Política de Privacidad</h1>
-        <p class="ct-lead">Última actualización: 31/12/2026. En FlyLow protegemos tu privacidad y <strong>no vendemos tus datos personales</strong>.</p>
+        <p class="ct-lead">No vendemos tus datos personales. Aquí tienes qué guardamos, para qué y cómo borrarlo.</p>
+        <p class="ct-date">Última actualización: 31/12/2026</p>
         <div class="ct-actions">
-            <a href="#cookies" class="ct-btn ct-btn--primary"><i class="fas fa-cookie-bite"></i>Uso de cookies</a>
-            <a href="#control-datos" class="ct-btn"><i class="fas fa-user-shield"></i>Control de tus datos</a>
-            <button type="button" class="ct-btn ct-btn--soft" onclick="window.print()"><i class="fas fa-print"></i>Imprimir</button>
+            <a href="#cookies" class="ct-btn ct-btn--primary">Uso de cookies</a>
+            <a href="#control-datos" class="ct-btn">Control de tus datos</a>
+            <button type="button" class="ct-btn ct-btn--soft" onclick="window.print()">Imprimir</button>
         </div>
 
         <div class="ct-summary" id="resumen">
             <article class="ct-summary-card">
-                <span class="ico"><i class="fas fa-database"></i></span>
-                <small>01 / Recopilación</small>
                 <h2>Qué recopilamos</h2>
                 <ul>
                     <li>Tus búsquedas, si has iniciado sesión</li>
@@ -35,8 +33,6 @@
                 </ul>
             </article>
             <article class="ct-summary-card">
-                <span class="ico"><i class="fas fa-lock"></i></span>
-                <small>02 / Protección</small>
                 <h2>Cómo protegemos</h2>
                 <ul>
                     <li>Conexión cifrada (HTTPS)</li>
@@ -45,8 +41,6 @@
                 </ul>
             </article>
             <article class="ct-summary-card">
-                <span class="ico"><i class="fas fa-share-nodes"></i></span>
-                <small>03 / Transferencias</small>
                 <h2>Compartir datos</h2>
                 <ul>
                     <li>Chat de ayuda (Tawk.to)</li>
@@ -56,8 +50,6 @@
                 </ul>
             </article>
             <article class="ct-summary-card">
-                <span class="ico"><i class="fas fa-user-gear"></i></span>
-                <small>04 / Control</small>
                 <h2>Tus derechos</h2>
                 <ul>
                     <li>Acceso a tus datos</li>
@@ -74,7 +66,7 @@
     <div class="ct-layout">
         <aside class="ct-side">
             <nav class="ct-card ct-toc" aria-label="Índice del documento">
-                <div class="ct-toc-head">Índice del documento <b>5 secciones</b></div>
+                <div class="ct-toc-head">Índice del documento</div>
                 <ol>
                     <li><a href="#intro"><span class="n">1</span>Introducción</a></li>
                     <li><a href="#datos"><span class="n">2</span>Datos que recopilamos</a></li>
@@ -104,7 +96,7 @@
                         
                         <div class="card border-0 shadow-sm mb-4">
                             <div class="card-header bg-white border-0">
-                                <h3 class="h5 fw-bold mb-0"><i class="fas fa-user me-2"></i> Datos personales</h3>
+                                <h3 class="h5 fw-bold mb-0">Datos personales</h3>
                             </div>
                             <div class="card-body">
                                 <table class="table table-bordered">
@@ -138,13 +130,13 @@
 </tr>
                                     </tbody>
                                 </table>
-                                <p class="mb-0"><i class="fas fa-info-circle text-info me-2"></i> FlyLow no cobra ni recoge datos de pago. Si reservas, pagas en la web de la aerolínea o agencia.</p>
+                                <p class="mb-0">FlyLow no cobra ni recoge datos de pago. Si reservas, pagas en la web de la aerolínea o agencia.</p>
                             </div>
                         </div>
                         
                         <div class="card border-0 shadow-sm">
                             <div class="card-header bg-white border-0">
-                                <h3 class="h5 fw-bold mb-0"><i class="fas fa-cookie me-2"></i> Datos automáticos</h3>
+                                <h3 class="h5 fw-bold mb-0">Datos automáticos</h3>
                             </div>
                             <div class="card-body">
                                 <p>Cookies y servicios externos que intervienen al usar la web:</p>
@@ -163,7 +155,7 @@
                                     </div>
                                 </div>
                                 <div class="alert alert-light mt-3">
-                                    <i class="fas fa-tablet-alt me-2"></i> <strong>Ubicación:</strong> Si das permiso, la portada la usa para proponerte el aeropuerto más cercano. Se calcula en tu navegador y no la guardamos.
+                                    <strong>Ubicación:</strong> Si das permiso, la portada la usa para proponerte el aeropuerto más cercano. Se calcula en tu navegador y no la guardamos.
                                 </div>
                             </div>
                         </div>
@@ -178,7 +170,7 @@
                                 <div class="row g-4">
                                     <div class="col-md-6">
                                         <div class="p-4 border rounded h-100">
-                                            <h5 class="fw-bold text-primary"><i class="fas fa-check-circle me-2"></i> Usos principales</h5>
+                                            <h3>Usos principales</h3>
                                             <ul>
                                                 <li>Mantener tu cuenta y tu sesión</li>
 <li>Guardar tus favoritos, búsquedas y vuelos</li>
@@ -189,7 +181,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="p-4 border rounded h-100">
-                                            <h5 class="fw-bold text-primary"><i class="fas fa-ban me-2"></i> Lo que no hacemos</h5>
+                                            <h3>Lo que no hacemos</h3>
                                             <ul>
                                                 <li>Vender datos a terceros</li>
                                                 <li>Compartir datos sin necesidad operativa</li>
@@ -200,7 +192,7 @@
                                     </div>
                                 </div>
                                 
-                                <h4 class="fw-bold mt-5 mb-3">Bases legales según RGPD</h4>
+                                <h3 class="fw-bold mt-5 mb-3">Bases legales según RGPD</h3>
                                 <div class="table-responsive">
                                     <table class="table table-bordered">
                                         <thead class="table-light">
@@ -242,7 +234,7 @@
                                 <div class="row g-4">
                                     <div class="col-md-6">
                                         <div class="p-4 border rounded h-100">
-                                            <h5 class="fw-bold text-success"><i class="fas fa-user-edit me-2"></i> Tus derechos</h5>
+                                            <h3>Tus derechos</h3>
                                             <p>Según el RGPD tienes derecho a:</p>
                                             <ul>
                                                 <li><strong>Acceso:</strong> Solicitar copia de tus datos</li>
@@ -255,7 +247,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="p-4 border rounded h-100">
-                                            <h5 class="fw-bold text-success"><i class="fas fa-tools me-2"></i> Cómo ejercerlos</h5>
+                                            <h3>Cómo ejercerlos</h3>
                                             <ol>
                                                 <li>Corrige tus datos en <strong>Mi cuenta → Editar perfil</strong></li>
                                                 <li>Para el resto, o para eliminar tu cuenta, escribe a <a href="mailto:info@flylow.es">info@flylow.es</a></li>
@@ -266,25 +258,25 @@
                                     </div>
                                 </div>
                                 
-                                <h4 class="fw-bold mt-5 mb-3">Configuración de privacidad</h4>
+                                <h3 class="fw-bold mt-5 mb-3">Configuración de privacidad</h3>
                                 <div class="row g-3">
                                     <div class="col-md-4">
                                         <div class="p-3 border rounded bg-light h-100">
-                                            <h5 class="fw-bold"><i class="fas fa-cookie me-2"></i> Cookies</h5>
+                                            <h3>Cookies</h3>
                                             <p class="mb-0">Gestiona tus preferencias en cualquier momento:</p>
                                             <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="window.openCookiePreferences && window.openCookiePreferences()">Abrir configuración</button>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="p-3 border rounded bg-light h-100">
-                                            <h5 class="fw-bold"><i class="fas fa-bell me-2"></i> Notificaciones</h5>
+                                            <h3>Notificaciones</h3>
                                             <p class="mb-0">Activa o desactiva las alertas de precio:</p>
                                             <a href="{{ route('profile.show') }}" class="btn btn-sm btn-outline-primary mt-2">Gestionar</a>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <div class="p-3 border rounded bg-light h-100">
-                                            <h5 class="fw-bold"><i class="fas fa-user-shield me-2"></i> Seguridad</h5>
+                                            <h3>Seguridad</h3>
                                             <p class="mb-0">Cambia tu contraseña:</p>
                                             <a href="{{ route('profile.edit') }}" class="btn btn-sm btn-outline-primary mt-2">Editar perfil</a>
                                         </div>
@@ -303,26 +295,26 @@
                                 <p>Tipos de cookies:</p>
                                 <div class="row mb-4 g-3">
                                     <div class="col-md-4">
-                                        <div class="p-3 border-start border-4 border-primary bg-light rounded">
-                                            <h5 class="fw-bold">Esenciales</h5>
+                                        <div class="p-3 border rounded h-100">
+                                            <h3>Esenciales</h3>
                                             <p class="small mb-0">Funcionalidad básica (no desactivables)</p>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
-                                        <div class="p-3 border-start border-4 border-info bg-light rounded">
-                                            <h5 class="fw-bold">Chat de ayuda</h5>
+                                        <div class="p-3 border rounded h-100">
+                                            <h3>Chat de ayuda</h3>
                                             <p class="small mb-0">Las de Tawk.to, solo si abres el chat</p>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
-                                        <div class="p-3 border-start border-4 border-warning bg-light rounded">
-                                            <h5 class="fw-bold">Análisis y marketing</h5>
+                                        <div class="p-3 border rounded h-100">
+                                            <h3>Análisis y marketing</h3>
                                             <p class="small mb-0">Ahora mismo no usamos ninguna</p>
                                         </div>
                                     </div>
                                 </div>
                                 
-                                <h4 class="fw-bold mb-3">Cookies que utilizamos</h4>
+                                <h3 class="fw-bold mb-3">Cookies que utilizamos</h3>
                                 <div class="table-responsive">
                                     <table class="table table-bordered">
                                         <thead class="table-light">
@@ -363,14 +355,13 @@
                                 </div>
                                 
                                 <div class="alert alert-info mt-4">
-                                    <i class="fas fa-info-circle me-2"></i> Tu elección se guarda en tu navegador (cookiePreferences). Puedes cambiarla en cualquier momento haciendo clic en <strong>"Configuración de Cookies"</strong> en el pie de página.
+                                    Tu elección se guarda en tu navegador (cookiePreferences). Puedes cambiarla en cualquier momento haciendo clic en <strong>"Configuración de Cookies"</strong> en el pie de página.
                                 </div>
                             </div>
                         </div>
                     </section>
 
             <div class="ct-project">
-                <i class="fas fa-circle-info"></i>
                 <div>
                     <h2>Nota importante sobre este proyecto</h2>
                     <p>Esta aplicación forma parte de un Proyecto de Fin de Ciclo (PFC). El contenido combina

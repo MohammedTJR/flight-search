@@ -13,12 +13,12 @@
                 <li><a href="{{ route('home') }}">Inicio</a></li>
                 <li>Términos y Condiciones</li>
             </ol>
-            <span class="ct-chip"><i class="far fa-file-lines"></i>Última actualización: 31/12/2026</span>
             <h1 class="ct-title">Términos y Condiciones</h1>
             <p class="ct-lead">Condiciones que regulan el uso del sitio web FlyLow, un comparador de vuelos independiente.</p>
+            <p class="ct-date">Última actualización: 31/12/2026</p>
             <div class="ct-actions">
-                <a href="{{ route('privacy') }}" class="ct-btn ct-btn--primary"><i class="fas fa-shield-halved"></i>Política de Privacidad</a>
-                <button type="button" class="ct-btn ct-btn--soft" onclick="window.print()"><i class="fas fa-print"></i>Imprimir</button>
+                <a href="{{ route('privacy') }}" class="ct-btn ct-btn--primary">Política de Privacidad</a>
+                <button type="button" class="ct-btn ct-btn--soft" onclick="window.print()">Imprimir</button>
             </div>
         </div>
     </section>
@@ -27,7 +27,7 @@
         <div class="ct-layout">
             <aside class="ct-side">
                 <nav class="ct-card ct-toc" aria-label="Índice de cláusulas">
-                    <div class="ct-toc-head">Índice de cláusulas <b>8 artículos</b></div>
+                    <div class="ct-toc-head">Índice de cláusulas</div>
                     <ol>
                         <li><a href="#preambulo"><span class="n">§</span>Introducción</a></li>
                         <li><a href="#definiciones"><span class="n">1</span>Definiciones</a></li>
@@ -46,7 +46,7 @@
                         <!-- Introducción -->
                         <section id="preambulo" class="lg-section">
                             <div class="alert alert-warning">
-                                <i class="fas fa-exclamation-triangle me-2"></i> <strong>Importante:</strong> Al utilizar
+                                <strong>Importante:</strong> Al utilizar
                                 FlyLow, aceptas estos Términos y Condiciones en su totalidad. Si no estás de acuerdo, no
                                 utilices nuestro servicio.
                             </div>
@@ -90,8 +90,7 @@
 
                             <div class="card border-0 shadow-sm mb-4">
                                 <div class="card-header bg-white border-0">
-                                    <h3 class="h5 fw-bold mb-0"><i class="fas fa-check-circle text-success me-2"></i>
-                                        Requisitos</h3>
+                                    <h3 class="h5 fw-bold mb-0">Requisitos</h3>
                                 </div>
                                 <div class="card-body">
                                     <ul>
@@ -108,7 +107,7 @@
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-header bg-white border-0">
-                                    <h3 class="h5 fw-bold mb-0"><i class="fas fa-ban text-danger me-2"></i> Prohibiciones
+                                    <h3 class="h5 fw-bold mb-0">Prohibiciones
                                     </h3>
                                 </div>
                                 <div class="card-body">
@@ -129,7 +128,7 @@
                                         </div>
                                     </div>
                                     <div class="alert alert-danger mt-3 mb-0">
-                                        <i class="fas fa-exclamation-circle me-2"></i> El incumplimiento puede resultar en
+                                        El incumplimiento puede resultar en
                                         la <strong>terminación inmediata</strong> de tu acceso al Servicio.
                                     </div>
                                 </div>
@@ -142,17 +141,17 @@
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h4 class="fw-bold mb-3">3.1 Proceso de Reserva</h4>
+                                    <h3 class="fw-bold mb-3">3.1 Proceso de Reserva</h3>
                                     <p>FlyLow compara vuelos y te enlaza con la web del Proveedor que elijas. <strong>Allí
                                             haces la reserva y el pago</strong>: FlyLow no cobra nada ni emite billetes. El
                                         contrato de transporte se celebra directamente con la aerolínea.</p>
 
                                     <div class="alert alert-info">
-                                        <i class="fas fa-info-circle me-2"></i> <strong>Importante:</strong> No vendemos
+                                        <strong>Importante:</strong> No vendemos
                                         billetes de avión ni somos una agencia de viajes. Somos un comparador independiente.
                                     </div>
 
-                                    <h4 class="fw-bold mt-4 mb-3">3.2 Confirmación</h4>
+                                    <h3 class="fw-bold mt-4 mb-3">3.2 Confirmación</h3>
                                     <p>La reserva solo se considera confirmada cuando:</p>
                                     <ol>
                                         <li>Recibes el <strong>email de confirmación</strong> de la aerolínea/agencia</li>
@@ -160,10 +159,10 @@
                                         <li>Obtienes un <strong>localizador válido</strong></li>
                                     </ol>
 
-                                    <h4 class="fw-bold mt-4 mb-3">3.3 Cancelaciones y Cambios</h4>
+                                    <h3 class="fw-bold mt-4 mb-3">3.3 Cancelaciones y Cambios</h3>
                                     <p>Dependen de la aerolínea o agencia y de la tarifa que contrates. FlyLow no puede
                                         cambiar, cancelar ni reembolsar una reserva: pídelo al Proveedor con el que la hiciste.</p>
-                                    <p class="mt-3"><i class="fas fa-external-link-alt me-2"></i> Consulta siempre las
+                                    <p class="mt-3">Consulta siempre las
                                         <strong>Condiciones de Transporte</strong> específicas de tu aerolínea.</p>
                                 </div>
                             </div>
@@ -175,7 +174,7 @@
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h4 class="fw-bold mb-3">4.1 Exactitud de Precios</h4>
+                                    <h3 class="fw-bold mb-3">4.1 Exactitud de Precios</h3>
                                     <p>Los precios mostrados son <strong>orientativos</strong> y proceden de fuentes
                                         externas. FlyLow:</p>
                                     <ul>
@@ -184,30 +183,28 @@
                                         <li>No fija los precios, que pueden cambiar en cualquier momento</li>
                                     </ul>
 
-                                    <h4 class="fw-bold mt-4 mb-3">4.2 Precio Final</h4>
+                                    <h3 class="fw-bold mt-4 mb-3">4.2 Precio Final</h3>
                                     <p>El precio final y lo que incluye los fija el Proveedor. El equipaje, la elección de
                                         asiento y otros extras pueden no estar incluidos en el precio que ves en FlyLow. Revísalo
                                         antes de pagar.</p>
 
-                                    <h4 class="fw-bold mt-4 mb-3">4.3 Factores que Afectan el Precio</h4>
+                                    <h3 class="fw-bold mt-4 mb-3">4.3 Factores que Afectan el Precio</h3>
                                     <div class="row g-3">
                                         <div class="col-md-4">
                                             <div class="p-3 border rounded bg-light h-100">
-                                                <h5 class="fw-bold"><i class="fas fa-calendar-alt text-primary me-2"></i>
-                                                    Temporalidad</h5>
+                                                <h4>Temporalidad</h4>
                                                 <p class="mb-0">Los precios pueden variar según la temporada, el día y la hora del vuelo.</p>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="p-3 border rounded bg-light h-100">
-                                                <h5 class="fw-bold"><i class="fas fa-users text-info me-2"></i> Demanda</h5>
+                                                <h4>Demanda</h4>
                                                 <p class="mb-0">Los precios suelen subir cuando quedan pocos asientos.</p>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="p-3 border rounded bg-light h-100">
-                                                <h5 class="fw-bold"><i class="fas fa-cog text-warning me-2"></i>
-                                                    Configuración</h5>
+                                                <h4>Configuración</h4>
                                                 <p class="mb-0">Opciones como equipaje, asientos y seguros afectan el precio
                                                     final.</p>
                                             </div>
@@ -223,7 +220,7 @@
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h4 class="fw-bold mb-3">5.1 Derechos de FlyLow</h4>
+                                    <h3 class="fw-bold mb-3">5.1 Derechos de FlyLow</h3>
                                     <p>Todos los elementos del Servicio son propiedad de FlyLow o se utilizan con licencia:
                                     </p>
                                     <div class="row">
@@ -244,7 +241,7 @@
                                     <p>Los datos de vuelos, las posiciones de los aviones, los mapas y las marcas de las aerolíneas
                                         pertenecen a sus respectivos titulares.</p>
 
-                                    <h4 class="fw-bold mt-4 mb-3">5.2 Licencia Limitada</h4>
+                                    <h3 class="fw-bold mt-4 mb-3">5.2 Licencia Limitada</h3>
                                     <p>Concedemos una licencia <strong>no exclusiva, intransferible y revocable</strong>
                                         para:</p>
                                     <ol>
@@ -253,7 +250,7 @@
                                         <li>Acceder a las webs de los Proveedores desde nuestros enlaces</li>
                                     </ol>
                                     <div class="alert alert-warning mt-3">
-                                        <i class="fas fa-exclamation-triangle me-2"></i> <strong>Prohibido:</strong>
+                                        <strong>Prohibido:</strong>
                                         Cualquier uso comercial no autorizado, incluyendo scraping, minería de datos o
                                         reproducción masiva de contenido.
                                     </div>
@@ -267,7 +264,7 @@
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h4 class="fw-bold mb-3">6.1 Alcance del Servicio</h4>
+                                    <h3 class="fw-bold mb-3">6.1 Alcance del Servicio</h3>
                                     <p>FlyLow es un <strong>comparador independiente</strong> y no participa en:</p>
                                     <ul>
                                         <li>Contratos de transporte aéreo</li>
@@ -275,7 +272,7 @@
                                         <li>Servicio al cliente post-venta</li>
                                     </ul>
 
-                                    <h4 class="fw-bold mt-4 mb-3">6.2 Exclusiones</h4>
+                                    <h3 class="fw-bold mt-4 mb-3">6.2 Exclusiones</h3>
                                     <p>No nos hacemos responsables por:</p>
                                     <div class="row">
                                         <div class="col-md-6">
@@ -294,7 +291,7 @@
                                         </div>
                                     </div>
 
-                                    <h4 class="fw-bold mt-4 mb-3">6.3 Responsabilidad Máxima</h4>
+                                    <h3 class="fw-bold mt-4 mb-3">6.3 Responsabilidad Máxima</h3>
                                     <p>En caso de responsabilidad demostrada, nuestra obligación se limitará al
                                         <strong>menor</strong> de:</p>
                                     <ol>
@@ -311,7 +308,7 @@
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h4 class="fw-bold mb-3">Cambios en los Términos</h4>
+                                    <h3 class="fw-bold mb-3">Cambios en los Términos</h3>
                                     <p>Nos reservamos el derecho de modificar estos Términos en cualquier momento:</p>
                                     <ul>
                                         <li>Los cambios entrarán en vigor al publicarse</li>
@@ -328,7 +325,7 @@
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h4 class="fw-bold mb-3" id="legislacion-aplicable">8.1 Legislación Aplicable</h4>
+                                    <h3 class="fw-bold mb-3" id="legislacion-aplicable">8.1 Legislación Aplicable</h3>
                                     <p>Estos Términos se rigen por:</p>
                                     <ul>
                                         <li>Ley española (para usuarios en España)</li>
@@ -336,8 +333,7 @@
                                         <li>Directiva (UE) 2015/2302 sobre viajes combinados</li>
                                     </ul>
 
-                                    <h4 class="fw-bold mt-4 mb-3" id="resolucion-conflictos">8.2 Resolución de Conflictos
-                                    </h4>
+                                    <h3 class="fw-bold mt-4 mb-3" id="resolucion-conflictos">8.2 Resolución de Conflictos</h3>
                                     <p>En caso de disputa:</p>
                                     <ol>
                                         <li>Contacta con nuestro <a href="mailto:info@flylow.es">servicio al cliente</a>
@@ -346,13 +342,13 @@
                                                 target="_blank" rel="noopener">Madrid (España)</a></li>
                                     </ol>
 
-                                    <h4 class="fw-bold mt-4 mb-3" id="contacto-legal">8.3 Contacto</h4>
+                                    <h3 class="fw-bold mt-4 mb-3" id="contacto-legal">8.3 Contacto</h3>
                                     <p>Para cuestiones legales:</p>
                                     <address>
                                         <strong>MOTJR</strong><br>
                                         <a href="https://maps.google.com/?q=Gandia, Valencia" target="_blank"
                                             rel="noopener">Gandia, Valencia</a><br>
-                                        <i class="fas fa-envelope me-2"></i> <a
+                                        <a
                                             href="mailto:info@flylow.es">info@flylow.es</a>
                                     </address>
                                 </div>
@@ -360,7 +356,6 @@
                         </section>
 
                 <div class="ct-project">
-                    <i class="fas fa-circle-info"></i>
                     <div>
                         <h2>Nota importante sobre este proyecto</h2>
                         <p>Esta aplicación forma parte de un Proyecto de Fin de Ciclo (PFC). El contenido combina

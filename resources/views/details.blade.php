@@ -43,20 +43,41 @@
         <div id="alert-area">
             @if(session()->has('price_changed'))
                 <div class="alert alert-info alert-dismissible fade show" role="alert">
-                    <strong>¡El precio ha cambiado!</strong> El precio anterior era €{{ session('price_changed')['old_price'] }}
-                    y ahora es €{{ session('price_changed')['new_price'] }}.
+                    <strong>¡El precio ha cambiado!</strong> El precio anterior era {{ number_format((float) session('price_changed')['old_price'], 0, ',', '.') }} €
+                    y ahora es {{ number_format((float) session('price_changed')['new_price'], 0, ',', '.') }} €.
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 </div>
             @endif
         </div>
 
+        <a href="javascript:history.back()" class="dt-back"><i class="fas fa-arrow-left"></i>Volver a los resultados</a>
+
         <header class="dt-head">
             <div>
-                <a href="javascript:history.back()" class="dt-back"><i class="fas fa-arrow-left"></i>Volver a los resultados</a>
-                <h1>Detalles del vuelo <span>{{ $numeroVuelo }}</span></h1>
+                <h1>{{ $origen['id'] ?? '—' }} <i class="fas fa-arrow-right" aria-label="a"></i> {{ $destino['id'] ?? '—' }}</h1>
+                <p class="dt-airline">
+                    @if ($logo)
+                        <img src="{{ $logo }}" alt="" width="28" height="28">
+                    @endif
+                    <span><strong>{{ $aerolineas->implode(' + ') ?: 'Aerolínea no disponible' }}</strong>, vuelo {{ $numeroVuelo }}</span>
+                </p>
             </div>
+            <div class="dt-total">
+                <strong class="dt-price">{{ isset($flight['price']) ? number_format($flight['price'], 0, ',', '.') . ' €' : 'Precio no disponible' }}</strong>
+                {{-- El precio de Google Flights es el total de la búsqueda, no por pasajero --}}
+                @if (request()->is('vuelo/*') && session()->has('search_params'))
+                    @php
+                        $pax = collect(['adults', 'children', 'infants_in_seat', 'infants_on_lap'])->sum(fn($k) => (int) session("search_params.$k", 0));
+                    @endphp
+                    <small>{{ $pax === 1 ? 'para 1 pasajero' : "en total para {$pax} pasajeros" }}</small>
+                @endif
+            </div>
+        </header>
 
             <div class="dt-actions">
+                @if ($opciones->isNotEmpty())
+                    <a href="#reservas" class="dt-btn dt-btn--primary">Ver opciones de reserva</a>
+                @endif
                 @auth
                     @php
                         $favorite = auth()->user()->favoriteFlights()
@@ -103,111 +124,56 @@
                         <i class="far fa-heart"></i>Guardar como favorito
                     </a>
                 @endauth
-                <a href="{{ route('radar') }}" class="dt-btn dt-btn--dark"><i class="fas fa-satellite-dish"></i>Ver en radar</a>
+                <a href="{{ route('radar') }}" class="dt-btn">Abrir el radar</a>
             </div>
-        </header>
 
         {{-- Resumen --}}
-        <section class="dt-card dt-hero">
-            <div class="dt-hero-top">
-                <div class="dt-hero-airline">
-                    @if ($logo)
-                        <img src="{{ $logo }}" alt="Logo de {{ $aerolineas->first() }}" width="56" height="56">
-                    @else
-                        <span class="dt-logo-fallback"><i class="fas fa-plane"></i></span>
-                    @endif
-                    <div>
-                        <h2>{{ $aerolineas->implode(' + ') ?: 'Aerolínea no disponible' }}
-                            <small>({{ $numeroVuelo }})</small></h2>
-                        <p>{{ $origen['name'] ?? '' }} ({{ $origen['id'] ?? '—' }}) → {{ $destino['name'] ?? '' }} ({{ $destino['id'] ?? '—' }})</p>
-                    </div>
-                </div>
-
-                <div class="dt-hero-price">
-                    <span>Precio</span>
-                    <strong>{{ $flight['price'] ?? 'N/A' }}<em>€</em></strong>
-                    @if ($opciones->isNotEmpty())
-                        <a href="#reservas" class="dt-btn dt-btn--dark">Ver opciones de reserva</a>
-                    @endif
-                </div>
-            </div>
-
-            <div class="dt-tiles">
-                <div class="dt-tile">
-                    <i class="far fa-clock"></i>
-                    <div><small>Duración total</small><strong>{{ $fmtDur($flight['total_duration'] ?? 0) }}</strong></div>
-                </div>
-                <div class="dt-tile">
-                    <i class="fas fa-route"></i>
-                    <div><small>Escalas</small><strong>{{ $resumenEscalas }}</strong></div>
-                </div>
-                <div class="dt-tile">
-                    <i class="fas fa-plane-departure"></i>
-                    <div><small>Salida</small><strong>{{ $fmtHora($origen['time'] ?? null) }} · {{ $fmtDia($origen['time'] ?? null) }}</strong></div>
-                </div>
-                <div class="dt-tile">
-                    <i class="fas fa-plane-arrival"></i>
-                    <div><small>Llegada</small><strong>{{ $fmtHora($destino['time'] ?? null) }} · {{ $fmtDia($destino['time'] ?? null) }}</strong></div>
-                </div>
-            </div>
-        </section>
+        <dl class="dt-facts">
+            <div><dt>Salida</dt><dd>{{ $fmtHora($origen['time'] ?? null) }}, {{ $fmtDia($origen['time'] ?? null) }}</dd></div>
+            <div><dt>Llegada</dt><dd>{{ $fmtHora($destino['time'] ?? null) }}, {{ $fmtDia($destino['time'] ?? null) }}</dd></div>
+            <div><dt>Duración</dt><dd>{{ $fmtDur($flight['total_duration'] ?? 0) }}</dd></div>
+            <div><dt>Escalas</dt><dd>{{ $resumenEscalas }}</dd></div>
+        </dl>
 
         {{-- Itinerario --}}
-        <section class="dt-card">
+        <section class="dt-section">
             <div class="dt-section-head">
-                <h3><i class="fas fa-route"></i>Itinerario</h3>
-                <span>Horarios en hora local de cada aeropuerto</span>
+                <h2>Itinerario</h2>
+                <span>Horas locales de cada aeropuerto</span>
             </div>
 
             <ol class="dt-timeline">
                 @foreach ($segmentos as $i => $segmento)
-                    <li class="dt-segment">
-                        <div class="dt-segment-head">
-                            <span class="dt-segment-tag">Segmento {{ $i + 1 }}</span>
-                            <strong>{{ $segmento['airline'] ?? 'N/A' }} · Vuelo {{ $segmento['flight_number'] ?? 'N/A' }}</strong>
-                            @if (!empty($segmento['travel_class']))<span class="dt-segment-class">Clase {{ $segmento['travel_class'] }}</span>@endif
-                        </div>
-
+                    <li>
                         <div class="dt-leg">
-                            <div class="dt-leg-end">
-                                <strong>{{ $fmtHora($segmento['departure_airport']['time'] ?? null) }}</strong>
-                                <span class="dt-leg-day">{{ $fmtDia($segmento['departure_airport']['time'] ?? null) }}</span>
-                                <p>{{ $segmento['departure_airport']['name'] ?? 'N/A' }} ({{ $segmento['departure_airport']['id'] ?? 'N/A' }})</p>
+                            <div class="dt-stop">
+                                <time>{{ $fmtHora($segmento['departure_airport']['time'] ?? null) }}</time>
+                                <b>{{ $segmento['departure_airport']['name'] ?? 'N/A' }} ({{ $segmento['departure_airport']['id'] ?? 'N/A' }})</b>
+                                <small>{{ $fmtDia($segmento['departure_airport']['time'] ?? null) }}</small>
                             </div>
-                            <div class="dt-leg-mid">
-                                <span>{{ $fmtDur($segmento['duration'] ?? 0) }} de vuelo</span>
-                                <div class="dt-leg-bar"><i class="fas fa-plane"></i></div>
-                                @if (!empty($segmento['overnight']))<small>Vuelo nocturno</small>@endif
+                            <div class="dt-leg-info">
+                                <p><strong>{{ $segmento['airline'] ?? 'N/A' }} {{ $segmento['flight_number'] ?? '' }}</strong>, {{ $fmtDur($segmento['duration'] ?? 0) }} de vuelo{{ !empty($segmento['overnight']) ? ' (nocturno)' : '' }}</p>
+                                <p>{{ collect([$segmento['airplane'] ?? null, !empty($segmento['travel_class']) ? 'clase ' . $segmento['travel_class'] : null])->filter()->implode(', ') }}</p>
+                                @php
+                                    // Google ya incluye el espacio para las piernas entre los extras
+                                    $extras = collect($segmento['extensions'] ?? []);
+                                    if ($extras->isEmpty() && !empty($segmento['legroom'])) {
+                                        $extras->push('Espacio para las piernas: ' . $segmento['legroom']);
+                                    }
+                                @endphp
+                                @if ($extras->isNotEmpty())<p>{{ $extras->implode(' · ') }}</p>@endif
                             </div>
-                            <div class="dt-leg-end dt-leg-end--right">
-                                <strong>{{ $fmtHora($segmento['arrival_airport']['time'] ?? null) }}</strong>
-                                <span class="dt-leg-day">{{ $fmtDia($segmento['arrival_airport']['time'] ?? null) }}</span>
-                                <p>{{ $segmento['arrival_airport']['name'] ?? 'N/A' }} ({{ $segmento['arrival_airport']['id'] ?? 'N/A' }})</p>
+                            <div class="dt-stop">
+                                <time>{{ $fmtHora($segmento['arrival_airport']['time'] ?? null) }}</time>
+                                <b>{{ $segmento['arrival_airport']['name'] ?? 'N/A' }} ({{ $segmento['arrival_airport']['id'] ?? 'N/A' }})</b>
+                                <small>{{ $fmtDia($segmento['arrival_airport']['time'] ?? null) }}</small>
                             </div>
                         </div>
-
-                        <div class="dt-facts">
-                            <div><small>Aeronave</small><strong>{{ $segmento['airplane'] ?? 'N/A' }}</strong></div>
-                            <div><small>Espacio para piernas</small><strong>{{ $segmento['legroom'] ?? 'N/A' }}</strong></div>
-                        </div>
-
-                        @if (!empty($segmento['extensions']))
-                            <ul class="dt-chips">
-                                @foreach ($segmento['extensions'] as $extra)
-                                    <li>{{ $extra }}</li>
-                                @endforeach
-                            </ul>
-                        @endif
 
                         @if (isset($escalas[$i]) && $i < count($segmentos) - 1)
                             @php $escala = $escalas[$i]; @endphp
-                            <div class="dt-layover">
-                                <i class="fas fa-person-walking-luggage"></i>
-                                <div>
-                                    <strong>Escala de {{ $fmtDur($escala['duration'] ?? 0) }} en {{ $escala['name'] ?? ($escala['id'] ?? '') }}@if(!empty($escala['id'])) ({{ $escala['id'] }})@endif</strong>
-                                    @if (!empty($escala['overnight']))<small>Escala con noche incluida</small>@endif
-                                </div>
-                            </div>
+                            <p class="dt-layover"><strong>Escala de {{ $fmtDur($escala['duration'] ?? 0) }}</strong>
+                                en {{ $escala['name'] ?? ($escala['id'] ?? '') }}{{ !empty($escala['overnight']) ? ', con noche incluida' : '' }}</p>
                         @endif
                     </li>
                 @endforeach
@@ -216,9 +182,9 @@
 
         {{-- Opciones de reserva --}}
         @if ($opciones->isNotEmpty())
-            <section class="dt-card" id="reservas">
+            <section class="dt-section" id="reservas">
                 <div class="dt-section-head">
-                    <h3><i class="fas fa-cart-shopping"></i>Opciones de reserva</h3>
+                    <h2>Opciones de reserva</h2>
                     <span>{{ $opciones->count() }} {{ $opciones->count() === 1 ? 'proveedor' : 'proveedores' }}</span>
                 </div>
 
@@ -228,36 +194,24 @@
                             $o = $option['together'] ?? [];
                             $precioOpcion = $o['price'] ?? null;
                         @endphp
-                        <div class="dt-option {{ $precioOpcion !== null && $precioOpcion === $precioMinOpcion ? 'is-best' : '' }}">
+                        <div class="dt-option">
                             <div class="dt-option-provider">
                                 @if(!empty($o['airline_logos']))
-                                    <img src="{{ $o['airline_logos'][0] }}" alt="{{ $o['book_with'] ?? '' }}" width="40" height="40" loading="lazy">
-                                @else
-                                    <span class="dt-logo-fallback dt-logo-fallback--sm"><i class="fas fa-store"></i></span>
+                                    <img src="{{ $o['airline_logos'][0] }}" alt="" width="32" height="32" loading="lazy">
                                 @endif
                                 <div>
-                                    <strong>{{ $o['book_with'] ?? 'Proveedor' }}
-                                        @if ($precioOpcion !== null && $precioOpcion === $precioMinOpcion)<span class="dt-best">Mejor precio</span>@endif
-                                    </strong>
+                                    <strong>{{ $o['book_with'] ?? 'Proveedor' }}</strong>
                                     @if(isset($o['option_title']))<small>{{ $o['option_title'] }}</small>@endif
                                 </div>
                             </div>
 
                             <div class="dt-option-details">
-                                @if(isset($o['extensions']) && is_array($o['extensions']))
-                                    <ul>
-                                        @foreach($o['extensions'] as $extension)
-                                            <li><i class="fas fa-check"></i>{{ $extension }}</li>
-                                        @endforeach
-                                    </ul>
-                                @endif
-                                @if(isset($o['baggage_prices']))
-                                    <p><i class="fas fa-suitcase"></i>{{ implode(', ', $o['baggage_prices']) }}</p>
-                                @endif
+                                {{ collect($o['extensions'] ?? [])->merge($o['baggage_prices'] ?? [])->implode(' · ') }}
                             </div>
 
                             <div class="dt-option-price">
-                                <strong>€{{ number_format($precioOpcion ?? 0, 2) }}</strong>
+                                @if ($opciones->count() > 1 && $precioOpcion !== null && $precioOpcion === $precioMinOpcion)<small class="dt-best">Mejor precio</small>@endif
+                                <strong>{{ $precioOpcion !== null ? number_format($precioOpcion, 0, ',', '.') . ' €' : 'Sin precio' }}</strong>
                                 @if(isset($o['local_prices']))
                                     <small>
                                         @foreach($o['local_prices'] as $localPrice)
@@ -279,9 +233,7 @@
                                             <input type="hidden" name="{{ $name }}" value="{{ $value }}">
                                         @endforeach
 
-                                        <button type="submit" class="dt-reserve">
-                                            Reservar <i class="fas fa-arrow-up-right-from-square"></i>
-                                        </button>
+                                        <button type="submit" class="dt-btn dt-btn--primary">Reservar</button>
                                     </form>
                                 @endif
                             </div>
@@ -297,46 +249,24 @@
                 $esteVuelo = (int) $carbono['this_flight'];
                 $tipico = (int) ($carbono['typical_for_this_route'] ?? 0);
                 $diferencia = $carbono['difference_percent'] ?? null;
-                $porcentaje = $tipico > 0 ? min(100, round($esteVuelo / $tipico * 100)) : null;
             @endphp
-            <section class="dt-card">
-                <div class="dt-section-head">
-                    <h3><i class="fas fa-leaf"></i>Emisiones de CO₂</h3>
-                    @if ($diferencia !== null)
-                        <span class="dt-pill {{ $diferencia <= 0 ? 'is-good' : 'is-bad' }}">
-                            <i class="fas {{ $diferencia <= 0 ? 'fa-arrow-trend-down' : 'fa-arrow-trend-up' }}"></i>
-                            {{ $diferencia > 0 ? '+' : '' }}{{ $diferencia }}% respecto al promedio de la ruta
-                        </span>
+            <section class="dt-section">
+                <div class="dt-section-head"><h2>Emisiones de CO₂</h2></div>
+                <p class="dt-co2">
+                    Este vuelo emite unos <strong>{{ number_format($esteVuelo / 1000, 0, ',', '.') }} kg</strong>.
+                    @if ($diferencia !== null && $tipico > 0)
+                        @if ((int) $diferencia === 0)
+                            Es lo habitual en esta ruta.
+                        @else
+                            Es un <span class="{{ $diferencia < 0 ? 'is-good' : 'is-bad' }}">{{ abs($diferencia) }} % {{ $diferencia < 0 ? 'menos' : 'más' }}</span>
+                            que la media de la ruta ({{ number_format($tipico / 1000, 0, ',', '.') }} kg).
+                        @endif
                     @endif
-                </div>
-
-                <div class="dt-co2">
-                    <div class="dt-co2-box">
-                        <small>Este vuelo</small>
-                        <strong>{{ number_format($esteVuelo / 1000, 0, ',', '.') }}<em>kg CO₂</em></strong>
-                        <span>{{ number_format($esteVuelo, 0, ',', '.') }} g por pasajero</span>
-                    </div>
-                    @if ($tipico > 0)
-                        <div class="dt-co2-box dt-co2-box--ref">
-                            <small>Promedio de la ruta</small>
-                            <strong>{{ number_format($tipico / 1000, 0, ',', '.') }}<em>kg CO₂</em></strong>
-                            <span>{{ number_format($tipico, 0, ',', '.') }} g por pasajero</span>
-                        </div>
-                    @endif
-                </div>
-
-                @if ($porcentaje !== null)
-                    <div class="dt-co2-bar" title="{{ $porcentaje }}% del promedio de la ruta">
-                        <div class="dt-co2-fill {{ $esteVuelo <= $tipico ? '' : 'is-over' }}" style="width: {{ $porcentaje }}%"></div>
-                    </div>
-                @endif
+                </p>
             </section>
         @endif
 
-        <div class="dt-faq">
-            <span><i class="far fa-circle-question"></i>¿Dudas sobre el equipaje permitido o las escalas de este itinerario?</span>
-            <a href="{{ route('faq') }}">Consultar preguntas frecuentes <i class="fas fa-arrow-right"></i></a>
-        </div>
+        <p class="dt-help">¿Dudas con las reservas o los precios? Consulta las <a href="{{ route('faq') }}">preguntas frecuentes</a>.</p>
     </div>
 @endsection
 

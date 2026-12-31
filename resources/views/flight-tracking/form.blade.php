@@ -12,10 +12,8 @@
         <a href="{{ route('flight.tracking.index') }}" class="tk-back"><i class="fas fa-arrow-left"></i>Volver a mis vuelos</a>
 
         <div class="tk-form-card ct-card">
-            <span class="tk-chip"><i class="fas fa-satellite-dish"></i>Nuevo seguimiento</span>
-            <h1>Añadir vuelo a seguimiento</h1>
-            <p>Busca un vuelo por su número de código y lo añadiremos a tu lista para que veas su posición, su altitud
-                y su velocidad.</p>
+            <h1>Añadir un vuelo</h1>
+            <p>Escribe su número y verás dónde está, su altitud, su velocidad y su ruta.</p>
 
             @if(session('error'))
                 <div class="tk-alert tk-alert--error"><i class="fas fa-triangle-exclamation"></i>{{ session('error') }}</div>
@@ -37,31 +35,10 @@
                     <button type="button" class="tk-input__clear" id="clearFlight" title="Borrar" aria-label="Borrar"
                         hidden><i class="fas fa-xmark"></i></button>
                 </div>
-                <p class="tk-hint"><i class="fas fa-circle-info"></i>Introduce el número de vuelo sin espacios.</p>
+                <p class="tk-hint">Solo hay posición mientras el avión está volando y tiene cobertura.</p>
 
-                <button type="submit" class="tk-submit"><i class="fas fa-magnifying-glass"></i>Buscar y añadir vuelo</button>
+                <button type="submit" class="tk-submit">Añadir vuelo</button>
             </form>
-        </div>
-
-        <div class="tk-know ct-card">
-            <h2><i class="fas fa-bolt"></i>Qué verás de cada vuelo</h2>
-            <div class="tk-know__grid">
-                <div>
-                    <i class="fas fa-location-dot"></i>
-                    <b>Posición</b>
-                    <span>Dónde está el avión ahora mismo.</span>
-                </div>
-                <div>
-                    <i class="fas fa-gauge-high"></i>
-                    <b>Altitud y velocidad</b>
-                    <span>Datos de la última señal recibida.</span>
-                </div>
-                <div>
-                    <i class="fas fa-route"></i>
-                    <b>Ruta y estado</b>
-                    <span>Origen, destino y si está volando ahora mismo.</span>
-                </div>
-            </div>
         </div>
     </div>
 @endsection

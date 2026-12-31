@@ -8,13 +8,11 @@
 
 @section('contenido')
     <div class="au-page">
-        <div class="au-glow"></div>
-
         <div class="au-card au-card--wide animate__animated animate__fadeIn">
             <div class="au-head">
                 <div class="au-logo"><img src="{{ asset('img/favicon.png') }}" alt="FlyLow Logo"></div>
-                <h1>Crear Cuenta</h1>
-                <p>Únete a nuestra comunidad de viajeros y sigue tus vuelos favoritos en tiempo real</p>
+                <h1>Crear cuenta</h1>
+                <p>Guarda vuelos y te escribimos cuando cambie su precio</p>
             </div>
 
             @if (session('success'))
@@ -103,7 +101,7 @@
                 </label>
 
                 <button type="submit" class="au-submit">
-                    <span>Registrarse gratis</span><i class="fas fa-user-plus"></i>
+                    <span>Crear cuenta</span>
                 </button>
             </form>
 

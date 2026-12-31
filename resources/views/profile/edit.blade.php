@@ -11,9 +11,8 @@
         <div class="pf-wrap pf-edit">
             <header class="pf-edit-head">
                 <div>
-                    <p class="pf-crumbs"><a href="{{ route('profile.show') }}">Mi cuenta</a> / <b>Ajustes</b></p>
-                    <h1>Editar Perfil</h1>
-                    <p>Gestiona tu información personal, tus preferencias y la seguridad de tu cuenta.</p>
+                    <h1>Editar perfil</h1>
+                    <p>Solo son obligatorios el nombre y el correo.</p>
                 </div>
                 <a href="{{ route('profile.show') }}" class="pf-btn"><i class="fas fa-arrow-left"></i>Volver al perfil</a>
             </header>
@@ -29,7 +28,7 @@
                             <img src="{{ $user->avatar ?? asset('img/default-avatar.png') }}" alt="Foto de perfil" id="avatar-preview">
                         </div>
                         <label class="pf-file" for="avatar">
-                            <i class="fas fa-image"></i><span id="avatar-name">Seleccionar archivo</span>
+                            <span id="avatar-name">Cambiar foto</span>
                         </label>
                         <input type="file" id="avatar" name="avatar" accept="image/*" class="pf-file-input">
                         <small>Formatos: JPEG, PNG, JPG, GIF (máx. 2 MB)</small>
@@ -124,7 +123,7 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="pf-btn pf-btn--primary pf-btn--lg"><i class="fas fa-floppy-disk"></i>Guardar cambios</button>
+                        <button type="submit" class="pf-btn pf-btn--primary pf-btn--lg">Guardar cambios</button>
                     </div>
                 </div>
             </form>
@@ -135,10 +134,9 @@
                 @method('PUT')
 
                 <header class="pf-password-head">
-                    <span class="ico"><i class="fas fa-lock"></i></span>
                     <div>
                         <h2>Seguridad y cambio de contraseña</h2>
-                        <p>Protege tu cuenta con una contraseña segura.</p>
+                        <p>Necesitas tu contraseña actual para cambiarla.</p>
                     </div>
                 </header>
 
@@ -175,7 +173,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="pf-btn pf-btn--soft"><i class="fas fa-key"></i>Cambiar contraseña</button>
+                <button type="submit" class="pf-btn">Cambiar contraseña</button>
             </form>
         </div>
     </div>

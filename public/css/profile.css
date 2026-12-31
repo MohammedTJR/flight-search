@@ -476,11 +476,6 @@
     outline-offset: 2px;
 }
 
-.pf-switch.is-disabled {
-    cursor: not-allowed;
-    opacity: 0.65;
-}
-
 /* ========================== Editar perfil ========================== */
 .pf-edit {
     padding-top: 2rem;

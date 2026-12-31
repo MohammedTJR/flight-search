@@ -81,10 +81,6 @@ class User extends Authenticatable implements MustVerifyEmail
         return [
             'price_alerts' => true,
             'alert_frequency' => 'daily',
-            'analytics_cookies' => false,
-            'marketing_cookies' => false,
-            'enable_chat' => true,
-            'chat_notifications' => false
         ];
     }
 

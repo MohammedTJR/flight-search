@@ -144,42 +144,6 @@
                             <option value="weekly" {{ ($user->notification_preferences['alert_frequency'] ?? '') == 'weekly' ? 'selected' : '' }}>Resumen semanal</option>
                         </select>
                     </section>
-
-                    <section class="pf-block">
-                        <h3>Preferencias de cookies</h3>
-                        <label class="pf-switch is-disabled">
-                            <input type="checkbox" id="essentialCookies" checked disabled>
-                            <span class="track"></span><span class="txt">Cookies esenciales (obligatorias)</span>
-                        </label>
-                        <label class="pf-switch">
-                            <input type="hidden" name="analytics_cookies" value="0">
-                            <input type="checkbox" id="analyticsCookies" name="analytics_cookies" value="1"
-                                {{ ($user->notification_preferences['analytics_cookies'] ?? false) ? 'checked' : '' }}>
-                            <span class="track"></span><span class="txt">Cookies de análisis</span>
-                        </label>
-                        <label class="pf-switch">
-                            <input type="hidden" name="marketing_cookies" value="0">
-                            <input type="checkbox" id="marketingCookies" name="marketing_cookies" value="1"
-                                {{ ($user->notification_preferences['marketing_cookies'] ?? false) ? 'checked' : '' }}>
-                            <span class="track"></span><span class="txt">Cookies de marketing</span>
-                        </label>
-                    </section>
-
-                    <section class="pf-block">
-                        <h3>Preferencias de chat</h3>
-                        <label class="pf-switch">
-                            <input type="hidden" name="enable_chat" value="0">
-                            <input type="checkbox" id="enableChat" name="enable_chat" value="1"
-                                {{ ($user->notification_preferences['enable_chat'] ?? true) ? 'checked' : '' }}>
-                            <span class="track"></span><span class="txt">Habilitar chat en vivo</span>
-                        </label>
-                        <label class="pf-switch">
-                            <input type="hidden" name="chat_notifications" value="0">
-                            <input type="checkbox" id="chatNotifications" name="chat_notifications" value="1"
-                                {{ ($user->notification_preferences['chat_notifications'] ?? false) ? 'checked' : '' }}>
-                            <span class="track"></span><span class="txt">Recibir notificaciones del chat</span>
-                        </label>
-                    </section>
                 </form>
             </div>
 

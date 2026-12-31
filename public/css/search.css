@@ -402,14 +402,41 @@
     color: #006591;
 }
 
-.field-code {
-    padding: 1px 6px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--fl-ink);
-    background: #dce9ff;
-    border-radius: 0.25rem;
+.field-action {
+    margin: -0.25rem 0;
+    padding: 0.25rem 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #006591;
+    background: none;
+    border: none;
+}
+
+.field-action:hover {
+    text-decoration: underline;
+}
+
+.field-error {
+    margin: 0.25rem 0 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #b3261e;
+}
+
+.search-alert {
+    margin: 0 0 1.25rem;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #93000a;
+    background: #ffdad6;
+    border-radius: 0.6rem;
+}
+
+.search-note {
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+    color: var(--fl-ink-soft);
 }
 
 .field-input {
@@ -705,8 +732,7 @@
     left: 0;
     right: 0;
     z-index: 9999;
-    display: none;
-    max-height: 240px;
+    max-height: 20rem;
     overflow-y: auto;
     background: #fff;
     border: 1px solid var(--fl-border);
@@ -714,13 +740,36 @@
     box-shadow: 0 20px 40px -10px rgba(10, 22, 40, 0.18);
 }
 
-.autocomplete-dropdown div {
+.ac-option {
     padding: 0.65rem 1rem;
-    font-size: 0.875rem;
-    color: var(--fl-ink);
+    line-height: 1.35;
     cursor: pointer;
 }
 
-.autocomplete-dropdown div:hover {
-    background: var(--fl-surface-low);
+.ac-option strong,
+.ac-option span {
+    display: block;
+}
+
+.ac-option strong {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--fl-ink);
+}
+
+.ac-option span {
+    font-size: 0.8rem;
+    color: #56657a;
+}
+
+.ac-option:hover,
+.ac-option[aria-selected="true"] {
+    background: var(--fl-surface-container);
+}
+
+.ac-message {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    font-size: 0.875rem;
+    color: var(--fl-ink-soft);
 }

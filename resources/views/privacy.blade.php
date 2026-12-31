@@ -155,7 +155,7 @@
                                     </div>
                                 </div>
                                 <div class="alert alert-light mt-3">
-                                    <strong>Ubicación:</strong> Si das permiso, la portada la usa para proponerte el aeropuerto más cercano. Se calcula en tu navegador y no la guardamos.
+                                    <strong>Ubicación:</strong> Solo si pulsas «Usar mi ubicación» en la portada y das permiso, para proponerte el aeropuerto más cercano. Se calcula en tu navegador y no la guardamos.
                                 </div>
                             </div>
                         </div>

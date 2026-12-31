@@ -5,14 +5,21 @@ namespace App\Http\Controllers;
 use App\Models\Airport;
 use App\Models\FavoriteFlight;
 use App\Services\ApiKeyService;
+use App\Support\Itinerary;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use App\Services\ImageService;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Validator;
 
 class FlightController extends Controller
 {
+    private const SEARCH_FIELDS = [
+        'departure', 'arrival', 'date', 'adults', 'children',
+        'infants_in_seat', 'infants_on_lap', 'travel_class', 'stops',
+    ];
+
     protected $apiKeyService;
 
     public function __construct(ApiKeyService $apiKeyService)
@@ -27,16 +34,27 @@ class FlightController extends Controller
 
     public function search(Request $request)
     {
-        $departure = $request->input('departure');
-        $arrival = $request->input('arrival');
+        // Sin origen ni destino no hay nada que buscar
+        if (!$request->filled('departure') && !$request->filled('arrival')) {
+            return redirect()->route('home');
+        }
+
+        // Se comprueba antes de consultar: una búsqueda imposible también gasta cuota
+        if ($problema = $this->searchProblem($request)) {
+            return redirect()
+                ->route('home', $request->only(self::SEARCH_FIELDS))
+                ->with('search_error', $problema);
+        }
+
+        $departure = strtoupper($request->input('departure'));
+        $arrival = strtoupper($request->input('arrival'));
         $date = $request->input('date');
-        $returnDate = $request->input('return_date');
-        $adults = $request->input('adults', 1);
-        $children = $request->input('children', 0);
-        $infants_in_seat = $request->input('infants_in_seat', 0);
-        $infants_on_lap = $request->input('infants_on_lap', 0);
-        $travel_class = $request->input('travel_class', 1);
-        $stops = $request->input('stops', 0);
+        $adults = (int) $request->input('adults', 1);
+        $children = (int) $request->input('children', 0);
+        $infants_in_seat = (int) $request->input('infants_in_seat', 0);
+        $infants_on_lap = (int) $request->input('infants_on_lap', 0);
+        $travel_class = (int) $request->input('travel_class', 1);
+        $stops = (int) $request->input('stops', 0);
 
         // Obtener una API key válida usando el servicio
         $apiKey = $this->apiKeyService->getValidApiKey();
@@ -46,7 +64,7 @@ class FlightController extends Controller
                 'flights' => [],
                 'other_flights' => [],
                 'prices' => [],
-                'error' => 'No hay API keys disponibles en este momento. Inténtalo más tarde.'
+                'error' => 'Ahora mismo no podemos consultar los precios. Inténtalo de nuevo más tarde.'
             ]);
         }
 
@@ -73,7 +91,11 @@ class FlightController extends Controller
             'children' => $children,
             'infants_in_seat' => $infants_in_seat,
             'infants_on_lap' => $infants_on_lap,
-            'travel_class' => $travel_class
+            'travel_class' => $travel_class,
+            'departure' => $departure,
+            'arrival' => $arrival,
+            'date' => $date,
+            'stops' => $stops,
         ]);
 
         // Si el usuario está autenticado, guardar la búsqueda
@@ -138,7 +160,7 @@ class FlightController extends Controller
                     'flights' => [],
                     'other_flights' => [],
                     'prices' => [],
-                    'error' => 'Error al buscar vuelos. Inténtalo de nuevo.'
+                    'error' => 'Ahora mismo no podemos consultar los precios. Inténtalo de nuevo más tarde.'
                 ]);
             }
         } catch (\Exception $e) {
@@ -147,32 +169,84 @@ class FlightController extends Controller
                 'flights' => [],
                 'other_flights' => [],
                 'prices' => [],
-                'error' => 'Error al conectar con el servicio de búsqueda de vuelos.'
+                'error' => 'Ahora mismo no podemos consultar los precios. Inténtalo de nuevo más tarde.'
             ]);
         }
     }
 
-    public function show($id)
+    /**
+     * Motivo por el que una búsqueda no se puede hacer, o null si está bien.
+     */
+    private function searchProblem(Request $request): ?string
     {
-        $flights = session('flights', []);
-        $selectedFlight = collect($flights)->firstWhere('flights.0.flight_number', $id);
+        $validator = Validator::make($request->all(), [
+            'departure' => ['required', 'regex:/^[A-Za-z]{3}$/'],
+            'arrival' => ['required', 'regex:/^[A-Za-z]{3}$/'],
+            // El servidor va en UTC: se admite un día de margen por la zona horaria de quien busca
+            'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:' . today()->subDay()->format('Y-m-d')],
+            'adults' => ['nullable', 'integer', 'between:1,9'],
+            'children' => ['nullable', 'integer', 'between:0,9'],
+            'infants_in_seat' => ['nullable', 'integer', 'between:0,9'],
+            'infants_on_lap' => ['nullable', 'integer', 'between:0,9'],
+            'travel_class' => ['nullable', 'integer', 'between:1,4'],
+            'stops' => ['nullable', 'integer', 'between:0,3'],
+        ]);
 
-        if (!$selectedFlight) {
-            abort(404, 'Vuelo no encontrado');
+        if ($validator->fails()) {
+            $errors = $validator->errors();
+
+            return match (true) {
+                $errors->has('departure') || $errors->has('arrival') => 'Elige el origen y el destino de la lista de aeropuertos.',
+                $errors->has('date') => 'Elige una fecha de salida a partir de hoy.',
+                default => 'Revisa los pasajeros y la clase: hay algún dato que no es válido.',
+            };
         }
 
-        $bookingOptions = [];
-        if (!empty($selectedFlight['booking_token'])) {
-            $bookingOptions = $this->getBookingOptions(
-                $selectedFlight['booking_token'],
-                $selectedFlight // Pasamos todos los datos del vuelo
-            );
+        $adults = (int) $request->input('adults', 1);
+        $infantsOnLap = (int) $request->input('infants_on_lap', 0);
+        $total = $adults + $infantsOnLap + (int) $request->input('children', 0) + (int) $request->input('infants_in_seat', 0);
+
+        return match (true) {
+            strcasecmp($request->input('departure'), $request->input('arrival')) === 0 => 'El origen y el destino son el mismo aeropuerto. Cambia uno de los dos.',
+            $total > 9 => 'El número total de pasajeros no puede superar los 9.',
+            $infantsOnLap > $adults => 'Cada bebé en regazo tiene que viajar con un adulto.',
+            default => null,
+        };
+    }
+
+    public function show(Request $request, $id)
+    {
+        $flight = Itinerary::find(session('flights', []), $id);
+
+        // El vuelo solo está en la sesión de quien lo ha buscado: con un enlace compartido o
+        // antiguo se ofrece repetir la búsqueda, sin lanzarla sola para no gastar cuota.
+        if (!$flight) {
+            $canRepeat = $request->filled(['departure', 'arrival']) && $this->searchProblem($request) === null;
+
+            return response()->view('flight-expired', [
+                'numeros' => str_replace('-', ' + ', preg_replace('/[^A-Z0-9-]/', '', strtoupper($id))),
+                'busqueda' => $canRepeat ? $request->only(self::SEARCH_FIELDS) : null,
+            ], 404);
         }
+
+        $params = session('search_params', []);
 
         return view('details', [
-            'flight' => $selectedFlight,
-            'bookingOptions' => $bookingOptions
+            'flight' => $flight,
+            'bookingOptions' => $this->getBookingOptions($flight, $params),
+            'busqueda' => array_intersect_key($params, array_flip(self::SEARCH_FIELDS)),
+            'pasajeros' => $this->countPassengers($params),
         ]);
+    }
+
+    /**
+     * Total de pasajeros de una búsqueda, o null si no se conoce.
+     */
+    private function countPassengers(?array $params): ?int
+    {
+        return isset($params['adults'])
+            ? collect($params)->only(['adults', 'children', 'infants_in_seat', 'infants_on_lap'])->sum(fn($n) => (int) $n)
+            : null;
     }
 
     public function addFavorite(Request $request)
@@ -200,19 +274,11 @@ class FlightController extends Controller
             'infants_on_lap' => 'required|integer|min:0',
         ]);
 
-        $existing = FavoriteFlight::where('user_id', auth()->id())
-            ->where('flight_id', $request->flight_id)
-            ->where('airline', $request->airline)
-            ->where('departure_date', $request->departure_date)
-            ->where('adults', $request->adults)
-            ->where('children', $request->children)
-            ->where('infants_in_seat', $request->infants_in_seat)
-            ->where('infants_on_lap', $request->infants_on_lap)
-            ->first();
+        $existing = FavoriteFlight::findFor(auth()->user(), $request->flight_details);
 
         if ($existing) {
             return response()->json([
-                'error' => 'Ya tienes este vuelo en favoritos para esta cantidad de pasajeros',
+                'message' => 'Ya tienes este vuelo en favoritos',
                 'id' => $existing->id,
                 'is_favorite' => true
             ], 409);
@@ -220,7 +286,7 @@ class FlightController extends Controller
 
         $favorite = FavoriteFlight::create([
             'user_id' => auth()->id(),
-            'flight_id' => $request->flight_id,
+            'flight_id' => Itinerary::key($request->flight_details) ?: $request->flight_id,
             'origin' => $request->origin,
             'destination' => $request->destination,
             'departure_date' => $request->departure_date,
@@ -291,7 +357,7 @@ class FlightController extends Controller
 
         if (!$apiKey) {
             return redirect()->route('favorites.show')
-                ->with('error', 'No hay API keys disponibles en este momento. Inténtalo más tarde.');
+                ->with('error', 'Ahora mismo no podemos consultar los precios. Inténtalo de nuevo más tarde.');
         }
 
         // Recuperar los parámetros de búsqueda guardados
@@ -329,26 +395,22 @@ class FlightController extends Controller
                 // Combinar todos los vuelos
                 $allFlights = array_merge($data['best_flights'] ?? [], $data['other_flights'] ?? []);
 
-                // Buscar el vuelo específico por número de vuelo y aerolínea
-                $flight = null;
-                foreach ($allFlights as $f) {
-                    if (
-                        isset($f['flights'][0]['flight_number']) &&
-                        $f['flights'][0]['flight_number'] == $favoriteFlight->flight_id &&
-                        $f['flights'][0]['airline'] == $favoriteFlight->airline
-                    ) {
-                        $flight = $f;
-                        break;
-                    }
-                }
+                // El mismo vuelo, con todos sus tramos
+                $flight = Itinerary::find($allFlights, $favoriteFlight->itineraryKey());
 
-                // Si no se encuentra el vuelo específico, usar el primero disponible
-                if (!$flight && !empty($allFlights)) {
-                    $flight = $allFlights[0];
-                    Log::info("No se encontró el vuelo exacto. Usando el primero disponible.");
-                } elseif (!$flight) {
-                    return redirect()->route('favorites.show')
-                        ->with('error', 'No se encontraron vuelos disponibles para esta ruta y fecha.');
+                // Si ya no aparece no se enseña otro en su lugar: se ven los datos guardados
+                if (!$flight) {
+                    if (empty($favoriteFlight->flight_details['flights'])) {
+                        return redirect()->route('favorites.show')
+                            ->with('error', 'Este vuelo ya no aparece en la búsqueda de esa ruta y fecha.');
+                    }
+
+                    return view('details', [
+                        'flight' => ['price' => (float) $favoriteFlight->price] + $favoriteFlight->flight_details,
+                        'bookingOptions' => [],
+                        'pasajeros' => $this->countPassengers($searchParams),
+                        'yaNoAparece' => true,
+                    ]);
                 }
 
                 // Verificar si el precio ha cambiado y actualizar en la base de datos
@@ -364,16 +426,10 @@ class FlightController extends Controller
                     ]);
                 }
 
-                $bookingOptions = [];
-                $bookingToken = $flight['booking_token'] ?? null;
-
-                if ($bookingToken) {
-                    $bookingOptions = $this->getBookingOptions($bookingToken, $flight);
-                }
-
                 return view('details', [
                     'flight' => $flight,
-                    'bookingOptions' => $bookingOptions
+                    'bookingOptions' => $this->getBookingOptions($flight, $searchParams),
+                    'pasajeros' => $this->countPassengers($searchParams),
                 ]);
 
             } else {
@@ -387,25 +443,31 @@ class FlightController extends Controller
 
                 Log::error("Error en la búsqueda del vuelo favorito: " . $response->body());
                 return redirect()->route('favorites.show')
-                    ->with('error', 'Error al recuperar la información del vuelo. Inténtelo de nuevo más tarde.');
+                    ->with('error', 'Ahora mismo no podemos consultar los precios. Inténtalo de nuevo más tarde.');
             }
         } catch (\Exception $e) {
             Log::error("Excepción al buscar vuelo favorito: " . $e->getMessage());
             return redirect()->route('favorites.show')
-                ->with('error', 'Error al conectar con el servicio de búsqueda de vuelos.');
+                ->with('error', 'Ahora mismo no podemos consultar los precios. Inténtalo de nuevo más tarde.');
         }
     }
 
-    private function getBookingOptions($bookingToken, $flightData)
+    private function getBookingOptions(array $flight, array $params): array
     {
-        $apiKey = $this->apiKeyService->getValidApiKey();
-        if (!$apiKey) {
-            return null;
+        if (empty($flight['booking_token'])) {
+            return [];
         }
 
-        $departureId = $flightData['flights'][0]['departure_airport']['id'] ?? '';
-        $arrivalId = $flightData['flights'][0]['arrival_airport']['id'] ?? '';
-        $departureTime = $flightData['flights'][0]['departure_airport']['time'] ?? '';
+        $apiKey = $this->apiKeyService->getValidApiKey();
+        if (!$apiKey) {
+            return [];
+        }
+
+        $first = $flight['flights'][0] ?? [];
+        $last = collect($flight['flights'] ?? [])->last() ?? [];
+        $departureId = $first['departure_airport']['id'] ?? '';
+        $arrivalId = $last['arrival_airport']['id'] ?? '';
+        $departureTime = $first['departure_airport']['time'] ?? '';
 
         if (empty($departureId) || empty($arrivalId) || empty($departureTime)) {
             Log::error("Datos insuficientes para booking options: " . json_encode([
@@ -422,7 +484,12 @@ class FlightController extends Controller
             'departure_id' => $departureId,
             'arrival_id' => $arrivalId,
             'outbound_date' => date('Y-m-d', strtotime($departureTime)),
-            'booking_token' => $bookingToken,
+            'booking_token' => $flight['booking_token'],
+            'adults' => $params['adults'] ?? 1,
+            'children' => $params['children'] ?? 0,
+            'infants_in_seat' => $params['infants_in_seat'] ?? 0,
+            'infants_on_lap' => $params['infants_on_lap'] ?? 0,
+            'travel_class' => $params['travel_class'] ?? 1,
             'currency' => 'EUR',
             'hl' => 'es',
             'api_key' => $apiKey
@@ -441,7 +508,7 @@ class FlightController extends Controller
                         strpos($data['error'], 'quota') !== false
                     ) {
                         $this->apiKeyService->markKeyAsInvalid($apiKey);
-                        return $this->getBookingOptions($bookingToken, $flightData); // Reintento
+                        return $this->getBookingOptions($flight, $params); // Reintento
                     }
                 }
 
@@ -449,7 +516,7 @@ class FlightController extends Controller
             } else {
                 if ($response->status() == 429) {
                     $this->apiKeyService->markKeyAsInvalid($apiKey);
-                    return $this->getBookingOptions($bookingToken, $flightData);
+                    return $this->getBookingOptions($flight, $params);
                 }
                 Log::error("Error en booking options: " . $response->body());
                 return [];

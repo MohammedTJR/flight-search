@@ -37,6 +37,7 @@
 
 .fr-route {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
     margin: 0;
@@ -133,22 +134,6 @@ a.fr-date:hover {
     }
 }
 
-.fr-alert {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
-    padding: 0.9rem 1.1rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    border-radius: 0.6rem;
-}
-
-.fr-alert--error {
-    color: #93000a;
-    background: #ffdad6;
-}
-
 .fr-empty {
     padding: 3rem 1.5rem;
     background: #fff;
@@ -186,6 +171,18 @@ a.fr-date:hover {
 .fr-cta:hover {
     color: #fff;
     background: #004666;
+}
+
+.fr-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.fr-empty-actions .fr-cta {
+    margin-top: 0;
 }
 
 /* ============================ Filtros ============================ */
@@ -326,6 +323,35 @@ a.fr-date:hover {
     color: #75808f;
 }
 
+.fr-check-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.fr-check-row .fr-check {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.fr-only {
+    padding: 0.35rem 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #006591;
+    background: none;
+    border: none;
+}
+
+.fr-only:hover {
+    text-decoration: underline;
+}
+
+.fr-filters-toggle b {
+    font-weight: 600;
+    color: #006591;
+}
+
 .fr-range {
     display: flex;
     align-items: center;
@@ -394,6 +420,26 @@ a.fr-date:hover {
     font-size: 0.95rem;
     font-weight: 700;
     color: var(--fl-ink);
+}
+
+.fr-sort {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--fl-ink-soft);
+}
+
+.fr-sort select {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--fl-ink);
+    background-color: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.6rem;
 }
 
 /* Precio de la ruta: una línea, con la gráfica plegada */
@@ -659,25 +705,27 @@ details .fr-prices-head {
     color: #56657a;
 }
 
+/* En móvil es un texto; en pantallas anchas, un botón */
 .fr-select {
-    display: none;
-    margin-top: 0.4rem;
-    padding: 0.5rem 1rem;
-    text-align: center;
+    display: block;
+    margin-top: 0.2rem;
     font-size: 0.85rem;
     font-weight: 700;
-    color: #fff;
-    background: #006591;
-    border-radius: 0.6rem;
-    transition: background-color 0.15s ease;
+    color: #006591;
 }
 
 @media (min-width: 768px) {
     .fr-select {
-        display: block;
+        margin-top: 0.4rem;
+        padding: 0.5rem 1rem;
+        text-align: center;
+        color: #fff;
+        background: #006591;
+        border-radius: 0.6rem;
+        transition: background-color 0.15s ease;
     }
-}
 
-.fr-flight:hover .fr-select {
-    background: #004666;
+    .fr-flight:hover .fr-select {
+        background: #004666;
+    }
 }

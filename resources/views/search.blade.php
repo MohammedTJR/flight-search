@@ -7,6 +7,15 @@
 @section('titulo_pagina', 'FlyLow')
 
 @section('contenido')
+    @php
+        // Datos de «Modificar búsqueda»: solo se aceptan valores válidos
+        $codigo = fn($campo) => preg_match('/^[A-Za-z]{3}$/', (string) request($campo)) ? strtoupper(request($campo)) : '';
+        $entero = fn($campo, $defecto, $min, $max) => max($min, min($max, (int) request($campo, $defecto)));
+        $fecha = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) request('date')) ? request('date') : '';
+        $soloDirecto = (int) request('stops') === 1;
+        $clases = [1 => 'Económica', 2 => 'Económica Premium', 3 => 'Business', 4 => 'Primera clase'];
+    @endphp
+
     <section class="hero">
         <img src="{{ asset('img/banner.webp') }}" alt="" class="hero-scenery" width="1920" height="960" fetchpriority="high">
 
@@ -18,12 +27,16 @@
 
     <div class="search-page">
         <div class="search-card">
-            <form action="/flights" method="GET" id="flight-form">
+            @if (session('search_error'))
+                <p class="search-alert" role="alert">{{ session('search_error') }}</p>
+            @endif
+
+            <form action="/flights" method="GET" id="flight-form" novalidate>
                 <div class="search-toolbar">
                     <div class="pill-toggle" role="radiogroup" aria-label="Escalas">
-                        <input type="radio" class="pill-toggle-input" name="stops" id="con_escalas" value="0" checked>
+                        <input type="radio" class="pill-toggle-input" name="stops" id="con_escalas" value="0" @checked(!$soloDirecto)>
                         <label class="pill-toggle-option" for="con_escalas">Con escalas</label>
-                        <input type="radio" class="pill-toggle-input" name="stops" id="directo" value="1">
+                        <input type="radio" class="pill-toggle-input" name="stops" id="directo" value="1" @checked($soloDirecto)>
                         <label class="pill-toggle-option" for="directo">Solo directo</label>
                     </div>
 
@@ -45,7 +58,7 @@
                                 <div class="quantity-selector">
                                     <button type="button" aria-label="Menos adultos"
                                         onclick="updateQuantity('adultos', -1, event)">−</button>
-                                    <input type="number" id="adultos" name="adults" value="1" min="1" max="9" readonly>
+                                    <input type="number" id="adultos" name="adults" value="{{ $entero('adults', 1, 1, 9) }}" min="1" max="9" readonly>
                                     <button type="button" aria-label="Más adultos"
                                         onclick="updateQuantity('adultos', 1, event)">+</button>
                                 </div>
@@ -59,7 +72,7 @@
                                 <div class="quantity-selector">
                                     <button type="button" aria-label="Menos niños"
                                         onclick="updateQuantity('ninos', -1, event)">−</button>
-                                    <input type="number" id="ninos" name="children" value="0" min="0" max="9" readonly>
+                                    <input type="number" id="ninos" name="children" value="{{ $entero('children', 0, 0, 9) }}" min="0" max="9" readonly>
                                     <button type="button" aria-label="Más niños"
                                         onclick="updateQuantity('ninos', 1, event)">+</button>
                                 </div>
@@ -73,7 +86,7 @@
                                 <div class="quantity-selector">
                                     <button type="button" aria-label="Menos bebés con asiento"
                                         onclick="updateQuantity('bebes_asiento', -1, event)">−</button>
-                                    <input type="number" id="bebes_asiento" name="infants_in_seat" value="0" min="0"
+                                    <input type="number" id="bebes_asiento" name="infants_in_seat" value="{{ $entero('infants_in_seat', 0, 0, 9) }}" min="0"
                                         max="9" readonly>
                                     <button type="button" aria-label="Más bebés con asiento"
                                         onclick="updateQuantity('bebes_asiento', 1, event)">+</button>
@@ -88,7 +101,7 @@
                                 <div class="quantity-selector">
                                     <button type="button" aria-label="Menos bebés en regazo"
                                         onclick="updateQuantity('bebes_regazo', -1, event)">−</button>
-                                    <input type="number" id="bebes_regazo" name="infants_on_lap" value="0" min="0"
+                                    <input type="number" id="bebes_regazo" name="infants_on_lap" value="{{ $entero('infants_on_lap', 0, 0, 9) }}" min="0"
                                         max="9" readonly>
                                     <button type="button" aria-label="Más bebés en regazo"
                                         onclick="updateQuantity('bebes_regazo', 1, event)">+</button>
@@ -98,10 +111,9 @@
                             <div class="pax-class">
                                 <label class="field-label" for="travel_class">Clase</label>
                                 <select name="travel_class" id="travel_class" class="pax-select">
-                                    <option value="1">Económica</option>
-                                    <option value="2">Económica Premium</option>
-                                    <option value="3">Business</option>
-                                    <option value="4">Primera clase</option>
+                                    @foreach ($clases as $valor => $texto)
+                                        <option value="{{ $valor }}" @selected($entero('travel_class', 1, 1, 4) === $valor)>{{ $texto }}</option>
+                                    @endforeach
                                 </select>
                             </div>
 
@@ -119,12 +131,17 @@
                             <div class="field-head">
                                 <label class="field-label" for="departure"><i
                                         class="fas fa-plane-departure"></i>Origen</label>
-                                <span class="field-code" id="departure-badge" hidden></span>
+                                <button type="button" class="field-action" id="use-location">Usar mi ubicación</button>
                             </div>
-                            <input type="text" id="departure" class="field-input"
-                                placeholder="Ciudad o aeropuerto" required autocomplete="off">
-                            <input type="hidden" name="departure" id="departure_code">
-                            <div id="departure-dropdown" class="autocomplete-dropdown"></div>
+                            <input type="text" id="departure" class="field-input" placeholder="Ciudad o aeropuerto"
+                                value="{{ $codigo('departure') }}" autocomplete="off" autocapitalize="off" spellcheck="false"
+                                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-required="true"
+                                aria-controls="departure-dropdown" aria-describedby="departure-error">
+                            <input type="hidden" name="departure" id="departure_code" value="{{ $codigo('departure') }}">
+                            <p class="field-error" id="departure-error" hidden></p>
+                            <div id="departure-dropdown" class="autocomplete-dropdown" role="listbox"
+                                aria-label="Aeropuertos de origen" hidden></div>
+                            <span class="visually-hidden" id="departure-status" role="status"></span>
                         </div>
 
                         <button type="button" id="swap-airports" class="swap-btn"
@@ -136,27 +153,33 @@
                             <div class="field-head">
                                 <label class="field-label" for="arrival"><i
                                         class="fas fa-plane-arrival"></i>Destino</label>
-                                <span class="field-code" id="arrival-badge" hidden></span>
                             </div>
-                            <input type="text" id="arrival" class="field-input"
-                                placeholder="Ciudad o aeropuerto" required autocomplete="off">
-                            <input type="hidden" name="arrival" id="arrival_code">
-                            <div id="arrival-dropdown" class="autocomplete-dropdown"></div>
+                            <input type="text" id="arrival" class="field-input" placeholder="Ciudad o aeropuerto"
+                                value="{{ $codigo('arrival') }}" autocomplete="off" autocapitalize="off" spellcheck="false"
+                                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-required="true"
+                                aria-controls="arrival-dropdown" aria-describedby="arrival-error">
+                            <input type="hidden" name="arrival" id="arrival_code" value="{{ $codigo('arrival') }}">
+                            <p class="field-error" id="arrival-error" hidden></p>
+                            <div id="arrival-dropdown" class="autocomplete-dropdown" role="listbox"
+                                aria-label="Aeropuertos de destino" hidden></div>
+                            <span class="visually-hidden" id="arrival-status" role="status"></span>
                         </div>
                     </div>
 
                     <div class="field">
                         <div class="field-head">
                             <label class="field-label" for="departure_date"><i
-                                    class="fas fa-calendar-day"></i>Salida</label>
+                                    class="fas fa-calendar-day"></i>Fecha de ida</label>
                         </div>
-                        <input type="date" name="date" id="departure_date" class="field-input" required>
+                        <input type="date" name="date" id="departure_date" class="field-input" value="{{ $fecha }}" required>
                     </div>
 
                     <button type="submit" class="search-submit">
                         <i class="fas fa-magnifying-glass"></i>Buscar vuelos
                     </button>
                 </div>
+
+                <p class="search-note">Buscamos vuelos solo de ida. Para la vuelta, haz otra búsqueda.</p>
             </form>
         </div>
     </div>
@@ -209,7 +232,6 @@
     </section>
 
     @section('scripts')
-        <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
         <script src="{{ asset('js/search.js') }}?v={{ filemtime(public_path('js/search.js')) }}"></script>
     @endsection
 

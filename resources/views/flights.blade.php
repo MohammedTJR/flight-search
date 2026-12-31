@@ -33,6 +33,9 @@
             'infants_in_seat', 'infants_on_lap', 'travel_class', 'stops',
         ]);
         $fechaBase = \Carbon\Carbon::parse(request('date'));
+        $urlModificar = route('home', $params + ['date' => $fechaBase->format('Y-m-d')]);
+        $ciudadOrigen = \App\Support\Airports::city(request('departure'));
+        $ciudadDestino = \App\Support\Airports::city(request('arrival'));
 
         // Fechas en español sin los puntos de las abreviaturas ("mié 21 oct")
         $fmtFecha = fn($d, $formato) => str_replace('.', '', $d->copy()->locale('es')->translatedFormat($formato));
@@ -76,13 +79,13 @@
             <div class="fr-summary">
                 <div>
                     <h1 class="fr-route">
-                        <span>{{ request('departure') ?: '—' }}</span>
+                        <span>{{ $ciudadOrigen }}</span>
                         <i class="fas fa-arrow-right" role="img" aria-label="a"></i>
-                        <span>{{ request('arrival') ?: '—' }}</span>
+                        <span>{{ $ciudadDestino }}</span>
                     </h1>
-                    <p>{{ $fmtFecha($fechaBase, 'D, j M Y') }}, {{ $pasajeros }} {{ $pasajeros === 1 ? 'pasajero' : 'pasajeros' }}, {{ $claseTexto }}</p>
+                    <p>{{ request('departure') }} – {{ request('arrival') }}, solo ida, {{ $fmtFecha($fechaBase, 'D, j M Y') }}, {{ $pasajeros }} {{ $pasajeros === 1 ? 'pasajero' : 'pasajeros' }}, {{ $claseTexto }}</p>
                 </div>
-                <a href="{{ route('home') }}" class="fr-modify">Modificar búsqueda</a>
+                <a href="{{ $urlModificar }}" class="fr-modify">Modificar búsqueda</a>
             </div>
 
             <nav class="fr-dates" aria-label="Fecha de salida">
@@ -105,14 +108,19 @@
 
     <div class="fr-wrap fr-body">
         @if (isset($error))
-            <div class="fr-alert fr-alert--error"><i class="fas fa-triangle-exclamation"></i>{{ $error }}</div>
-        @endif
-
-        @if ($noHayVuelos)
+            <div class="fr-empty" role="alert">
+                <h2>No hemos podido buscar vuelos</h2>
+                <p>{{ $error }}</p>
+                <div class="fr-empty-actions">
+                    <a href="{{ request()->fullUrl() }}" class="fr-cta">Reintentar</a>
+                    <a href="{{ $urlModificar }}" class="fr-modify">Modificar búsqueda</a>
+                </div>
+            </div>
+        @elseif ($noHayVuelos)
             <div class="fr-empty">
-                <h2>No se encontraron vuelos disponibles</h2>
-                <p>Prueba con otra fecha o modifica la búsqueda.</p>
-                <a href="{{ route('home') }}" class="fr-cta">Modificar búsqueda</a>
+                <h2>No hay vuelos de {{ $ciudadOrigen }} a {{ $ciudadDestino }} ese día</h2>
+                <p>Prueba con otra de las fechas de arriba{{ (int) request('stops') === 1 ? ', incluye los vuelos con escalas' : '' }} o cambia de aeropuerto.</p>
+                <a href="{{ $urlModificar }}" class="fr-cta">Modificar búsqueda</a>
             </div>
         @else
             <div class="fr-layout">
@@ -120,7 +128,7 @@
                 <aside class="fr-filters">
                     <button class="fr-filters-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#filtersPanel"
                         aria-expanded="false" aria-controls="filtersPanel">
-                        <span>Filtros</span>
+                        <span>Filtros <b id="filtersCount" hidden></b></span>
                         <i class="fas fa-chevron-down"></i>
                     </button>
 
@@ -143,10 +151,15 @@
                         <fieldset class="fr-group-filter">
                             <legend>Aerolíneas</legend>
                             @foreach ($aerolineas as $nombre => $precio)
-                                <label class="fr-check"><input type="checkbox" name="airline_filter" value="{{ $nombre }}" checked>
-                                    <span>{{ $nombre }}</span>
-                                    @if ($precio !== null)<em>{{ number_format($precio, 0, ',', '.') }} €</em>@endif
-                                </label>
+                                <div class="fr-check-row">
+                                    <label class="fr-check"><input type="checkbox" name="airline_filter" value="{{ $nombre }}" checked>
+                                        <span>{{ $nombre }}</span>
+                                        @if ($precio !== null)<em>{{ number_format($precio, 0, ',', '.') }} €</em>@endif
+                                    </label>
+                                    @if (count($aerolineas) > 1)
+                                        <button type="button" class="fr-only" data-only="{{ $nombre }}" aria-label="Ver solo {{ $nombre }}">Solo</button>
+                                    @endif
+                                </div>
                             @endforeach
                         </fieldset>
 
@@ -169,7 +182,7 @@
                 {{-- Resultados --}}
                 <main class="fr-results">
                     <div class="fr-head">
-                        <h2 id="resultCount">{{ $todos->count() }} {{ $todos->count() === 1 ? 'vuelo encontrado' : 'vuelos encontrados' }}</h2>
+                        <h2 id="resultCount" aria-live="polite">{{ $todos->count() }} {{ $todos->count() === 1 ? 'vuelo encontrado' : 'vuelos encontrados' }}</h2>
                         <p>{{ $pasajeros === 1 ? 'Precio para 1 pasajero' : "Precio total para {$pasajeros} pasajeros" }}, en euros</p>
                     </div>
 
@@ -184,6 +197,16 @@
                             <div><dt>Primera salida</dt><dd>{{ date('H:i', strtotime($salidaTemprana['flights'][0]['departure_airport']['time'])) }}</dd></div>
                         @endif
                     </dl>
+
+                    <label class="fr-sort">
+                        <span>Ordenar por</span>
+                        <select id="sortFlights">
+                            <option value="">Recomendados</option>
+                            <option value="price">Precio más bajo</option>
+                            <option value="duration">Menor duración</option>
+                            <option value="departure">Hora de salida</option>
+                        </select>
+                    </label>
 
                     @if ($hayPrecios)
                         @php
@@ -205,6 +228,12 @@
                             @endif
                         </{{ $caja }}>
                     @endif
+
+                    {{-- Al ordenar, los vuelos de todos los grupos pasan a esta lista --}}
+                    <section class="fr-group" data-group data-sorted hidden>
+                        <h3 class="fr-group-title">Todos los vuelos</h3>
+                        <div class="fr-list"></div>
+                    </section>
 
                     @foreach ($categorias as $titulo => $listaVuelos)
                         @if (!empty($listaVuelos))
@@ -250,13 +279,15 @@
                                                     . collect($escalas)->map(fn($e) => $e['id'] ?? $e['name'] ?? '—')->implode(', ');
                                             }
                                         @endphp
-                                        <a href="{{ isset($primerSegmento['flight_number']) ? route('flight.show', ['id' => $primerSegmento['flight_number']]) : '#' }}"
+                                        <a href="{{ ($clave = \App\Support\Itinerary::key($flight)) !== '' ? route('flight.show', ['id' => $clave] + $params + ['date' => $fechaBase->format('Y-m-d')]) : '#' }}"
                                             class="fr-flight"
                                             data-flight
                                             data-price="{{ $precio ?? '' }}"
                                             data-stops="{{ $numEscalas }}"
                                             data-airline="{{ $aerolinea }}"
-                                            data-hour="{{ $horaDecimal }}">
+                                            data-hour="{{ $horaDecimal }}"
+                                            data-duration="{{ $flight['total_duration'] ?? '' }}"
+                                            data-departure="{{ $tSalida ? strtotime($tSalida) : '' }}">
                                             <div class="fr-airline">
                                                 @if (isset($primerSegmento['airline_logo']))
                                                     <img src="{{ $primerSegmento['airline_logo'] }}" alt="" width="32" height="32" loading="lazy">

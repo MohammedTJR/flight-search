@@ -161,10 +161,11 @@
         if (url.origin !== location.origin) return;
 
         const path = url.pathname;
-        if (path.indexOf("/vuelo/") === 0) {
+        if (/^\/vuelo\/[^/]+\/?$/.test(path)) {
             let number = "";
             try {
-                number = decodeURIComponent(path.split("/")[2] || "");
+                // "UX1093-TP209" son dos tramos
+                number = decodeURIComponent(path.split("/")[2] || "").replace(/-/g, " + ");
             } catch (err) { /* número con caracteres raros: se omite */ }
             show("details", number ? "Vuelo " + number : "");
         } else if (/^\/favorites\/\d+\/details$/.test(path)) {

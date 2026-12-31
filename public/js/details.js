@@ -1,97 +1,101 @@
-function showAlert(message, isError = false) {
-    // Crear el elemento de alerta
-    const alertDiv = document.createElement('div');
-    alertDiv.className = `alert ${isError ? 'alert-danger' : 'alert-success'} alert-dismissible fade show`;
-    alertDiv.setAttribute('role', 'alert');
+// Detalle del vuelo: guardar o quitar de favoritos y volver a los resultados.
 
-    alertDiv.innerHTML = `
-        ${message}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    `;
-
-    // Insertar la alerta en la zona de avisos de la cabecera
-    document.getElementById('alert-area').appendChild(alertDiv);
-
-    // Hacer scroll hacia arriba
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    // Autoclose después de 3 segundos (Bootstrap no se expone como global: se quita con la transición CSS)
-    setTimeout(() => {
-        alertDiv.classList.remove('show');
-        setTimeout(() => alertDiv.remove(), 200);
-    }, 3000);
+// Motivo en palabras corrientes; el error técnico no le sirve a quien está mirando vuelos
+function favoriteError(status) {
+    switch (status) {
+        case 401:
+        case 419:
+            return "Tu sesión ha caducado. Recarga la página y vuelve a iniciar sesión.";
+        case 403:
+            return "Primero tienes que verificar tu correo. Busca el mensaje que te enviamos al registrarte.";
+        case 404:
+            return "Este favorito ya no existe. Recarga la página.";
+        default:
+            return "Inténtalo de nuevo en un momento. El vuelo sigue como estaba.";
+    }
 }
 
-function toggleFavorite(button) {
-    const form = button.closest('form');
-    const url = form.action;
-    const method = form.querySelector('input[name="_method"]') ? 'DELETE' : 'POST';
+function paintFavorite(form, button, isFavorite, id) {
+    let method = form.querySelector('input[name="_method"]');
 
-    // Mostrar indicador de carga
+    if (isFavorite) {
+        form.action = form.dataset.remove.replace("__ID__", id);
+        if (!method) {
+            method = document.createElement("input");
+            method.type = "hidden";
+            method.name = "_method";
+            method.value = "DELETE";
+            form.prepend(method);
+        }
+    } else {
+        form.action = form.dataset.add;
+        if (method) method.remove();
+    }
+
+    button.classList.toggle("dt-btn--danger", isFavorite);
+    button.innerHTML = isFavorite
+        ? '<i class="fas fa-heart"></i> Quitar de favoritos'
+        : '<i class="far fa-heart"></i> Guardar como favorito';
+}
+
+// La llama el botón con onclick
+async function toggleFavorite(button) {
+    const form = button.closest("form");
+    const removing = form.querySelector('input[name="_method"]') !== null;
+    const original = button.innerHTML;
+
     button.disabled = true;
-    const originalContent = button.innerHTML;
-    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando...';
+    button.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${removing ? "Quitando…" : "Guardando…"}`;
 
-    // Preparar datos del formulario
-    const formData = new FormData(form);
-
-    // Configurar la solicitud
-    const requestOptions = {
-        method: 'POST', // Siempre POST, Laravel maneja _method internamente
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-            'Accept': 'application/json'
-        },
-        body: formData
-    };
-
-    fetch(url, requestOptions)
-        .then(async response => {
-
-            if (!response.ok) {
-                const errorText = await response.text();
-                console.error('Error response:', errorText);
-                throw new Error(`Error ${response.status}: ${errorText}`);
-            }
-
-            const data = await response.json();
-
-            // Verificar si estamos en la vista de detalles de favoritos
-            const isFavoriteDetailsPage = window.location.pathname.includes('/favorites/') &&
-                window.location.pathname.includes('/details');
-
-            if (isFavoriteDetailsPage && !data.is_favorite) {
-                // Si estamos en detalles de favorito y acabamos de eliminarlo, redirigir
-                showAlert(data.message || 'Favorito eliminado', false);
-                setTimeout(() => {
-                    window.location.href = '/favorites';
-                }, 1500);
-                return;
-            }
-
-            // Mostrar mensaje de éxito
-            showAlert(data.message || 'Operación exitosa', false);
-
-            // Recargar la página para actualizar el estado
-            setTimeout(() => {
-                window.location.reload();
-            }, 1500);
-
-        })
-        .catch(error => {
-            console.error('Error completo:', error);
-            showAlert('Error: ' + error.message, true);
-
-            // Restaurar botón en caso de error
-            button.innerHTML = originalContent;
-            button.disabled = false;
+    try {
+        const response = await fetch(form.action, {
+            method: "POST", // Laravel lee el método real de _method
+            headers: {
+                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content,
+                "Accept": "application/json"
+            },
+            body: new FormData(form)
         });
+        const data = await response.json().catch(() => ({}));
+
+        // 409: ya estaba guardado (por ejemplo, desde otra pestaña)
+        if (!response.ok && !(response.status === 409 && data.is_favorite)) {
+            throw Object.assign(new Error("HTTP " + response.status), { status: response.status });
+        }
+
+        // En el detalle de un favorito, al quitarlo ya no hay nada que ver aquí
+        if (!data.is_favorite && location.pathname.startsWith("/favorites/")) {
+            location.href = "/favorites";
+            return;
+        }
+
+        paintFavorite(form, button, data.is_favorite, data.id);
+        FlyLowToast.success({
+            title: data.is_favorite ? "Guardado en favoritos" : "Quitado de favoritos",
+            description: data.is_favorite ? "Lo tienes en «Favoritos», en el menú." : ""
+        });
+    } catch (error) {
+        console.error("Favoritos:", error);
+        button.innerHTML = original;
+        FlyLowToast.danger({
+            title: removing ? "No se ha podido quitar" : "No se ha podido guardar",
+            description: favoriteError(error.status),
+            duration: 10000
+        });
+    } finally {
+        button.disabled = false;
+    }
 }
 
-// Los desplegables y los avisos descartables los inicializa solo la API de datos de Bootstrap
-// (data-bs-*): Bootstrap no se expone como global, así que no hace falta inicializarlos a mano.
+// Si vienes de los resultados se vuelve atrás, sin repetir la búsqueda; si no, el enlace la abre
+document.querySelector("[data-back]")?.addEventListener("click", function (e) {
+    let from = null;
+    try {
+        from = new URL(document.referrer);
+    } catch (err) { /* sin página anterior */ }
 
-// Función de respaldo para mostrar notificaciones
-function showNotification(message, isError = false) {
-    showAlert(message, isError);
-}
+    if (from && from.origin === location.origin && from.pathname === "/flights" && history.length > 1) {
+        e.preventDefault();
+        history.back();
+    }
+});

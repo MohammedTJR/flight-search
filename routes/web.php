@@ -22,6 +22,11 @@ Route::get('/api/search-airports', [AirportsController::class, 'searchAirports']
 
 Route::get('/vuelo/{id}', [FlightController::class, 'show'])->name('flight.show');
 
+// «Guardar como favorito» sin sesión: pasa por el login y vuelve al mismo vuelo
+Route::get('/vuelo/{id}/guardar', fn(Request $request, $id) => redirect()->route('flight.show', ['id' => $id] + $request->query()))
+    ->middleware('auth')
+    ->name('flight.save');
+
 Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('login', [LoginController::class, 'login']);
 

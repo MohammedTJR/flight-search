@@ -10,6 +10,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const hoursLabel = document.getElementById("hoursLabel");
     const countTitle = document.getElementById("resultCount");
     const emptyBox = document.getElementById("filtersEmpty");
+    const activeCount = document.getElementById("filtersCount");
+    const sortSelect = document.getElementById("sortFlights");
+    const sortedList = document.querySelector("[data-sorted] .fr-list");
+    const homes = cards.map(card => card.parentElement); // grupo original de cada vuelo
 
     const pad = h => String(h).padStart(2, "0");
     const stopsBucket = n => Math.min(parseInt(n, 10) || 0, 2); // 0, 1 y 2+
@@ -55,8 +59,32 @@ document.addEventListener("DOMContentLoaded", function () {
             group.hidden = !group.querySelector("[data-flight]:not([hidden])");
         });
 
+        // Cuántos filtros hay puestos (en móvil el panel está plegado)
+        const active = [
+            stopBoxes.some(b => !b.disabled && !b.checked),
+            airlineBoxes.some(b => !b.checked),
+            from > parseInt(hourMin.min, 10) || to < parseInt(hourMax.max, 10)
+        ].filter(Boolean).length;
+        activeCount.hidden = active === 0;
+        activeCount.textContent = `(${active} ${active === 1 ? "activo" : "activos"})`;
+
         countTitle.textContent = `${visible} ${visible === 1 ? "vuelo encontrado" : "vuelos encontrados"}`;
         emptyBox.hidden = visible !== 0;
+    }
+
+    // Sin datos (precio no disponible) va al final
+    function sort() {
+        const field = sortSelect.value;
+        if (!field) {
+            cards.forEach((card, i) => homes[i].append(card));
+        } else {
+            const value = card => card.dataset[field] === "" ? Infinity : parseFloat(card.dataset[field]);
+            sortedList.append(...[...cards].sort((a, b) => {
+                const x = value(a), y = value(b);
+                return x === y ? 0 : x - y;
+            }));
+        }
+        apply();
     }
 
     function reset() {
@@ -70,8 +98,15 @@ document.addEventListener("DOMContentLoaded", function () {
     [...stopBoxes, ...airlineBoxes].forEach(b => b.addEventListener("change", apply));
     hourMin.addEventListener("input", apply);
     hourMax.addEventListener("input", apply);
+    document.querySelectorAll("[data-only]").forEach(button => {
+        button.addEventListener("click", () => {
+            airlineBoxes.forEach(b => { b.checked = b.value === button.dataset.only; });
+            apply();
+        });
+    });
+    sortSelect.addEventListener("change", sort);
     document.getElementById("filtersReset").addEventListener("click", reset);
     document.getElementById("filtersEmptyReset").addEventListener("click", reset);
 
-    apply();
+    sort(); // el navegador puede recordar el orden elegido al volver atrás
 });

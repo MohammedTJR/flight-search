@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Models\FavoriteFlight;
 use App\Notifications\PriceChangeNotification;
 use App\Services\ApiKeyService;
+use App\Support\Itinerary;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -89,35 +90,23 @@ class CheckFlightPriceJob implements ShouldQueue
                 $data = $response->json();
                 $allFlights = array_merge($data['best_flights'] ?? [], $data['other_flights'] ?? []);
                 
-                foreach ($allFlights as $flight) {
-                    if (
-                        isset($flight['flights'][0]['flight_number']) &&
-                        $flight['flights'][0]['flight_number'] == $this->favoriteFlight->flight_id &&
-                        $flight['flights'][0]['airline'] == $this->favoriteFlight->airline
-                    ) {
-                        $newPrice = $flight['price'];
-                        $oldPrice = $this->favoriteFlight->price;
-                        
-                        if ($newPrice != $oldPrice) {
-                            // Actualizar el precio
-                            $this->favoriteFlight->price = $newPrice;
-                            $this->favoriteFlight->save();
-                            
-                            // Verificar frecuencia de notificación
-                            $alertFrequency = $this->favoriteFlight->user->notification_preferences['alert_frequency'];
-                            
-                            // Solo notificar si es inmediato o si corresponde según la frecuencia
-                            if ($this->shouldNotify($alertFrequency)) {
-                                $this->favoriteFlight->user->notify(
-                                    new PriceChangeNotification(
-                                        $this->favoriteFlight,
-                                        $oldPrice,
-                                        $newPrice
-                                    )
-                                );
-                            }
-                        }
-                        break;
+                // Con todos los tramos: otro vuelo puede compartir el primero y daría un aviso falso
+                $flight = Itinerary::find($allFlights, $this->favoriteFlight->itineraryKey());
+                $newPrice = $flight['price'] ?? null;
+                $oldPrice = $this->favoriteFlight->price;
+
+                if ($newPrice !== null && $newPrice != $oldPrice) {
+                    // Actualizar el precio
+                    $this->favoriteFlight->price = $newPrice;
+                    $this->favoriteFlight->save();
+
+                    // Solo notificar si es inmediato o si corresponde según la frecuencia
+                    $alertFrequency = $this->favoriteFlight->user->notification_preferences['alert_frequency'];
+
+                    if ($this->shouldNotify($alertFrequency)) {
+                        $this->favoriteFlight->user->notify(
+                            new PriceChangeNotification($this->favoriteFlight, $oldPrice, $newPrice)
+                        );
                     }
                 }
             } else {

@@ -30,7 +30,7 @@
                 </div>
                 <div class="tk-input">
                     <i class="fas fa-plane"></i>
-                    <input type="text" id="flight_number" name="flight_number" value="{{ old('flight_number') }}"
+                    <input type="text" id="flight_number" name="flight_number" value="{{ old('flight_number', substr(preg_replace('/[^A-Z0-9]/', '', strtoupper((string) request('vuelo'))), 0, 10)) }}"
                         placeholder="Ej: D84451" maxlength="10" required autofocus autocomplete="off" spellcheck="false">
                     <button type="button" class="tk-input__clear" id="clearFlight" title="Borrar" aria-label="Borrar"
                         hidden><i class="fas fa-xmark"></i></button>

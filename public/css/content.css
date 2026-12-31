@@ -591,3 +591,34 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* Páginas con un solo mensaje (errores y vuelo caducado) */
+.ct-message {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 12vh, 7rem) 1rem 5rem;
+}
+
+.ct-message h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    color: var(--fl-ink);
+}
+
+.ct-message p {
+    margin: 0;
+    max-width: 52ch;
+    line-height: 1.6;
+    color: var(--fl-ink-soft);
+}
+
+.ct-message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}

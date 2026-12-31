@@ -4,7 +4,7 @@
     <link rel="stylesheet" href="{{ asset('css/auth-aero.css') }}?v={{ filemtime(public_path('css/auth-aero.css')) }}">
 @endsection
 
-@section('titulo_pagina', 'Restablecer Contraseña - FlyLow')
+@section('titulo_pagina', 'Nueva contraseña | FlyLow')
 
 @section('contenido')
     @php

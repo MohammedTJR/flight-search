@@ -12,7 +12,7 @@
 @foreach($searchHistory as $search)
     <article class="pf-search">
         <div class="pf-search-main">
-            <h3>{{ $search->origin }} <i class="fas fa-arrow-right" aria-label="a"></i> {{ $search->destination }}</h3>
+            <h3>{{ $search->origin }} <i class="fas fa-arrow-right" role="img" aria-label="a"></i> {{ $search->destination }}</h3>
             <p>{{ collect([
                 $fmtFecha($search->departure_date),
                 $search->adults . ($search->adults == 1 ? ' adulto' : ' adultos'),

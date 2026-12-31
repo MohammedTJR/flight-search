@@ -1,6 +1,6 @@
 @extends('plantilla')
 
-@section('titulo_pagina', 'Política de Privacidad | FlyLow')
+@section('titulo_pagina', 'Política de privacidad | FlyLow')
 
 @section('styles')
 <link rel="stylesheet" href="{{ asset('css/content.css') }}?v={{ filemtime(public_path('css/content.css')) }}">
@@ -11,9 +11,9 @@
     <div class="ct-wrap">
         <ol class="ct-crumbs">
             <li><a href="{{ route('home') }}">Inicio</a></li>
-            <li>Política de Privacidad</li>
+            <li>Política de privacidad</li>
         </ol>
-        <h1 class="ct-title">Política de Privacidad</h1>
+        <h1 class="ct-title">Política de privacidad</h1>
         <p class="ct-lead">No vendemos tus datos personales. Aquí tienes qué guardamos, para qué y cómo borrarlo.</p>
         <p class="ct-date">Última actualización: 31/12/2026</p>
         <div class="ct-actions">
@@ -92,7 +92,7 @@
                     
                     <!-- 2. Datos recopilados -->
                     <section class="lg-section" id="datos">
-                        <h2 class="lg-head"><span>2</span>Datos que Recopilamos</h2>
+                        <h2 class="lg-head"><span>2</span>Datos que recopilamos</h2>
                         
                         <div class="card border-0 shadow-sm mb-4">
                             <div class="card-header bg-white border-0">
@@ -163,7 +163,7 @@
                     
                     <!-- 3. Uso de datos -->
                     <section class="lg-section" id="finalidad">
-                        <h2 class="lg-head"><span>3</span>Finalidad del Tratamiento</h2>
+                        <h2 class="lg-head"><span>3</span>Finalidad del tratamiento</h2>
                         
                         <div class="card border-0 shadow-sm">
                             <div class="card-body">
@@ -227,7 +227,7 @@
                     
                     <!-- 4. Control de datos -->
                     <section class="lg-section" id="control-datos">
-                        <h2 class="lg-head"><span>4</span>Control de Tus Datos</h2>
+                        <h2 class="lg-head"><span>4</span>Control de tus datos</h2>
                         
                         <div class="card border-0 shadow-sm">
                             <div class="card-body">
@@ -288,7 +288,7 @@
                     
                     <!-- 5. Cookies -->
                     <section class="lg-section" id="cookies">
-                        <h2 class="lg-head"><span>5</span>Política de Cookies</h2>
+                        <h2 class="lg-head"><span>5</span>Política de cookies</h2>
                         
                         <div class="card border-0 shadow-sm">
                             <div class="card-body">
@@ -355,7 +355,7 @@
                                 </div>
                                 
                                 <div class="alert alert-info mt-4">
-                                    Tu elección se guarda en tu navegador (cookiePreferences). Puedes cambiarla en cualquier momento haciendo clic en <strong>"Configuración de Cookies"</strong> en el pie de página.
+                                    Tu elección se guarda en tu navegador (cookiePreferences). Puedes cambiarla en cualquier momento haciendo clic en <strong>«Configuración de cookies»</strong> en el pie de página.
                                 </div>
                             </div>
                         </div>

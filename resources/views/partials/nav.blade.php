@@ -1,7 +1,7 @@
 <header class="fl-nav">
     <div class="fl-nav__inner">
         <a href="{{ route('home') }}" class="fl-brand">
-            <img src="{{ asset('img/favicon.png') }}" alt="FlyLow Logo">
+            <img src="{{ asset('img/favicon.png') }}" alt="">
             <span>FlyLow</span>
         </a>
 
@@ -13,7 +13,7 @@
         <div class="collapse fl-nav__menu" id="flNavMenu">
             <nav class="fl-nav__links">
                 <a href="{{ route('radar') }}" class="fl-nav__link {{ request()->routeIs('radar*') ? 'active' : '' }}">
-                    <i class="fas fa-satellite-dish"></i>Radar en vivo
+                    Radar en vivo
                 </a>
                 @auth
                     <a href="{{ route('flight.tracking.index') }}"
@@ -32,7 +32,6 @@
                         $navAvatar = $navUser->avatar ?? asset('img/default-avatar.png');
                         $navSeguidos = $navUser->trackedFlights()->count();
                         $navFavoritos = $navUser->favoriteFlights()->count();
-                        $navBusquedas = $navUser->searchHistory()->count();
                     @endphp
                     <div class="dropdown">
                         <button class="fl-user dropdown-toggle" type="button" data-bs-toggle="dropdown"
@@ -58,17 +57,11 @@
                                 </div>
                             </div>
 
-                            <div class="fl-menu__stats">
-                                <a href="{{ route('flight.tracking.index') }}"><b>{{ $navSeguidos }}</b><span>Vuelos</span></a>
-                                <a href="{{ route('favorites.show') }}"><b>{{ $navFavoritos }}</b><span>Favoritos</span></a>
-                                <a href="{{ route('profile.show') }}#search-history"><b>{{ $navBusquedas }}</b><span>Búsquedas</span></a>
-                            </div>
-
                             <nav class="fl-menu__list">
                                 <a href="{{ route('flight.tracking.index') }}"
                                     class="{{ request()->routeIs('flight.tracking.*') ? 'is-active' : '' }}">
                                     <i class="fas fa-plane-departure"></i><span>Mis vuelos</span>
-                                    @if($navSeguidos > 0)<em>{{ $navSeguidos }} {{ $navSeguidos === 1 ? 'activo' : 'activos' }}</em>@endif
+                                    @if($navSeguidos > 0)<em>{{ $navSeguidos }}</em>@endif
                                 </a>
                                 <a href="{{ route('favorites.show') }}"
                                     class="{{ request()->routeIs('favorites.*') ? 'is-active' : '' }}">
@@ -82,7 +75,7 @@
                                     <i class="far fa-circle-user"></i><span>Mi perfil</span>
                                 </a>
                                 <a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.edit') ? 'is-active' : '' }}">
-                                    <i class="fas fa-sliders"></i><span>Ajustes y privacidad</span>
+                                    <i class="fas fa-sliders"></i><span>Editar perfil</span>
                                 </a>
                             </nav>
 
@@ -97,7 +90,7 @@
                 @else
                     <a href="{{ route('login') }}"
                         class="fl-nav__link fl-nav__link--cta {{ request()->routeIs('login') ? 'active' : '' }}">
-                        <i class="fas fa-right-to-bracket"></i>Iniciar sesión
+                        Iniciar sesión
                     </a>
                 @endauth
             </div>

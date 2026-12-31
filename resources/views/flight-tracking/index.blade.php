@@ -1,6 +1,6 @@
 @extends('plantilla')
 
-@section('titulo_pagina', 'Mis Vuelos Seguidos')
+@section('titulo_pagina', 'Mis vuelos | FlyLow')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/content.css') }}?v={{ filemtime(public_path('css/content.css')) }}">
@@ -84,7 +84,7 @@
                                             <span>Despegue: {{ \Carbon\Carbon::parse($d['datetime_takeoff'])->format('d/m H:i') }} UTC</span>
                                         @endif
                                     </div>
-                                    <i class="fas fa-arrow-right tk-route-mid" aria-label="a"></i>
+                                    <i class="fas fa-arrow-right tk-route-mid" role="img" aria-label="a"></i>
                                     <div class="tk-route-end tk-route-end--right">
                                         <small>Destino</small>
                                         <strong>{{ $destino }}</strong>

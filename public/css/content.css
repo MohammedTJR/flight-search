@@ -100,9 +100,8 @@
     color: var(--fl-ink);
     text-decoration: none;
     background: #fff;
-    border: none;
+    border: 1px solid #cbd5e1;
     border-radius: 0.6rem;
-    box-shadow: var(--fl-shadow-card);
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -114,6 +113,7 @@
 .ct-btn--primary {
     color: #fff;
     background: #006591;
+    border-color: #006591;
 }
 
 .ct-btn--primary:hover {
@@ -150,8 +150,7 @@
 .ct-card {
     background: #fff;
     border: 1px solid var(--fl-border);
-    border-radius: 0.9rem;
-    box-shadow: var(--fl-shadow-card);
+    border-radius: 0.75rem;
 }
 
 .ct-toc {
@@ -256,7 +255,7 @@
     line-height: 1.5;
     color: var(--fl-ink-soft);
     background: #e3effd;
-    border-radius: 0.9rem;
+    border-radius: 0.75rem;
 }
 
 .ct-note strong {
@@ -275,8 +274,7 @@
     padding: 1.5rem;
     background: #fff;
     border: 1px solid var(--fl-border);
-    border-radius: 0.9rem;
-    box-shadow: var(--fl-shadow-card);
+    border-radius: 0.75rem;
     scroll-margin-top: 96px;
 }
 
@@ -335,10 +333,11 @@
     font-weight: 700;
 }
 
+/* con esta letra, 52ch son unos 78 caracteres por línea */
 .lg-content p,
 .lg-content ul,
 .lg-content ol {
-    max-width: 72ch;
+    max-width: 52ch;
 }
 
 /* Tarjetas, tablas y avisos de Bootstrap con la estética nueva */
@@ -499,7 +498,7 @@
     margin: 1.5rem 0;
     padding: 1.25rem 1.5rem;
     background: #e3effd;
-    border-radius: 0.9rem;
+    border-radius: 0.75rem;
 }
 
 .ct-project>i {
@@ -517,7 +516,7 @@
 }
 
 .ct-project p {
-    max-width: 70ch;
+    max-width: 52ch;
     margin: 0;
     font-size: 0.85rem;
     line-height: 1.55;
@@ -532,7 +531,7 @@
     padding: 2rem;
     color: #f8f9ff;
     background: var(--fl-navy-deep);
-    border-radius: 1.25rem;
+    border-radius: 0.75rem;
 }
 
 .ct-cta h2 {
@@ -570,6 +569,7 @@
 .ct-cta .ct-btn--primary {
     color: var(--fl-navy-deep);
     background: #39b8fd;
+    border-color: transparent;
 }
 
 .ct-cta .ct-btn--primary:hover {

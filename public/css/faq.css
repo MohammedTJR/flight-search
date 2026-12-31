@@ -71,7 +71,7 @@
     color: var(--fl-ink);
     background: var(--fl-surface-low);
     border: none;
-    border-radius: 0.5rem;
+    border-radius: 0.6rem;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -116,8 +116,7 @@
     margin-bottom: 0.75rem;
     background: #fff;
     border: 1px solid var(--fl-border);
-    border-radius: 0.9rem;
-    box-shadow: var(--fl-shadow-card);
+    border-radius: 0.75rem;
     overflow: hidden;
 }
 

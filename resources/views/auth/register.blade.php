@@ -4,7 +4,7 @@
     <link rel="stylesheet" href="{{ asset('css/auth-aero.css') }}?v={{ filemtime(public_path('css/auth-aero.css')) }}">
 @endsection
 
-@section('titulo_pagina', 'Registro - FlyLow')
+@section('titulo_pagina', 'Crear cuenta | FlyLow')
 
 @section('contenido')
     <div class="au-page">
@@ -96,8 +96,8 @@
 
                 <label class="au-check">
                     <input type="checkbox" id="terms" name="terms" required>
-                    <span>Acepto los <a href="{{ route('terms') }}">Términos y Condiciones</a> y la
-                        <a href="{{ route('privacy') }}">Política de Privacidad</a> de FlyLow.</span>
+                    <span>Acepto los <a href="{{ route('terms') }}">Términos y condiciones</a> y la
+                        <a href="{{ route('privacy') }}">Política de privacidad</a> de FlyLow.</span>
                 </label>
 
                 <button type="submit" class="au-submit">

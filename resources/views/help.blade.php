@@ -1,6 +1,6 @@
 @extends('plantilla')
 
-@section('titulo_pagina', 'Centro de Ayuda | FlyLow - Comparador de vuelos')
+@section('titulo_pagina', 'Centro de ayuda | FlyLow')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/content.css') }}?v={{ filemtime(public_path('css/content.css')) }}">
@@ -36,7 +36,7 @@
                 <p>Guarda tus vuelos favoritos y recibe alertas de precio</p>
             </a>
             <a href="#tracker" class="hp-cat ct-card">
-                <h2>Flight Tracker</h2>
+                <h2>Radar y seguimiento</h2>
                 <p>Sigue aviones en tiempo real sobre el mapa</p>
             </a>
         </div>
@@ -122,19 +122,19 @@
         {{-- Flight Tracker --}}
         <section class="hp-guide hp-guide--dark" id="tracker">
             <header class="hp-guide-head">
-                <h3>Flight Tracker: seguimiento de aviones en tiempo real</h3>
+                <h3>Radar: seguimiento de aviones en tiempo real</h3>
             </header>
 
             <div class="hp-two">
                 <div>
-                    <h4>¿Qué es nuestro Flight Tracker?</h4>
+                    <h4>¿Qué es el radar?</h4>
                     <p>Un mapa en directo que te permite:</p>
                     <ul>
                         <li><strong>Seguir aviones en vuelo</strong> en tiempo real</li>
                         <li>Ver <strong>datos de vuelo</strong>: altitud, velocidad, rumbo y, si se conoce, la ruta</li>
                         <li>Guardar un vuelo en <strong>Mis vuelos</strong> y consultar por dónde va</li>
                     </ul>
-                    <a href="{{ route('radar') }}" class="hp-dark-btn"><i class="fas fa-satellite-dish"></i>Abrir el radar en vivo</a>
+                    <a href="{{ route('radar') }}" class="hp-dark-btn">Abrir el radar en vivo</a>
                 </div>
                 <figure class="hp-shot-dark">
                     <img src="{{ asset('img/flight-radar-demo.webp') }}" alt="Radar de FlyLow con aviones sobre la península ibérica" loading="lazy">
@@ -142,7 +142,7 @@
                 </figure>
             </div>
 
-            <h4>Cómo usar el Flight Tracker</h4>
+            <h4>Cómo usar el radar</h4>
             <div class="hp-steps">
                 <div class="hp-step">
                     <span class="num">1</span>

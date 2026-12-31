@@ -93,7 +93,7 @@
 
 .search-card {
     background: #fff;
-    border-radius: 0.9rem;
+    border-radius: 0.75rem;
     padding: 1rem;
     box-shadow: 0 24px 50px -15px rgba(11, 28, 48, 0.14);
 }
@@ -192,7 +192,7 @@
     padding: 1.25rem;
     margin-top: 0.5rem !important;
     border: 1px solid var(--fl-border);
-    border-radius: 0.9rem;
+    border-radius: 0.75rem;
     box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.18);
 }
 
@@ -286,7 +286,7 @@
     color: var(--fl-ink);
     background-color: var(--fl-surface-low);
     border: 1px solid transparent;
-    border-radius: 0.5rem;
+    border-radius: 0.6rem;
 }
 
 .pax-select:focus {
@@ -566,7 +566,7 @@
     padding: 1.5rem;
     background: var(--fl-navy-deep);
     color: #f8f9ff;
-    border-radius: 1.25rem;
+    border-radius: 0.75rem;
 }
 
 @media (min-width: 576px) {
@@ -656,8 +656,7 @@
     text-align: center;
     background: #fff;
     border: 1px solid var(--fl-border);
-    border-radius: 0.9rem;
-    box-shadow: var(--fl-shadow-card);
+    border-radius: 0.75rem;
 }
 
 @media (min-width: 576px) {

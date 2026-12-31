@@ -1,7 +1,7 @@
 @extends('plantilla')
 
 @section('titulo_pagina')
-    FlyLow - Radar de Vuelos en Tiempo Real
+    Radar en vivo | FlyLow
 @endsection
 
 @section('styles')

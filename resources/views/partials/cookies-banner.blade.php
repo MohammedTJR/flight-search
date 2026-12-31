@@ -13,16 +13,8 @@
 <!-- Modal de Configuración (versión sin Bootstrap) -->
 <div class="custom-modal" id="cookiesModal" role="dialog" aria-modal="true" aria-labelledby="cookiesModalTitle">
     <div class="ck-modal">
-        <div class="ck-bar"></div>
-
         <div class="ck-head">
-            <div class="ck-head__title">
-                <span class="ck-head__icon"><i class="fas fa-cookie-bite"></i></span>
-                <div>
-                    <small>Privacidad · FlyLow</small>
-                    <h2 id="cookiesModalTitle">Preferencias de Cookies</h2>
-                </div>
-            </div>
+            <h2 id="cookiesModalTitle">Preferencias de cookies</h2>
             <button type="button" class="ck-close" id="closeCookiesModal" aria-label="Cerrar">
                 <i class="fas fa-xmark"></i>
             </button>
@@ -32,17 +24,16 @@
             <p class="ck-intro">Selecciona las cookies que deseas activar. Las cookies técnicas son necesarias para el
                 funcionamiento del sitio.</p>
 
-            <div class="ck-card ck-card--fixed">
+            <div class="ck-card">
                 <span class="ck-box is-on"><i class="fas fa-check"></i></span>
                 <div class="ck-card__text">
                     <div class="ck-card__title">
-                        <strong>Cookies Esenciales</strong>
-                        <span class="ck-tag ck-tag--on"><i></i>Siempre activas</span>
+                        <strong>Esenciales</strong>
+                        <span>Siempre activas</span>
                     </div>
                     <p>Necesarias para el funcionamiento básico del sitio, la navegación segura y el mantenimiento de
                         tu sesión. No se pueden desactivar.</p>
                 </div>
-                <i class="fas fa-lock ck-lock" title="Necesarias por seguridad"></i>
             </div>
 
             <label class="ck-card ck-card--option" for="analyticsCookies">
@@ -50,8 +41,7 @@
                 <span class="ck-box"><i class="fas fa-check"></i></span>
                 <div class="ck-card__text">
                     <div class="ck-card__title">
-                        <strong>Cookies de Análisis</strong>
-                        <span class="ck-tag">Estadísticas</span>
+                        <strong>Análisis</strong>
                     </div>
                     <p>Servirían para medir el uso del sitio. Ahora mismo no usamos ninguna.</p>
                 </div>
@@ -62,18 +52,13 @@
                 <span class="ck-box"><i class="fas fa-check"></i></span>
                 <div class="ck-card__text">
                     <div class="ck-card__title">
-                        <strong>Cookies de Marketing</strong>
-                        <span class="ck-tag">Opcional</span>
+                        <strong>Marketing</strong>
                     </div>
                     <p>Servirían para mostrarte publicidad. Ahora mismo no usamos ninguna.</p>
                 </div>
             </label>
 
-            <div class="ck-info">
-                <i class="fas fa-circle-info"></i>
-                <p>Puedes cambiar estas preferencias en cualquier momento desde el enlace
-                    <strong>«Configuración de cookies»</strong> del pie de página.</p>
-            </div>
+            <p class="ck-info">Puedes cambiarlo cuando quieras desde «Configuración de cookies», al pie de la página.</p>
         </div>
 
         <div class="ck-foot">
@@ -81,14 +66,11 @@
             <div class="ck-foot__main">
                 <button type="button" class="ck-btn ck-btn--ghost" id="cancelCookiesModal">Cancelar</button>
                 <button type="button" class="ck-btn ck-btn--primary" id="saveCookiePreferences">
-                    <i class="fas fa-shield-halved"></i>Guardar preferencias
+                    Guardar preferencias
                 </button>
             </div>
         </div>
 
-        <div class="ck-toast" id="cookiesToast" role="status">
-            <i class="fas fa-circle-check"></i><span>Preferencias guardadas</span>
-        </div>
     </div>
 </div>
 
@@ -172,18 +154,14 @@
             }
         });
 
-        // Mensaje de confirmación y cierre
+        // Cierra la ventana y confirma con el aviso común
         function confirmAndClose(message) {
-            const toast = document.getElementById('cookiesToast');
-            toast.querySelector('span').textContent = message;
-            toast.classList.add('is-visible');
-            setTimeout(() => {
-                toast.classList.remove('is-visible');
-                hideCookiesModal();
-            }, 900);
+            hideCookiesModal();
+            FlyLowToast.success({ title: message });
         }
 
         // Función para mostrar el modal
+        let releaseFocus = null;
         function showCookiesModal() {
             const modal = document.getElementById('cookiesModal');
             modal.style.display = 'flex';
@@ -197,11 +175,14 @@
 
             document.getElementById('analyticsCookies').checked = preferences.analytics;
             document.getElementById('marketingCookies').checked = preferences.marketing;
+            if (!releaseFocus) releaseFocus = FlyLowFocus(modal, document.getElementById('closeCookiesModal'));
         }
 
         // Función para ocultar el modal
         function hideCookiesModal() {
             document.getElementById('cookiesModal').style.display = 'none';
+            if (releaseFocus) releaseFocus();
+            releaseFocus = null;
         }
 
         // Lo usa el enlace «Configuración de cookies» del pie de página
@@ -212,21 +193,6 @@
             preferences.timestamp = new Date().getTime();
             localStorage.setItem('cookiePreferences', JSON.stringify(preferences));
             document.getElementById('cookiesBanner').classList.add('d-none');
-            loadCookies();
-        }
-
-        // Cargar cookies según preferencias
-        function loadCookies() {
-            const preferences = JSON.parse(localStorage.getItem('cookiePreferences')) || {
-                essential: true,
-                analytics: false,
-                marketing: false
-            };
-        }
-
-        // Cargar cookies al iniciar (si hay preferencias)
-        if (localStorage.getItem('cookiePreferences')) {
-            loadCookies();
         }
     });
 </script>

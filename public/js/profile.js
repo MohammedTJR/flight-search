@@ -4,8 +4,16 @@ document.addEventListener("DOMContentLoaded", function () {
     // ---------------------------- Mi perfil: modal de preferencias ----------------------------
     const modal = document.getElementById("preferencesModal");
     if (modal) {
-        const open = () => modal.classList.add("is-open");
-        const close = () => modal.classList.remove("is-open");
+        let releaseFocus = null;
+        const open = () => {
+            modal.classList.add("is-open");
+            if (!releaseFocus) releaseFocus = FlyLowFocus(modal, document.getElementById("preferredClass"));
+        };
+        const close = () => {
+            modal.classList.remove("is-open");
+            if (releaseFocus) releaseFocus();
+            releaseFocus = null;
+        };
 
         document.getElementById("openPreferencesModal")?.addEventListener("click", open);
         document.getElementById("closePreferencesModal")?.addEventListener("click", close);

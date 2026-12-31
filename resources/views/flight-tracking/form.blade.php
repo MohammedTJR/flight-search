@@ -1,6 +1,6 @@
 @extends('plantilla')
 
-@section('titulo_pagina', 'Añadir Vuelo a Seguimiento')
+@section('titulo_pagina', 'Añadir un vuelo | FlyLow')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/content.css') }}?v={{ filemtime(public_path('css/content.css')) }}">

@@ -1,6 +1,6 @@
 @extends('plantilla')
 
-@section('titulo_pagina', 'Favoritos')
+@section('titulo_pagina', 'Favoritos | FlyLow')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/content.css') }}?v={{ filemtime(public_path('css/content.css')) }}">
@@ -86,7 +86,7 @@
 
                         <div class="fv-card__body">
                             <div class="fv-row">
-                                <h2>{{ $favorite->origin }} <i class="fas fa-arrow-right" aria-label="a"></i> {{ $favorite->destination }}</h2>
+                                <h2>{{ $favorite->origin }} <i class="fas fa-arrow-right" role="img" aria-label="a"></i> {{ $favorite->destination }}</h2>
                                 <strong class="fv-price">{{ number_format($favorite->price, 0, ',', '.') }} €</strong>
                             </div>
                             <div class="fv-row fv-row--sub">

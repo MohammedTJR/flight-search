@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
     };
     const nivel = niveles[String(priceLevel).toLowerCase()];
     const color = "#006591";
+    const euros = n => n.toLocaleString("es-ES", { useGrouping: "always" });
 
     const priceLevelElement = document.getElementById("priceLevel");
     if (priceLevelElement) {
@@ -33,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const priceRangeElement = document.getElementById("priceRange");
     if (priceRangeElement) {
         priceRangeElement.textContent = priceRange.length === 2 ?
-            `${priceRange[0]} - ${priceRange[1]}` : "No disponible";
+            `${euros(priceRange[0])} – ${euros(priceRange[1])}` : "No disponible";
     }
 
     const canvas = document.getElementById("priceChart");
@@ -44,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Formatea las fechas de los datos de precios
     const labels = priceData.map(entry => {
         const date = new Date(entry[0] * 1000);
-        return date.toLocaleDateString("es-ES", { day: "2-digit", month: "short" });
+        return date.toLocaleDateString("es-ES", { day: "numeric", month: "short" });
     });
     const prices = priceData.map(entry => entry[1]);
 
@@ -76,17 +77,17 @@ document.addEventListener("DOMContentLoaded", function () {
                     backgroundColor: "#060d19",
                     padding: 10,
                     displayColors: false,
-                    callbacks: { label: item => `${item.parsed.y} €` }
+                    callbacks: { label: item => `${euros(item.parsed.y)} €` }
                 }
             },
             scales: {
                 x: {
                     grid: { display: false },
-                    ticks: { maxTicksLimit: 8, color: "#64748b" }
+                    ticks: { maxTicksLimit: 8, color: "#56657a" }
                 },
                 y: {
                     grid: { color: "#e2e8f0" },
-                    ticks: { color: "#64748b", callback: value => `${value} €` }
+                    ticks: { color: "#56657a", callback: value => `${euros(value)} €` }
                 }
             }
         }

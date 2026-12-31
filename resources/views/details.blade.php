@@ -4,7 +4,7 @@
     <link rel="stylesheet" href="{{ asset('css/detalles.css') }}?v={{ filemtime(public_path('css/detalles.css')) }}">
 @endsection
 
-@section('titulo_pagina', 'Detalles del Vuelo')
+@section('titulo_pagina', 'Detalle del vuelo | FlyLow')
 
 @section('contenido')
     @php
@@ -54,7 +54,7 @@
 
         <header class="dt-head">
             <div>
-                <h1>{{ $origen['id'] ?? '—' }} <i class="fas fa-arrow-right" aria-label="a"></i> {{ $destino['id'] ?? '—' }}</h1>
+                <h1>{{ $origen['id'] ?? '—' }} <i class="fas fa-arrow-right" role="img" aria-label="a"></i> {{ $destino['id'] ?? '—' }}</h1>
                 <p class="dt-airline">
                     @if ($logo)
                         <img src="{{ $logo }}" alt="" width="28" height="28">
@@ -74,58 +74,58 @@
             </div>
         </header>
 
-            <div class="dt-actions">
-                @if ($opciones->isNotEmpty())
-                    <a href="#reservas" class="dt-btn dt-btn--primary">Ver opciones de reserva</a>
-                @endif
-                @auth
-                    @php
-                        $favorite = auth()->user()->favoriteFlights()
-                            ->where('flight_id', $flight['flights'][0]['flight_number'])
-                            ->where('airline', $flight['flights'][0]['airline'] ?? '')
-                            ->where('departure_date', date('Y-m-d', strtotime($flight['flights'][0]['departure_airport']['time'] ?? '')))
-                            ->first();
+        <div class="dt-actions">
+            @if ($opciones->isNotEmpty())
+                <a href="#reservas" class="dt-btn dt-btn--primary">Ver opciones de reserva</a>
+            @endif
+            @auth
+                @php
+                    $favorite = auth()->user()->favoriteFlights()
+                        ->where('flight_id', $flight['flights'][0]['flight_number'])
+                        ->where('airline', $flight['flights'][0]['airline'] ?? '')
+                        ->where('departure_date', date('Y-m-d', strtotime($flight['flights'][0]['departure_airport']['time'] ?? '')))
+                        ->first();
 
-                        $isFavorite = !is_null($favorite);
-                        $favoriteId = $isFavorite ? $favorite->id : null;
-                    @endphp
+                    $isFavorite = !is_null($favorite);
+                    $favoriteId = $isFavorite ? $favorite->id : null;
+                @endphp
 
-                    <form id="favorite-form" method="POST"
-                        action="{{ $isFavorite ? route('favorites.remove', $favoriteId) : route('favorites.add') }}">
-                        @csrf
-                        @if($isFavorite)
-                            @method('DELETE')
-                        @endif
+                <form id="favorite-form" method="POST"
+                    action="{{ $isFavorite ? route('favorites.remove', $favoriteId) : route('favorites.add') }}">
+                    @csrf
+                    @if($isFavorite)
+                        @method('DELETE')
+                    @endif
 
-                        <input type="hidden" name="flight_id" value="{{ $flight['flights'][0]['flight_number'] }}">
-                        <input type="hidden" name="origin" value="{{ $flight['flights'][0]['departure_airport']['id'] ?? '' }}">
-                        <input type="hidden" name="destination"
-                            value="{{ $flight['flights'][count($flight['flights']) - 1]['arrival_airport']['id'] ?? '' }}">
-                        <input type="hidden" name="departure_date"
-                            value="{{ date('Y-m-d', strtotime($flight['flights'][0]['departure_airport']['time'] ?? '')) }}">
-                        <input type="hidden" name="price" value="{{ $flight['price'] ?? 0 }}">
-                        <input type="hidden" name="airline" value="{{ $flight['flights'][0]['airline'] ?? '' }}">
+                    <input type="hidden" name="flight_id" value="{{ $flight['flights'][0]['flight_number'] }}">
+                    <input type="hidden" name="origin" value="{{ $flight['flights'][0]['departure_airport']['id'] ?? '' }}">
+                    <input type="hidden" name="destination"
+                        value="{{ $flight['flights'][count($flight['flights']) - 1]['arrival_airport']['id'] ?? '' }}">
+                    <input type="hidden" name="departure_date"
+                        value="{{ date('Y-m-d', strtotime($flight['flights'][0]['departure_airport']['time'] ?? '')) }}">
+                    <input type="hidden" name="price" value="{{ $flight['price'] ?? 0 }}">
+                    <input type="hidden" name="airline" value="{{ $flight['flights'][0]['airline'] ?? '' }}">
 
-                        <input type="hidden" name="flight_details" value="{{ json_encode($flight) }}">
-                        <input type="hidden" name="search_params" value="{{ json_encode(session('search_params', [])) }}">
-                        <input type="hidden" name="adults" value="{{ session('search_params.adults', 1) }}">
-                        <input type="hidden" name="children" value="{{ session('search_params.children', 0) }}">
-                        <input type="hidden" name="infants_in_seat" value="{{ session('search_params.infants_in_seat', 0) }}">
-                        <input type="hidden" name="infants_on_lap" value="{{ session('search_params.infants_on_lap', 0) }}">
+                    <input type="hidden" name="flight_details" value="{{ json_encode($flight) }}">
+                    <input type="hidden" name="search_params" value="{{ json_encode(session('search_params', [])) }}">
+                    <input type="hidden" name="adults" value="{{ session('search_params.adults', 1) }}">
+                    <input type="hidden" name="children" value="{{ session('search_params.children', 0) }}">
+                    <input type="hidden" name="infants_in_seat" value="{{ session('search_params.infants_in_seat', 0) }}">
+                    <input type="hidden" name="infants_on_lap" value="{{ session('search_params.infants_on_lap', 0) }}">
 
-                        <button type="button" onclick="toggleFavorite(this)"
-                            class="dt-btn {{ $isFavorite ? 'dt-btn--danger' : '' }}">
-                            <i class="{{ $isFavorite ? 'fas' : 'far' }} fa-heart"></i>
-                            {{ $isFavorite ? 'Quitar de favoritos' : 'Guardar como favorito' }}
-                        </button>
-                    </form>
-                @else
-                    <a href="{{ route('login') }}" class="dt-btn">
-                        <i class="far fa-heart"></i>Guardar como favorito
-                    </a>
-                @endauth
-                <a href="{{ route('radar') }}" class="dt-btn">Abrir el radar</a>
-            </div>
+                    <button type="button" onclick="toggleFavorite(this)"
+                        class="dt-btn {{ $isFavorite ? 'dt-btn--danger' : '' }}">
+                        <i class="{{ $isFavorite ? 'fas' : 'far' }} fa-heart"></i>
+                        {{ $isFavorite ? 'Quitar de favoritos' : 'Guardar como favorito' }}
+                    </button>
+                </form>
+            @else
+                <a href="{{ route('login') }}" class="dt-btn">
+                    <i class="far fa-heart"></i>Guardar como favorito
+                </a>
+            @endauth
+            <a href="{{ route('radar') }}" class="dt-btn">Abrir el radar</a>
+        </div>
 
         {{-- Resumen --}}
         <dl class="dt-facts">

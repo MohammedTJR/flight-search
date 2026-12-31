@@ -1,6 +1,6 @@
 @extends('plantilla')
 
-@section('titulo_pagina', 'Preguntas Frecuentes | FlyLow - Comparador de vuelos')
+@section('titulo_pagina', 'Preguntas frecuentes | FlyLow')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/content.css') }}?v={{ filemtime(public_path('css/content.css')) }}">
@@ -29,7 +29,7 @@
                     <button type="button" class="is-active" data-filter="all">Todas</button>
                     <button type="button" data-filter="comparacion">Vuelos</button>
                     <button type="button" data-filter="favoritos">Alertas</button>
-                    <button type="button" data-filter="tracker">Flight Tracker</button>
+                    <button type="button" data-filter="tracker">Radar</button>
                     <button type="button" data-filter="cuenta">Cuenta</button>
                     <button type="button" data-filter="pagos">Pagos</button>
                 </div>
@@ -45,7 +45,7 @@
                     <ol>
                         <li><a href="#comparacion"><i class="fas fa-right-left n"></i>Comparación de vuelos</a></li>
                         <li><a href="#favoritos"><i class="far fa-heart n"></i>Favoritos y alertas</a></li>
-                        <li><a href="#tracker"><i class="fas fa-plane n"></i>Flight Tracker</a></li>
+                        <li><a href="#tracker"><i class="fas fa-plane n"></i>Radar y seguimiento</a></li>
                         <li><a href="#cuenta"><i class="far fa-user n"></i>Cuenta de usuario</a></li>
                         <li><a href="#pagos"><i class="far fa-credit-card n"></i>Reservas y pagos</a></li>
                     </ol>
@@ -63,7 +63,7 @@
                 {{-- Comparación --}}
                 <section id="comparacion" class="faq-module" data-module="comparacion">
                     <header class="faq-module-head">
-                        <h2>Comparación de Vuelos</h2>
+                        <h2>Comparación de vuelos</h2>
                     </header>
                     <div class="faq-list" id="accordionComparacion">
                         <article class="faq-item">
@@ -105,7 +105,7 @@
                 {{-- Favoritos --}}
                 <section id="favoritos" class="faq-module" data-module="favoritos">
                     <header class="faq-module-head">
-                        <h2>Favoritos y Alertas</h2>
+                        <h2>Favoritos y alertas</h2>
                     </header>
                     <div class="faq-list" id="accordionFavoritos">
                         <article class="faq-item">
@@ -142,7 +142,7 @@
                 {{-- Flight Tracker --}}
                 <section id="tracker" class="faq-module" data-module="tracker">
                     <header class="faq-module-head">
-                        <h2>Flight Tracker</h2>
+                        <h2>Radar y seguimiento</h2>
                     </header>
                     <div class="faq-list" id="accordionTracker">
                         <article class="faq-item">
@@ -179,7 +179,7 @@
                 {{-- Cuenta --}}
                 <section id="cuenta" class="faq-module" data-module="cuenta">
                     <header class="faq-module-head">
-                        <h2>Cuenta de Usuario</h2>
+                        <h2>Cuenta de usuario</h2>
                     </header>
                     <div class="faq-list" id="accordionCuenta">
                         <article class="faq-item">
@@ -217,7 +217,7 @@
                 {{-- Pagos --}}
                 <section id="pagos" class="faq-module" data-module="pagos">
                     <header class="faq-module-head">
-                        <h2>Reservas y Pagos</h2>
+                        <h2>Reservas y pagos</h2>
                     </header>
                     <div class="faq-list" id="accordionPagos">
                         <article class="faq-item">

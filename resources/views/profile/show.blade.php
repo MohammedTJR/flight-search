@@ -4,7 +4,7 @@
     <link rel="stylesheet" href="{{ asset('css/profile.css') }}?v={{ filemtime(public_path('css/profile.css')) }}">
 @endsection
 
-@section('titulo_pagina', 'Mi Perfil - FlyLow')
+@section('titulo_pagina', 'Mi cuenta | FlyLow')
 
 @section('contenido')
     @php

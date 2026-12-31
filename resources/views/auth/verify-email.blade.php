@@ -4,7 +4,7 @@
     <link rel="stylesheet" href="{{ asset('css/auth-aero.css') }}?v={{ filemtime(public_path('css/auth-aero.css')) }}">
 @endsection
 
-@section('titulo_pagina', 'Verificar Email - FlyLow')
+@section('titulo_pagina', 'Verifica tu correo | FlyLow')
 
 @section('contenido')
     <div class="au-page">

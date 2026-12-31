@@ -1,6 +1,6 @@
 @extends('plantilla')
 
-@section('titulo_pagina', 'Términos y Condiciones | FlyLow - Comparador de vuelos')
+@section('titulo_pagina', 'Términos y condiciones | FlyLow')
 
 @section('styles')
     <link rel="stylesheet" href="{{ asset('css/content.css') }}?v={{ filemtime(public_path('css/content.css')) }}">
@@ -11,13 +11,13 @@
         <div class="ct-wrap">
             <ol class="ct-crumbs">
                 <li><a href="{{ route('home') }}">Inicio</a></li>
-                <li>Términos y Condiciones</li>
+                <li>Términos y condiciones</li>
             </ol>
-            <h1 class="ct-title">Términos y Condiciones</h1>
+            <h1 class="ct-title">Términos y condiciones</h1>
             <p class="ct-lead">Condiciones que regulan el uso del sitio web FlyLow, un comparador de vuelos independiente.</p>
             <p class="ct-date">Última actualización: 31/12/2026</p>
             <div class="ct-actions">
-                <a href="{{ route('privacy') }}" class="ct-btn ct-btn--primary">Política de Privacidad</a>
+                <a href="{{ route('privacy') }}" class="ct-btn ct-btn--primary">Política de privacidad</a>
                 <button type="button" class="ct-btn ct-btn--soft" onclick="window.print()">Imprimir</button>
             </div>
         </div>
@@ -86,7 +86,7 @@
 
                         <!-- 2. Uso del Servicio -->
                         <section id="uso-servicio" class="lg-section">
-                            <h2 class="lg-head"><span>2</span>Uso del Servicio</h2>
+                            <h2 class="lg-head"><span>2</span>Uso del servicio</h2>
 
                             <div class="card border-0 shadow-sm mb-4">
                                 <div class="card-header bg-white border-0">
@@ -99,7 +99,7 @@
                                         <li>Proporcionar información <strong>veraz y actualizada</strong>.</li>
                                         <li>No utilizar el Servicio para fines <strong>ilegales o no autorizados</strong>.
                                         </li>
-                                        <li>Aceptar nuestra <a href="{{ route('privacy') }}">Política de Privacidad</a>.
+                                        <li>Aceptar nuestra <a href="{{ route('privacy') }}">Política de privacidad</a>.
                                         </li>
                                     </ul>
                                 </div>
@@ -137,11 +137,11 @@
 
                         <!-- 3. Reservas -->
                         <section id="reservas" class="lg-section">
-                            <h2 class="lg-head"><span>3</span>Reservas y Pagos</h2>
+                            <h2 class="lg-head"><span>3</span>Reservas y pagos</h2>
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h3 class="fw-bold mb-3">3.1 Proceso de Reserva</h3>
+                                    <h3 class="fw-bold mb-3">3.1 Proceso de reserva</h3>
                                     <p>FlyLow compara vuelos y te enlaza con la web del Proveedor que elijas. <strong>Allí
                                             haces la reserva y el pago</strong>: FlyLow no cobra nada ni emite billetes. El
                                         contrato de transporte se celebra directamente con la aerolínea.</p>
@@ -159,7 +159,7 @@
                                         <li>Obtienes un <strong>localizador válido</strong></li>
                                     </ol>
 
-                                    <h3 class="fw-bold mt-4 mb-3">3.3 Cancelaciones y Cambios</h3>
+                                    <h3 class="fw-bold mt-4 mb-3">3.3 Cancelaciones y cambios</h3>
                                     <p>Dependen de la aerolínea o agencia y de la tarifa que contrates. FlyLow no puede
                                         cambiar, cancelar ni reembolsar una reserva: pídelo al Proveedor con el que la hiciste.</p>
                                     <p class="mt-3">Consulta siempre las
@@ -170,11 +170,11 @@
 
                         <!-- 4. Precios -->
                         <section id="precios" class="lg-section">
-                            <h2 class="lg-head"><span>4</span>Política de Precios</h2>
+                            <h2 class="lg-head"><span>4</span>Política de precios</h2>
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h3 class="fw-bold mb-3">4.1 Exactitud de Precios</h3>
+                                    <h3 class="fw-bold mb-3">4.1 Exactitud de precios</h3>
                                     <p>Los precios mostrados son <strong>orientativos</strong> y proceden de fuentes
                                         externas. FlyLow:</p>
                                     <ul>
@@ -183,12 +183,12 @@
                                         <li>No fija los precios, que pueden cambiar en cualquier momento</li>
                                     </ul>
 
-                                    <h3 class="fw-bold mt-4 mb-3">4.2 Precio Final</h3>
+                                    <h3 class="fw-bold mt-4 mb-3">4.2 Precio final</h3>
                                     <p>El precio final y lo que incluye los fija el Proveedor. El equipaje, la elección de
                                         asiento y otros extras pueden no estar incluidos en el precio que ves en FlyLow. Revísalo
                                         antes de pagar.</p>
 
-                                    <h3 class="fw-bold mt-4 mb-3">4.3 Factores que Afectan el Precio</h3>
+                                    <h3 class="fw-bold mt-4 mb-3">4.3 Factores que afectan al precio</h3>
                                     <div class="row g-3">
                                         <div class="col-md-4">
                                             <div class="p-3 border rounded bg-light h-100">
@@ -216,7 +216,7 @@
 
                         <!-- 5. Propiedad Intelectual -->
                         <section id="propiedad" class="lg-section">
-                            <h2 class="lg-head"><span>5</span>Propiedad Intelectual</h2>
+                            <h2 class="lg-head"><span>5</span>Propiedad intelectual</h2>
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
@@ -241,7 +241,7 @@
                                     <p>Los datos de vuelos, las posiciones de los aviones, los mapas y las marcas de las aerolíneas
                                         pertenecen a sus respectivos titulares.</p>
 
-                                    <h3 class="fw-bold mt-4 mb-3">5.2 Licencia Limitada</h3>
+                                    <h3 class="fw-bold mt-4 mb-3">5.2 Licencia limitada</h3>
                                     <p>Concedemos una licencia <strong>no exclusiva, intransferible y revocable</strong>
                                         para:</p>
                                     <ol>
@@ -260,11 +260,11 @@
 
                         <!-- 6. Limitación de Responsabilidad -->
                         <section id="limitacion" class="lg-section">
-                            <h2 class="lg-head"><span>6</span>Limitación de Responsabilidad</h2>
+                            <h2 class="lg-head"><span>6</span>Limitación de responsabilidad</h2>
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h3 class="fw-bold mb-3">6.1 Alcance del Servicio</h3>
+                                    <h3 class="fw-bold mb-3">6.1 Alcance del servicio</h3>
                                     <p>FlyLow es un <strong>comparador independiente</strong> y no participa en:</p>
                                     <ul>
                                         <li>Contratos de transporte aéreo</li>
@@ -291,7 +291,7 @@
                                         </div>
                                     </div>
 
-                                    <h3 class="fw-bold mt-4 mb-3">6.3 Responsabilidad Máxima</h3>
+                                    <h3 class="fw-bold mt-4 mb-3">6.3 Responsabilidad máxima</h3>
                                     <p>En caso de responsabilidad demostrada, nuestra obligación se limitará al
                                         <strong>menor</strong> de:</p>
                                     <ol>
@@ -308,7 +308,7 @@
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h3 class="fw-bold mb-3">Cambios en los Términos</h3>
+                                    <h3 class="fw-bold mb-3">Cambios en los términos</h3>
                                     <p>Nos reservamos el derecho de modificar estos Términos en cualquier momento:</p>
                                     <ul>
                                         <li>Los cambios entrarán en vigor al publicarse</li>
@@ -321,11 +321,11 @@
 
                         <!-- 8. Ley Aplicable -->
                         <section id="ley-aplicable" class="lg-section">
-                            <h2 class="lg-head"><span>8</span>Disposiciones Finales</h2>
+                            <h2 class="lg-head"><span>8</span>Disposiciones finales</h2>
 
                             <div class="card border-0 shadow-sm">
                                 <div class="card-body">
-                                    <h3 class="fw-bold mb-3" id="legislacion-aplicable">8.1 Legislación Aplicable</h3>
+                                    <h3 class="fw-bold mb-3" id="legislacion-aplicable">8.1 Legislación aplicable</h3>
                                     <p>Estos Términos se rigen por:</p>
                                     <ul>
                                         <li>Ley española (para usuarios en España)</li>
@@ -333,7 +333,7 @@
                                         <li>Directiva (UE) 2015/2302 sobre viajes combinados</li>
                                     </ul>
 
-                                    <h3 class="fw-bold mt-4 mb-3" id="resolucion-conflictos">8.2 Resolución de Conflictos</h3>
+                                    <h3 class="fw-bold mt-4 mb-3" id="resolucion-conflictos">8.2 Resolución de conflictos</h3>
                                     <p>En caso de disputa:</p>
                                     <ol>
                                         <li>Contacta con nuestro <a href="mailto:info@flylow.es">servicio al cliente</a>
@@ -346,8 +346,8 @@
                                     <p>Para cuestiones legales:</p>
                                     <address>
                                         <strong>MOTJR</strong><br>
-                                        <a href="https://maps.google.com/?q=Gandia, Valencia" target="_blank"
-                                            rel="noopener">Gandia, Valencia</a><br>
+                                        <a href="https://maps.google.com/?q=Gandía, Valencia" target="_blank"
+                                            rel="noopener">Gandía, Valencia</a><br>
                                         <a
                                             href="mailto:info@flylow.es">info@flylow.es</a>
                                     </address>

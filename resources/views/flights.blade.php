@@ -8,7 +8,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 @endsection
 
-@section('titulo_pagina', 'Resultados de Vuelos')
+@section('titulo_pagina', 'Resultados | FlyLow')
 
 @section('contenido')
     @php
@@ -77,10 +77,10 @@
                 <div>
                     <h1 class="fr-route">
                         <span>{{ request('departure') ?: '—' }}</span>
-                        <i class="fas fa-arrow-right" aria-label="a"></i>
+                        <i class="fas fa-arrow-right" role="img" aria-label="a"></i>
                         <span>{{ request('arrival') ?: '—' }}</span>
                     </h1>
-                    <p>{{ $fmtFecha($fechaBase, 'D, d M Y') }}, {{ $pasajeros }} {{ $pasajeros === 1 ? 'pasajero' : 'pasajeros' }}, {{ $claseTexto }}</p>
+                    <p>{{ $fmtFecha($fechaBase, 'D, j M Y') }}, {{ $pasajeros }} {{ $pasajeros === 1 ? 'pasajero' : 'pasajeros' }}, {{ $claseTexto }}</p>
                 </div>
                 <a href="{{ route('home') }}" class="fr-modify">Modificar búsqueda</a>
             </div>
@@ -93,10 +93,10 @@
                         $esActivo = $i === 0;
                     @endphp
                     @if ($pasado)
-                        <span class="fr-date is-disabled">{{ $fmtFecha($dia, 'D, d M') }}</span>
+                        <span class="fr-date is-disabled">{{ $fmtFecha($dia, 'D, j M') }}</span>
                     @else
                         <a href="{{ route('flights', $params + ['date' => $dia->format('Y-m-d')]) }}"
-                            class="fr-date {{ $esActivo ? 'is-active' : '' }}" @if ($esActivo) aria-current="date" @endif>{{ $fmtFecha($dia, 'D, d M') }}</a>
+                            class="fr-date {{ $esActivo ? 'is-active' : '' }}" @if ($esActivo) aria-current="date" @endif>{{ $fmtFecha($dia, 'D, j M') }}</a>
                     @endif
                 @endfor
             </nav>
@@ -145,7 +145,7 @@
                             @foreach ($aerolineas as $nombre => $precio)
                                 <label class="fr-check"><input type="checkbox" name="airline_filter" value="{{ $nombre }}" checked>
                                     <span>{{ $nombre }}</span>
-                                    @if ($precio !== null)<em>{{ $precio }} €</em>@endif
+                                    @if ($precio !== null)<em>{{ number_format($precio, 0, ',', '.') }} €</em>@endif
                                 </label>
                             @endforeach
                         </fieldset>
@@ -175,7 +175,7 @@
 
                     <dl class="fr-stats">
                         @if ($masBarato)
-                            <div><dt>Más barato</dt><dd>{{ $masBarato['price'] }} €</dd></div>
+                            <div><dt>Más barato</dt><dd>{{ number_format($masBarato['price'], 0, ',', '.') }} €</dd></div>
                         @endif
                         @if ($masRapido)
                             <div><dt>Más rápido</dt><dd>{{ $fmtDuracion($masRapido['total_duration']) }}</dd></div>
@@ -196,7 +196,7 @@
                                     <span class="fr-level" id="priceLevelPill">Precio de la ruta: <strong id="priceLevel">{{ $prices['price_level'] }}</strong></span>
                                 @endif
                                 @if (isset($prices['typical_price_range']))
-                                    <span>Lo habitual: <strong><span id="priceRange">{{ implode(' - ', $prices['typical_price_range']) }}</span> €</strong></span>
+                                    <span>Lo habitual: <strong><span id="priceRange">{{ implode(' – ', array_map(fn($p) => number_format($p, 0, ',', '.'), $prices['typical_price_range'])) }}</span> €</strong></span>
                                 @endif
                                 @if ($hayHistorico)<span class="fr-prices-more"></span>@endif
                             </{{ $cabecera }}>

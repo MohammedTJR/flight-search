@@ -12,14 +12,8 @@
     "use strict";
 
     // ------------------------------------------------------------------ Diálogos
-    const VARIANTS = {
-        destructive: { icon: "fa-trash-can", eyebrow: "Confirmación crítica" },
-        primary: { icon: "fa-circle-question", eyebrow: "Confirmación" },
-        info: { icon: "fa-circle-info", eyebrow: "Información" },
-        success: { icon: "fa-circle-check", eyebrow: "Todo listo" },
-        warning: { icon: "fa-triangle-exclamation", eyebrow: "Atención" },
-        danger: { icon: "fa-circle-exclamation", eyebrow: "Ha ocurrido un error" }
-    };
+    // La variante solo cambia el color del botón principal: "destructive" lo pone en rojo
+    const VARIANTS = ["destructive", "primary", "info", "success", "warning", "danger"];
 
     let chain = Promise.resolve();
     let uid = 0;
@@ -31,17 +25,39 @@
         return node;
     }
 
-    function button(label, className, icon) {
-        const btn = el("button", "fd-btn " + className);
+    function button(label, className) {
+        const btn = el("button", "fd-btn " + className, label);
         btn.type = "button";
-        if (icon) {
-            const i = el("i", "fas " + icon);
-            i.setAttribute("aria-hidden", "true");
-            btn.appendChild(i);
-        }
-        btn.appendChild(document.createTextNode(label));
         return btn;
     }
+
+    // Mantiene el tabulador dentro de una ventana y devuelve el foco al cerrarla.
+    // Lo usan también las ventanas de preferencias (perfil y cookies).
+    window.FlyLowFocus = function (container, initial) {
+        const previous = document.activeElement;
+        function onTab(e) {
+            if (e.key !== "Tab") return;
+            const items = Array.prototype.slice.call(
+                container.querySelectorAll("button, input, select, textarea, [href]")
+            ).filter(function (n) { return !n.disabled && n.type !== "hidden" && n.getClientRects().length; });
+            if (!items.length) return;
+            const first = items[0];
+            const last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+        container.addEventListener("keydown", onTab);
+        if (initial) initial.focus();
+        return function () {
+            container.removeEventListener("keydown", onTab);
+            if (previous && typeof previous.focus === "function") previous.focus();
+        };
+    };
 
     // Abre un diálogo y devuelve una promesa con su resultado. Si ya hay uno abierto, espera su turno.
     function open(config) {
@@ -52,8 +68,7 @@
 
     function render(config) {
         return new Promise(function (resolve) {
-            const variant = VARIANTS[config.variant] ? config.variant : "info";
-            const meta = VARIANTS[variant];
+            const variant = VARIANTS.includes(config.variant) ? config.variant : "info";
             const id = "fd-" + (++uid);
             const previousFocus = document.activeElement;
 
@@ -65,20 +80,9 @@
             dialog.setAttribute("aria-labelledby", id + "-title");
             dialog.tabIndex = -1;
 
-            // Cabecera: icono, etiqueta y título
-            const head = el("div", "fd-head");
-            const icon = el("span", "fd-icon fd-icon--" + variant);
-            const glyph = el("i", "fas " + (config.icon || meta.icon));
-            glyph.setAttribute("aria-hidden", "true");
-            icon.appendChild(glyph);
-            const titles = el("div", "fd-titles");
-            titles.appendChild(el("span", "fd-eyebrow fd-eyebrow--" + variant, config.eyebrow || meta.eyebrow));
-            const title = el("h3", "fd-title", config.title || "");
+            const title = el("h2", "fd-title", config.title || "");
             title.id = id + "-title";
-            titles.appendChild(title);
-            head.appendChild(icon);
-            head.appendChild(titles);
-            dialog.appendChild(head);
+            dialog.appendChild(title);
 
             // Mensaje (texto plano: respeta saltos de línea y nunca interpreta HTML)
             if (config.message) {
@@ -88,18 +92,11 @@
                 dialog.appendChild(message);
             }
 
-            // Tarjeta de contexto opcional (p. ej. el vuelo afectado)
+            // Contexto opcional (p. ej. el vuelo afectado)
             if (config.context && (config.context.title || config.context.subtitle)) {
                 const ctx = el("div", "fd-context");
-                const ctxIcon = el("span", "fd-context__icon");
-                const ctxGlyph = el("i", "fas " + (config.context.icon || "fa-plane"));
-                ctxGlyph.setAttribute("aria-hidden", "true");
-                ctxIcon.appendChild(ctxGlyph);
-                const ctxText = el("div", "fd-context__text");
-                if (config.context.title) ctxText.appendChild(el("strong", "", config.context.title));
-                if (config.context.subtitle) ctxText.appendChild(el("span", "", config.context.subtitle));
-                ctx.appendChild(ctxIcon);
-                ctx.appendChild(ctxText);
+                if (config.context.title) ctx.appendChild(el("strong", "", config.context.title));
+                if (config.context.subtitle) ctx.appendChild(el("span", "", config.context.subtitle));
                 dialog.appendChild(ctx);
             }
 
@@ -128,10 +125,10 @@
             const okClass = variant === "destructive" ? "fd-btn--danger" : "fd-btn--primary";
 
             if (config.kind === "alert") {
-                okBtn = button(config.okText || "Entendido", "fd-btn--primary", config.okIcon || "fa-check");
+                okBtn = button(config.okText || "Entendido", "fd-btn--primary");
             } else {
                 cancelBtn = button(config.cancelText || "Cancelar", "fd-btn--ghost");
-                okBtn = button(config.confirmText || "Aceptar", okClass, config.confirmIcon || (variant === "destructive" ? "fa-trash-can" : "fa-check"));
+                okBtn = button(config.confirmText || "Aceptar", okClass);
                 actions.appendChild(cancelBtn);
             }
             actions.appendChild(okBtn);
@@ -317,7 +314,7 @@
             cancelText: data.confirmCancel || "Cancelar",
             variant: data.confirmVariant || "primary",
             context: data.confirmCtxTitle || data.confirmCtxSub
-                ? { title: data.confirmCtxTitle, subtitle: data.confirmCtxSub, icon: data.confirmCtxIcon }
+                ? { title: data.confirmCtxTitle, subtitle: data.confirmCtxSub }
                 : null
         }).then(function (accepted) {
             // submit() no vuelve a lanzar el evento "submit", así que no hay bucle

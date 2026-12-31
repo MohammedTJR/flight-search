@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
             box.checked = false;
             box.disabled = true;
         } else if (prices.length) {
-            el.textContent = `desde ${Math.min(...prices)} €`;
+            el.textContent = `desde ${Math.min(...prices).toLocaleString("es-ES", { useGrouping: "always" })} €`;
         }
     });
 
